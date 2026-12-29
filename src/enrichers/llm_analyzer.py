@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import os
+import random
+import time
 from typing import Any
 
 import httpx
@@ -93,6 +95,25 @@ USER_PROMPT_TEMPLATE = """아래 채용 공고와 건축물대장 조회 결과�
 """
 
 
+_RETRYABLE_ERROR_MARKERS = (
+    "429",
+    "500",
+    "502",
+    "503",
+    "504",
+    "UNAVAILABLE",
+    "RESOURCE_EXHAUSTED",
+    "overloaded",
+    "timeout",
+    "temporarily",
+)
+
+
+def _is_retryable_error(exc: Exception) -> bool:
+    msg = f"{type(exc).__name__} {exc}".lower()
+    return any(marker.lower() in msg for marker in _RETRYABLE_ERROR_MARKERS)
+
+
 class GeminiAnalyzer:
     """Google Gemini Flash SDK를 호출해 구조화된 공고 분석 JSON을 반환한다."""
 
@@ -102,9 +123,15 @@ class GeminiAnalyzer:
         api_key: str | None = None,
         model_name: str | None = None,
         scoring_config: dict[str, Any] | None = None,
+        max_retries: int = 3,
+        backoff_base_seconds: float = 2.0,
+        backoff_max_seconds: float = 30.0,
     ) -> None:
         self.api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")
         self.model_name = model_name or os.getenv("GEMINI_MODEL", GEMINI_MODEL_NAME)
+        self.max_retries = max_retries
+        self.backoff_base_seconds = backoff_base_seconds
+        self.backoff_max_seconds = backoff_max_seconds
         cfg = scoring_config if scoring_config is not None else load_scoring_config()
         vision_cfg = cfg.get("vision", {})
         self.vision_min_text_length = int(vision_cfg.get("min_text_length", 200))
@@ -172,16 +199,41 @@ class GeminiAnalyzer:
                 img_bytes, mime_type = downloaded
                 contents.append(types.Part.from_bytes(data=img_bytes, mime_type=mime_type))
 
-        response = client.models.generate_content(
-            model=self.model_name,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=LLMAnalysisResult,
-                temperature=0.1,
-            ),
-        )
+        response = None
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = client.models.generate_content(
+                    model=self.model_name,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        response_mime_type="application/json",
+                        response_schema=LLMAnalysisResult,
+                        temperature=0.1,
+                    ),
+                )
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt >= self.max_retries or not _is_retryable_error(exc):
+                    raise
+                delay = min(
+                    self.backoff_max_seconds,
+                    self.backoff_base_seconds * (2 ** attempt),
+                ) + random.uniform(0.0, 1.0)
+                logger.warning(
+                    "Gemini 일시 오류 재시도 (%d/%d, %.1f초 대기): %s",
+                    attempt + 1,
+                    self.max_retries,
+                    delay,
+                    exc,
+                )
+                time.sleep(delay)
+
+        if response is None:
+            raise last_exc or RuntimeError("Gemini 응답을 받지 못했습니다.")
+
         if getattr(response, "parsed", None) is not None:
             if isinstance(response.parsed, LLMAnalysisResult):
                 return response.parsed

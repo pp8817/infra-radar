@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 from bs4 import BeautifulSoup
 
-from src.crawlers.base import BaseCrawler
+from src.crawlers.base import BaseCrawler, is_target_region
 from src.models import CrawlResult, RawJob
 
 logger = logging.getLogger(__name__)
@@ -54,7 +54,7 @@ class SaraminCrawler(BaseCrawler):
         encoded = quote(keyword)
         return (
             f"{SARAMIN_BASE_URL}/zf_user/search/recruit"
-            f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4"
+            f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4&loc_mcd=101000,102000"
         )
 
     def _headers(self, referer: str | None = None) -> dict[str, str]:
@@ -205,7 +205,22 @@ class SaraminCrawler(BaseCrawler):
                             logger.warning("[saramin] 목록 파싱 실패 (%s p.%d): %s", keyword, page_no, exc)
                             continue
 
-                        for summary in summaries[: self.max_jobs_per_keyword]:
+                        skipped_region = 0
+                        kept_summaries = []
+                        for summary in summaries:
+                            if is_target_region(summary.get("work_address", "")):
+                                kept_summaries.append(summary)
+                            else:
+                                skipped_region += 1
+                        if skipped_region:
+                            logger.info(
+                                "[saramin] 지역 사전 필터 스킵 (%s p.%d): %d건",
+                                keyword,
+                                page_no,
+                                skipped_region,
+                            )
+
+                        for summary in kept_summaries[: self.max_jobs_per_keyword]:
                             job_id = summary["source_job_id"]
                             if job_id in collected:
                                 continue

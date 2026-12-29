@@ -20,6 +20,95 @@ USER_AGENTS = [
 ]
 
 
+TARGET_REGION_KEYWORDS: tuple[str, ...] = (
+    "경기",
+    "화성",
+    "수원",
+    "용인",
+    "오산",
+    "평택",
+    "성남",
+    "분당",
+    "판교",
+    "안양",
+    "평촌",
+    "과천",
+    "의왕",
+    "군포",
+    "동탄",
+    "광명",
+    "시흥",
+    "안산",
+    "부천",
+    "고양",
+    "파주",
+    "김포",
+    "이천",
+    "광주",
+    "하남",
+    "구리",
+    "남양주",
+    "의정부",
+    "양주",
+    "포천",
+    "여주",
+    "안성",
+    "양평",
+    "가평",
+    "연천",
+    "동두천",
+    "강남",
+    "서초",
+    "송파",
+    "구로",
+    "금천",
+    "영등포",
+    "마포",
+    "가산",
+)
+
+NON_TARGET_REGION_MARKERS: tuple[str, ...] = (
+    "서울",
+    "인천",
+    "부산",
+    "대구",
+    "대전",
+    "광주",
+    "울산",
+    "세종",
+    "강원",
+    "충북",
+    "충남",
+    "전북",
+    "전남",
+    "경북",
+    "경남",
+    "제주",
+)
+
+
+def is_target_region(text: str) -> bool:
+    """목록 카드의 지역 텍스트가 경기도 전체 또는 서울 주요 권역에 해당하는지 판별한다."""
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return True
+    # "경기 광주시" 등 경기도 지역은 우선 통과
+    if "경기" in cleaned:
+        return True
+    if any(kw in cleaned for kw in TARGET_REGION_KEYWORDS):
+        # 광역시 "광주" 단독 표기는 "경기"가 없으면 타 지역으로 간주할 수 있음
+        if "광주" in cleaned and "전남" in cleaned:
+            return False
+        if "광주" in cleaned and not any(k in cleaned for k in ("경기", "초월", "곤지암", "오포")):
+            if "광주광역시" in cleaned or "광주 " in cleaned:
+                return False
+        return True
+    # 비타깃 지역 표기가 명시된 경우만 사전 제외하고, 지역 정보가 불명확하면 상세에서 재확인
+    if any(marker in cleaned for marker in NON_TARGET_REGION_MARKERS):
+        return False
+    return True
+
+
 class BaseCrawler(ABC):
     """잡코리아·사람인 크롤러의 공통 베이스 클래스."""
 
@@ -30,7 +119,7 @@ class BaseCrawler(ABC):
         *,
         min_delay: float = 2.0,
         max_delay: float = 5.0,
-        max_pages_per_keyword: int = 1,
+        max_pages_per_keyword: int = 2,
         max_jobs_per_keyword: int = 20,
         timeout_ms: int = 20000,
     ) -> None:

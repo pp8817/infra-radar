@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from src.crawlers.base import is_target_region
 from src.enrichers.building_api import BuildingEnricher
 from src.enrichers.llm_analyzer import GeminiAnalyzer
 from src.main import run_pipeline
@@ -136,6 +140,69 @@ class TestStage2Pipeline(unittest.TestCase):
             rnd_job = next(j for j in payload["open_jobs"] if j["source_job_id"] == "MOCK-RND-05")
             self.assertEqual(rnd_job["series"]["repost_count"], 1)
             self.assertEqual(len(rnd_job["series"]["history"]), 2)
+
+    def test_is_target_region_pre_filter(self) -> None:
+        self.assertTrue(is_target_region("경기 화성시 동탄"))
+        self.assertTrue(is_target_region("경기 성남시 분당구"))
+        self.assertTrue(is_target_region("서울 강남구"))
+        self.assertTrue(is_target_region("서울 영등포구"))
+        self.assertTrue(is_target_region(""))  # 지역 정보 불명확 시 누락 방지
+        self.assertFalse(is_target_region("충북 음성군"))
+        self.assertFalse(is_target_region("전남광주 화순군"))
+        self.assertFalse(is_target_region("서울 광진구"))
+        self.assertFalse(is_target_region("부산 해운대구"))
+
+    def test_gemini_exponential_backoff_retries_on_503(self) -> None:
+        analyzer = GeminiAnalyzer(
+            api_key="dummy-key",
+            max_retries=3,
+            backoff_base_seconds=1.0,
+            backoff_max_seconds=10.0,
+        )
+        calls = {"count": 0}
+        expected = LLMAnalysisResult(total_score=88, one_line_summary="ok")
+
+        class FakeModels:
+            def generate_content(self, **_kwargs):
+                calls["count"] += 1
+                if calls["count"] < 3:
+                    raise RuntimeError("503 UNAVAILABLE: high demand")
+                return types.SimpleNamespace(parsed=expected, text="")
+
+        class FakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = FakeModels()
+
+        fake_genai = types.ModuleType("google.genai")
+        fake_genai.Client = FakeClient
+        fake_genai_types = types.ModuleType("google.genai.types")
+        fake_genai_types.GenerateContentConfig = lambda **kwargs: kwargs
+        fake_genai_types.Part = types.SimpleNamespace(from_bytes=lambda **kwargs: kwargs)
+        fake_genai.types = fake_genai_types
+        fake_google = types.ModuleType("google")
+        fake_google.genai = fake_genai
+
+        job = RawJob(
+            source="jobkorea",
+            source_job_id="retry-1",
+            company_name="테스트",
+            title="판교 IDC 기계설비",
+            content_text="담당업무: 항온항습기 운영 " * 20,
+        )
+        sleep_calls: list[float] = []
+        with (
+            patch.dict(
+                sys.modules,
+                {"google": fake_google, "google.genai": fake_genai, "google.genai.types": fake_genai_types},
+            ),
+            patch("src.enrichers.llm_analyzer.time.sleep", side_effect=lambda s: sleep_calls.append(s)),
+            patch("src.enrichers.llm_analyzer.random.uniform", return_value=0.0),
+        ):
+            res = analyzer.analyze(job, BuildingSpec())
+
+        self.assertEqual(calls["count"], 3)
+        self.assertEqual(sleep_calls, [1.0, 2.0])
+        self.assertEqual(res.one_line_summary, "ok")
 
 
 if __name__ == "__main__":

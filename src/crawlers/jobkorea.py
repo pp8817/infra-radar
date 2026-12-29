@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from typing import Any
 from urllib.parse import quote, urljoin
 
-from src.crawlers.base import BaseCrawler
+from src.crawlers.base import BaseCrawler, is_target_region
 from src.models import RawJob
+
+logger = logging.getLogger(__name__)
 
 JOBKOREA_BASE_URL = "https://www.jobkorea.co.kr"
 JOBKOREA_JOB_ID_RE = re.compile(r"/Recruit/GI_Read/(\d+)")
@@ -69,8 +72,10 @@ class JobkoreaCrawler(BaseCrawler):
         links = page.locator(SELECTORS["list_links"])
         found: list[tuple[str, str]] = []
         seen: set[str] = set()
+        skipped_region = 0
         for idx in range(links.count()):
-            href = links.nth(idx).get_attribute("href") or ""
+            link = links.nth(idx)
+            href = link.get_attribute("href") or ""
             match = JOBKOREA_JOB_ID_RE.search(href)
             if not match:
                 continue
@@ -78,7 +83,26 @@ class JobkoreaCrawler(BaseCrawler):
             if job_id in seen:
                 continue
             seen.add(job_id)
+
+            # 상위 카드 텍스트에서 지역 정보를 확인해 타 지역은 상세 페이지 방문 전 스킵한다.
+            card_text = ""
+            try:
+                card_text = link.evaluate(
+                    """el => {
+                        const card = el.closest('article, li, [data-sentry-component="CardJob"], [class*="Box_"], div[class*="card"]')
+                            || el.parentElement?.parentElement?.parentElement;
+                        return card ? (card.innerText || '') : '';
+                    }"""
+                )
+            except Exception:
+                card_text = ""
+            if card_text and not is_target_region(card_text):
+                skipped_region += 1
+                continue
+
             found.append((job_id, urljoin(JOBKOREA_BASE_URL, href.split("?")[0])))
+        if skipped_region:
+            logger.info("[jobkorea] 지역 사전 필터 스킵: %d건", skipped_region)
         return found
 
     def _safe_nonempty_heading(self, page: Any, selector: str) -> str:
