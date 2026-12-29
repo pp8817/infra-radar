@@ -29,14 +29,22 @@ class TestHardBlacklistFilter(unittest.TestCase):
         self.assertIn("스타필드", res.matched_keyword)
 
     def test_drops_avoid_role(self) -> None:
-        job = self._make_job("빌딩 관리원 모집", "영선 전담 및 주차관리 업무")
+        job = self._make_job("빌딩 영선 전담 및 주차관리 모집", "시설 보조")
         res = self.flt.evaluate(job)
         self.assertFalse(res.passed)
 
     def test_drops_avoid_shift(self) -> None:
-        job = self._make_job("오피스 설비 담당", "24시간 격일 근무 가능자", work_type="격일제")
+        job = self._make_job("오피스 설비 담당", "근무형태 확인", work_type="24시간 격일")
         res = self.flt.evaluate(job)
         self.assertFalse(res.passed)
+
+    def test_allows_welfare_hotel_resort_in_content(self) -> None:
+        job = self._make_job(
+            "판교 IDC 기계·공조 설비 엔지니어",
+            "담당업무: 항온항습기 및 터보냉동기 운영. 복리후생: 제휴 호텔·리조트 할인, 기숙사 오피스텔 제공.",
+        )
+        res = self.flt.evaluate(job)
+        self.assertTrue(res.passed)
 
     def test_keeps_construction_keyword_for_llm_review(self) -> None:
         job = self._make_job("판교 IDC 기계설비 엔지니어", "유지보수 및 설비 개선 공사 입회")

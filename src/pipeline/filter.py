@@ -33,6 +33,8 @@ class HardBlacklistFilter:
         ]
 
     def evaluate(self, job: RawJob) -> FilterResult:
+        # 본문 복리후생("제휴 호텔/리조트 할인", "기숙사 오피스텔") 오탐을 막기 위해 제목·근무형태만 즉시 Drop 검사한다.
+        hard_check_text = f"{job.title} {job.work_type}".lower()
         combined_text = f"{job.title} {job.work_type} {job.content_text}".lower()
 
         category_labels = {
@@ -42,7 +44,7 @@ class HardBlacklistFilter:
         }
         for category, keywords in self.categories.items():
             for keyword in keywords:
-                if keyword and keyword.lower() in combined_text:
+                if keyword and keyword.lower() in hard_check_text:
                     return FilterResult(
                         passed=False,
                         reason=f"{category_labels[category]}: {keyword}",
