@@ -66,7 +66,7 @@ python3 -m http.server 8765 -d docs
 
 | 환경변수 | 용도 | 발급처 |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | Gemini Flash (`gemini-2.5-flash`) 공고 맥락 분석·채점 | [Google AI Studio](https://aistudio.google.com/) |
+| `GEMINI_API_KEY` | Gemini Flash (`gemini-3.5-flash-lite`) 공고 맥락 분석·채점 | [Google AI Studio](https://aistudio.google.com/) |
 | `MOLIT_BUILDING_API_KEY` | 국토교통부 건축물대장 표제부 조회 (`getBrTitleInfo`) | [공공데이터포털](https://www.data.go.kr/) (`국토교통부_건축물대장정보 서비스`) |
 | `ADDRESS_API_KEY` | 근무지 주소 정제 및 법정동코드·번지 추출 | [카카오 개발자 콘솔](https://developers.kakao.com/) REST API 키 (`ADDRESS_API_PROVIDER=kakao`) 또는 [도로명주소 개발자센터](https://business.juso.go.kr/) (`ADDRESS_API_PROVIDER=juso`) |
 

@@ -13,7 +13,7 @@ from src.models import BuildingSpec, LLMAnalysisResult, RawJob
 
 logger = logging.getLogger(__name__)
 
-GEMINI_MODEL_NAME = "gemini-2.5-flash"
+GEMINI_MODEL_NAME = "gemini-3.5-flash-lite"
 
 SYSTEM_PROMPT = """당신은 대한민국 시설관리(FM)·데이터센터(IDC)·대형 설비 채용 공고를 분석하는 냉철한 설비 커리어 심사관입니다.
 
@@ -100,11 +100,11 @@ class GeminiAnalyzer:
         self,
         *,
         api_key: str | None = None,
-        model_name: str = GEMINI_MODEL_NAME,
+        model_name: str | None = None,
         scoring_config: dict[str, Any] | None = None,
     ) -> None:
         self.api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")
-        self.model_name = model_name
+        self.model_name = model_name or os.getenv("GEMINI_MODEL", GEMINI_MODEL_NAME)
         cfg = scoring_config if scoring_config is not None else load_scoring_config()
         vision_cfg = cfg.get("vision", {})
         self.vision_min_text_length = int(vision_cfg.get("min_text_length", 200))
