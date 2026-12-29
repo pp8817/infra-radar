@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 FacilityTier = Literal["IDC", "HOSPITAL", "RND_UTILITY", "LARGE_OFFICE", "UNKNOWN"]
 RoleFocus = Literal["MECHANICAL_HVAC", "INTEGRATED", "ELECTRICAL_ONLY", "CONSTRUCTION", "OTHER"]
-ShiftType = Literal["4조2교대", "3조2교대", "주간", "기타"]
+ShiftType = Literal["4조2교대", "4조3교대", "3조2교대", "주간", "기타"]
 BuildingLookupStatus = Literal["success", "fallback", "not_found", "skipped"]
 CrawlStatus = Literal["success", "failed"]
 
