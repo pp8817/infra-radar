@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T14:59:21+00:00",
-  "last_crawled_at": "2026-12-29T14:59:21+00:00",
+  "generated_at": "2026-12-29T16:41:14+00:00",
+  "last_crawled_at": "2026-12-29T16:41:14+00:00",
   "summary": {
-    "open_count": 3,
-    "recommended_count": 3,
+    "open_count": 13,
+    "recommended_count": 6,
     "closed_count": 1,
-    "total_count": 4
+    "total_count": 14
   },
   "open_jobs": [
     {
@@ -20,7 +20,7 @@
       "employment_type": "정규직",
       "salary_raw": "월 340만원 수준 (교대수당 포함)",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-18T00:00:00+00:00",
       "deadline_raw": "채용시 마감",
       "first_seen_at": "2026-12-29T14:59:21+00:00",
@@ -101,7 +101,7 @@
       "employment_type": "정규직",
       "salary_raw": "연봉 3,800만원",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-20T00:00:00+00:00",
       "deadline_raw": "2027-01-10",
       "first_seen_at": "2026-12-29T14:59:21+00:00",
@@ -183,7 +183,7 @@
       "employment_type": "계약직",
       "salary_raw": "월 320만원 (교대수당 포함)",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-19T00:00:00+00:00",
       "deadline_raw": "채용시 마감",
       "first_seen_at": "2026-12-29T14:59:21+00:00",
@@ -262,6 +262,838 @@
             "open_days": 10,
             "total_score": 87,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50577936",
+      "source": "jobkorea",
+      "source_job_id": "50577936",
+      "dedup_key": "0293177cb7723764",
+      "company_name": "존슨콘트롤즈인터내셔널코리아㈜",
+      "title": "[화성 삼성전자] HVAC Service Engineer(공조낸동 서비스 엔지니어)",
+      "work_address": "서울 중구",
+      "work_type": "월·화·수·목·금",
+      "employment_type": "정규직",
+      "salary_raw": "회사내규에 따름(면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-21",
+      "deadline_raw": "2027-01-21T23:59",
+      "first_seen_at": "2026-12-29T16:21:29+00:00",
+      "last_seen_at": "2026-12-29T16:21:29+00:00",
+      "closed_at": null,
+      "open_days": 8,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 84,
+      "is_recommended": true,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "Chiller",
+          "AHU",
+          "HVAC",
+          "York"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기사",
+          "공조냉동기계산업기사"
+        ],
+        "salary_summary": "회사내규에 따름(면접 후 결정)",
+        "risk_flags": [],
+        "one_line_summary": "화성 삼성전자 사업장의 존슨콘트롤즈 HVAC 서비스 엔지니어 신입/경력 공고로 기계·공조 실무 경험을 쌓기 매우 좋은 기회임.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 84
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577936",
+      "series": {
+        "dedup_key": "0293177cb7723764",
+        "repost_count": 0,
+        "avg_open_days": 8.0,
+        "history": [
+          {
+            "id": "jobkorea_50577936",
+            "source": "jobkorea",
+            "title": "[화성 삼성전자] HVAC Service Engineer(공조낸동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-29T16:21:29+00:00",
+            "last_seen_at": "2026-12-29T16:21:29+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 8,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577936"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50577924",
+      "source": "jobkorea",
+      "source_job_id": "50577924",
+      "dedup_key": "d6a21403ec6bbfcf",
+      "company_name": "존슨콘트롤즈인터내셔널코리아㈜",
+      "title": "[평택 삼성전자] HVAC Service Engineer(공조낸동 서비스 엔지니어)",
+      "work_address": "경기 평택시",
+      "work_type": "월·화·수·목·금",
+      "employment_type": "정규직",
+      "salary_raw": "회사내규에 따름(면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-21",
+      "deadline_raw": "2027-01-21T23:59",
+      "first_seen_at": "2026-12-29T16:21:34+00:00",
+      "last_seen_at": "2026-12-29T16:21:34+00:00",
+      "closed_at": null,
+      "open_days": 8,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 84,
+      "is_recommended": true,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "Chiller",
+          "York",
+          "AHU",
+          "HVAC"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기사",
+          "공조냉동기계산업기사"
+        ],
+        "salary_summary": "회사내규에 따름(면접 후 결정)",
+        "risk_flags": [
+          "건축물대장 정보가 fallback되어 정확한 연면적 및 주용도를 특정할 수 없음",
+          "현장이 삼성전자 평택캠퍼스 내 유틸리티/클린룸 연관 서비스 엔지니어 직무로 추정되나 정확한 소속 구분 확인 필요"
+        ],
+        "one_line_summary": "평택 삼성전자 현장 존슨콘트롤즈 HVAC 서비스 엔지니어 신입/경력 공고로, 공조냉동 중심의 우수한 실무 경력을 쌓을 수 있는 주간 근무 포지션입니다.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 84
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924",
+      "series": {
+        "dedup_key": "d6a21403ec6bbfcf",
+        "repost_count": 1,
+        "avg_open_days": 4.0,
+        "history": [
+          {
+            "id": "jobkorea_50577924",
+            "source": "jobkorea",
+            "title": "[평택 삼성전자] HVAC Service Engineer(공조낸동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-29T16:21:34+00:00",
+            "last_seen_at": "2026-12-29T16:21:34+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 8,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924"
+          },
+          {
+            "id": "saramin_55923448",
+            "source": "saramin",
+            "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:53+00:00",
+            "last_seen_at": "2026-12-29T16:33:53+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/23(토)",
+            "open_days": 0,
+            "total_score": 70,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55715148",
+      "source": "saramin",
+      "source_job_id": "55715148",
+      "dedup_key": "2215d9c45fe828b6",
+      "company_name": "(주)녹십자이엠",
+      "title": "[GC녹십자EM] 화순공무팀 ( 공조냉동 ,전기)",
+      "work_address": "전남광주 화순군",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2026-12-31",
+      "first_seen_at": "2026-12-29T16:33:58+00:00",
+      "last_seen_at": "2026-12-29T16:33:58+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 80,
+      "is_recommended": true,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [
+          "공조기(AHU)",
+          "냉동기",
+          "냉각탑",
+          "클린룸 차압 및 온습도 관리"
+        ],
+        "required_certs": [
+          "공조냉동기계산업기사",
+          "설비보전산업기사",
+          "가스산업기사"
+        ],
+        "preferred_certs": [
+          "에너지관리산업기사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "근무지가 전라남도 화순군으로 거주지(경기도 화성시)에서 출퇴근 불가 지역임",
+          "계약직 형태(1년 후 정규직 전환 심사)"
+        ],
+        "one_line_summary": "전남 화순 GC녹십자 공장 공조냉동 및 설비 유지보수 신입/경력 계약직 공고이나 거주지(화성)와 거리가 멀어 출퇴근이 불가합니다.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 80
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715148",
+      "series": {
+        "dedup_key": "2215d9c45fe828b6",
+        "repost_count": 1,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55896303",
+            "source": "saramin",
+            "title": "[GC녹십자EM] 수처리시설 유지보수관리(화순공무팀)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:25:15+00:00",
+            "last_seen_at": "2026-12-29T16:25:15+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-17",
+            "open_days": 0,
+            "total_score": 67,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55896303"
+          },
+          {
+            "id": "saramin_55715148",
+            "source": "saramin",
+            "title": "[GC녹십자EM] 화순공무팀 ( 공조냉동 ,전기)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:58+00:00",
+            "last_seen_at": "2026-12-29T16:33:58+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-31",
+            "open_days": 0,
+            "total_score": 80,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715148"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55897522",
+      "source": "saramin",
+      "source_job_id": "55897522",
+      "dedup_key": "15f55aa2df0f4ce3",
+      "company_name": "존슨콘트롤즈인터내셔널코리아(주)",
+      "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+      "work_address": "경기 화성시 병점구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-20",
+      "first_seen_at": "2026-12-29T16:33:50+00:00",
+      "last_seen_at": "2026-12-29T16:33:50+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 70,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "터보냉동기",
+          "보일러/열원"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기사",
+          "공조냉동기계산업기사",
+          "공조냉동기계기능사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [],
+        "one_line_summary": "삼성전자 화성 사업장 내 YORK 냉동기 유지보수 및 공조냉동 엔지니어 정규직 포지션",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 70
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522",
+      "series": {
+        "dedup_key": "15f55aa2df0f4ce3",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55897522",
+            "source": "saramin",
+            "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:50+00:00",
+            "last_seen_at": "2026-12-29T16:33:50+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-20",
+            "open_days": 0,
+            "total_score": 70,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55923448",
+      "source": "saramin",
+      "source_job_id": "55923448",
+      "dedup_key": "d6a21403ec6bbfcf",
+      "company_name": "존슨콘트롤즈인터내셔널코리아(주)",
+      "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+      "work_address": "경기 평택시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "~ 01/23(토)",
+      "first_seen_at": "2026-12-29T16:33:53+00:00",
+      "last_seen_at": "2026-12-29T16:33:53+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 70,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "YORK 냉동기"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기능사",
+          "공조냉동기계산업기사",
+          "공조냉동기계기사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [],
+        "one_line_summary": "평택 삼성전자 현장 YORK 냉동기 유지보수 및 공조냉동 서비스 엔지니어 정규직 채용",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 70
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448",
+      "series": {
+        "dedup_key": "d6a21403ec6bbfcf",
+        "repost_count": 1,
+        "avg_open_days": 4.0,
+        "history": [
+          {
+            "id": "jobkorea_50577924",
+            "source": "jobkorea",
+            "title": "[평택 삼성전자] HVAC Service Engineer(공조낸동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-29T16:21:34+00:00",
+            "last_seen_at": "2026-12-29T16:21:34+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 8,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924"
+          },
+          {
+            "id": "saramin_55923448",
+            "source": "saramin",
+            "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:53+00:00",
+            "last_seen_at": "2026-12-29T16:33:53+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/23(토)",
+            "open_days": 0,
+            "total_score": 70,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55896303",
+      "source": "saramin",
+      "source_job_id": "55896303",
+      "dedup_key": "2215d9c45fe828b6",
+      "company_name": "(주)녹십자이엠",
+      "title": "[GC녹십자EM] 수처리시설 유지보수관리(화순공무팀)",
+      "work_address": "전남광주 화순군",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-17",
+      "first_seen_at": "2026-12-29T16:25:15+00:00",
+      "last_seen_at": "2026-12-29T16:25:15+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 67,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "보일러",
+          "수처리시설",
+          "순수제조장치"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "에너지관리기능사",
+          "가스기능사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "계약직 공고 (1년 후 정규직 전환 심사)",
+          "근무지가 전라남도 화순군으로 지원자 거주지(경기 화성 병점)에서 출퇴근 불가한 원거리 지역임"
+        ],
+        "one_line_summary": "전남 화순 녹십자 공장 수처리/보일러 유틸리티 유지보수 신입/경력 계약직 공고로 원거리 및 계약직 리스크가 있음.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 67
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55896303",
+      "series": {
+        "dedup_key": "2215d9c45fe828b6",
+        "repost_count": 1,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55896303",
+            "source": "saramin",
+            "title": "[GC녹십자EM] 수처리시설 유지보수관리(화순공무팀)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:25:15+00:00",
+            "last_seen_at": "2026-12-29T16:25:15+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-17",
+            "open_days": 0,
+            "total_score": 67,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55896303"
+          },
+          {
+            "id": "saramin_55715148",
+            "source": "saramin",
+            "title": "[GC녹십자EM] 화순공무팀 ( 공조냉동 ,전기)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:58+00:00",
+            "last_seen_at": "2026-12-29T16:33:58+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-31",
+            "open_days": 0,
+            "total_score": 80,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715148"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55949728",
+      "source": "saramin",
+      "source_job_id": "55949728",
+      "dedup_key": "8fd8e1659891da0a",
+      "company_name": "스카우트피플",
+      "title": "반도체 설비 정비 기술팀 엔지니어 경력직원",
+      "work_address": "경기 용인시 기흥구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-13",
+      "first_seen_at": "2026-12-29T16:26:26+00:00",
+      "last_seen_at": "2026-12-29T16:26:26+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 64,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "빌딩 시설관리(FM)가 아닌 반도체 장비 메이커/셋업/수리 엔지니어 직무임"
+        ],
+        "one_line_summary": "용인 기흥 반도체 설비 정비 엔지니어 신입/경력 채용 공고로 빌딩 기계공조 설비 운영과는 직무 성격이 다름",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 64
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55949728",
+      "series": {
+        "dedup_key": "8fd8e1659891da0a",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55949728",
+            "source": "saramin",
+            "title": "반도체 설비 정비 기술팀 엔지니어 경력직원",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:26:26+00:00",
+            "last_seen_at": "2026-12-29T16:26:26+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-13",
+            "open_days": 0,
+            "total_score": 64,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55949728"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55689874",
+      "source": "saramin",
+      "source_job_id": "55689874",
+      "dedup_key": "04ca2c466dbfba12",
+      "company_name": "에이에스시",
+      "title": "반도체 설비 CS 엔지니어 공고",
+      "work_address": "경기 화성시 동탄구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "연봉:3",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2026-12-30",
+      "first_seen_at": "2026-12-29T16:28:38+00:00",
+      "last_seen_at": "2026-12-29T16:28:38+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 64,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "반도체 CMP 설비"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "건축물대장 주용도 미상 및 연면적 확인 불가로 유틸리티 현장 티어 점수 간접 적용(반도체 FAB 현장 명시)",
+          "시설관리(FM) 빌딩 공조 설비가 아닌 반도체 생산라인 제조 설비(CMP) CS 엔지니어 직무임"
+        ],
+        "one_line_summary": "삼성전자 반도체 FAB 내 CMP 설비 CS 엔지니어 신입·경력 채용 공고",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 64
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55689874",
+      "series": {
+        "dedup_key": "04ca2c466dbfba12",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55689874",
+            "source": "saramin",
+            "title": "반도체 설비 CS 엔지니어 공고",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:28:38+00:00",
+            "last_seen_at": "2026-12-29T16:28:38+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-30",
+            "open_days": 0,
+            "total_score": 64,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55689874"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55729118",
+      "source": "saramin",
+      "source_job_id": "55729118",
+      "dedup_key": "51781887fb862eec",
+      "company_name": "(주)동원에프앤비성남공장",
+      "title": "동원에프앤비 진천2공장 공무과 채용(보일러,가스, 공조냉동 )",
+      "work_address": "충북 진천군",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-01",
+      "first_seen_at": "2026-12-29T16:32:33+00:00",
+      "last_seen_at": "2026-12-29T16:32:33+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 64,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "보일러",
+          "공조냉동",
+          "유틸리티"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동산업기사",
+          "보일러기능사",
+          "가스기능사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "생산 공장 유틸리티 및 제조 설비 유지보수 업무로 일반적인 오피스/IDC/병원 시설관리와 직무 성격이 다소 다를 수 있음"
+        ],
+        "one_line_summary": "동원에프앤비 진천2공장 설비팀 신입 및 경력 무관 정규직 채용 공고",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 64
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55729118",
+      "series": {
+        "dedup_key": "51781887fb862eec",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55729118",
+            "source": "saramin",
+            "title": "동원에프앤비 진천2공장 공무과 채용(보일러,가스, 공조냉동 )",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:32:33+00:00",
+            "last_seen_at": "2026-12-29T16:32:33+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-01",
+            "open_days": 0,
+            "total_score": 64,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55729118"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50511804",
+      "source": "jobkorea",
+      "source_job_id": "50511804",
+      "dedup_key": "1371984c20297234",
+      "company_name": "환인제약",
+      "title": "상시 인재pool 등록(생산기계설비)",
+      "work_address": "경기 안성시, 화성시 만세구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "회사내규에 따름",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-09",
+      "deadline_raw": "2027-12-08T15:00",
+      "first_seen_at": "2026-12-29T16:18:21+00:00",
+      "last_seen_at": "2026-12-29T16:18:21+00:00",
+      "closed_at": null,
+      "open_days": 20,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 60,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "회사내규에 따름",
+        "risk_flags": [
+          "생산설비 및 생산관리 성향의 공고로 일반적인 빌딩 시설관리(FM)와 직무 결이 다를 수 있음",
+          "건축물대장 정보 조회 불가로 정확한 현장 규모 확인 제한"
+        ],
+        "one_line_summary": "환인제약 생산기계설비 신입·경력 상시 인재pool 공고로, 제약 공장 유틸리티/설비 엔지니어 직무입니다.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 60
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50511804",
+      "series": {
+        "dedup_key": "1371984c20297234",
+        "repost_count": 0,
+        "avg_open_days": 20.0,
+        "history": [
+          {
+            "id": "jobkorea_50511804",
+            "source": "jobkorea",
+            "title": "상시 인재pool 등록(생산기계설비)",
+            "status": "open",
+            "posted_at": "2026-12-09",
+            "first_seen_at": "2026-12-29T16:18:21+00:00",
+            "last_seen_at": "2026-12-29T16:18:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-12-08T15:00",
+            "open_days": 20,
+            "total_score": 60,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50511804"
           }
         ]
       }
