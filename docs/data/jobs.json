@@ -1,0 +1,367 @@
+{
+  "generated_at": "2026-12-29T14:59:21+00:00",
+  "last_crawled_at": "2026-12-29T14:59:21+00:00",
+  "summary": {
+    "open_count": 3,
+    "recommended_count": 3,
+    "closed_count": 1,
+    "total_count": 4
+  },
+  "open_jobs": [
+    {
+      "id": "jobkorea_MOCK-IDC-01",
+      "source": "jobkorea",
+      "source_job_id": "MOCK-IDC-01",
+      "dedup_key": "b456df35c4dffd0e",
+      "company_name": "에스텍시스템",
+      "title": "[판교 IDC] 데이터센터 기계·공조 설비 엔지니어 신입 채용",
+      "work_address": "경기도 성남시 분당구 판교역로 240",
+      "work_type": "4조2교대",
+      "employment_type": "정규직",
+      "salary_raw": "월 340만원 수준 (교대수당 포함)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-18T00:00:00+00:00",
+      "deadline_raw": "채용시 마감",
+      "first_seen_at": "2026-12-29T14:59:21+00:00",
+      "last_seen_at": "2026-12-29T14:59:21+00:00",
+      "closed_at": null,
+      "open_days": 11,
+      "building_area_sqm": 48500.0,
+      "building_main_purpose": "방송통신시설",
+      "building_lookup_status": "success",
+      "total_score": 97,
+      "is_recommended": true,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [
+          "항온항습기",
+          "터보냉동기",
+          "냉각탑",
+          "BMS/DCIM"
+        ],
+        "required_certs": [
+          "신입/경력무관"
+        ],
+        "preferred_certs": [
+          "공조냉동기계산업기사",
+          "전기기능사",
+          "기계설비유지관리자"
+        ],
+        "salary_summary": "월 340만원 수준 / 교대수당 포함",
+        "risk_flags": [],
+        "one_line_summary": "판교 대형 IDC 기계·공조 4조2교대 신입 진입 최상위 추천 공고",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 97
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/MOCK-IDC-01",
+      "series": {
+        "dedup_key": "b456df35c4dffd0e",
+        "repost_count": 0,
+        "avg_open_days": 11.0,
+        "history": [
+          {
+            "id": "jobkorea_MOCK-IDC-01",
+            "source": "jobkorea",
+            "title": "[판교 IDC] 데이터센터 기계·공조 설비 엔지니어 신입 채용",
+            "status": "open",
+            "posted_at": "2026-12-18T00:00:00+00:00",
+            "first_seen_at": "2026-12-29T14:59:21+00:00",
+            "last_seen_at": "2026-12-29T14:59:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시 마감",
+            "open_days": 11,
+            "total_score": 97,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/MOCK-IDC-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_MOCK-HOSP-02",
+      "source": "saramin",
+      "source_job_id": "MOCK-HOSP-02",
+      "dedup_key": "4ac9960f67263a8c",
+      "company_name": "한화63시티",
+      "title": "분당서울대병원 기계·열원 설비 운영(신입/경력무관)",
+      "work_address": "경기도 성남시 분당구 구미로 173번길 일대",
+      "work_type": "3조2교대",
+      "employment_type": "정규직",
+      "salary_raw": "연봉 3,800만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-20T00:00:00+00:00",
+      "deadline_raw": "2027-01-10",
+      "first_seen_at": "2026-12-29T14:59:21+00:00",
+      "last_seen_at": "2026-12-29T14:59:21+00:00",
+      "closed_at": null,
+      "open_days": 9,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 89,
+      "is_recommended": true,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "중앙공조(AHU)",
+          "흡수식냉온수기",
+          "보일러/열원"
+        ],
+        "required_certs": [
+          "신입 가능"
+        ],
+        "preferred_certs": [
+          "공조냉동기계산업기사",
+          "전기기능사"
+        ],
+        "salary_summary": "연봉 3,800만원 수준",
+        "risk_flags": [
+          "주소 일대 표기로 건축물대장 폴백(화이트리스트 통과)",
+          "공사 입회 키워드 포함(운영 중심)"
+        ],
+        "one_line_summary": "분당 대형 대학병원 열원·중앙공조 3조2교대 신입 가능 공고",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 89
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-HOSP-02",
+      "series": {
+        "dedup_key": "4ac9960f67263a8c",
+        "repost_count": 0,
+        "avg_open_days": 9.0,
+        "history": [
+          {
+            "id": "saramin_MOCK-HOSP-02",
+            "source": "saramin",
+            "title": "분당서울대병원 기계·열원 설비 운영(신입/경력무관)",
+            "status": "open",
+            "posted_at": "2026-12-20T00:00:00+00:00",
+            "first_seen_at": "2026-12-29T14:59:21+00:00",
+            "last_seen_at": "2026-12-29T14:59:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-10",
+            "open_days": 9,
+            "total_score": 89,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-HOSP-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_MOCK-RND-05",
+      "source": "saramin",
+      "source_job_id": "MOCK-RND-05",
+      "dedup_key": "bc8607b5ff2d5e69",
+      "company_name": "에스앤아이코퍼레이션",
+      "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 신입",
+      "work_address": "경기도 화성시 동탄대로 123",
+      "work_type": "3조2교대",
+      "employment_type": "계약직",
+      "salary_raw": "월 320만원 (교대수당 포함)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-19T00:00:00+00:00",
+      "deadline_raw": "채용시 마감",
+      "first_seen_at": "2026-12-29T14:59:21+00:00",
+      "last_seen_at": "2026-12-29T14:59:21+00:00",
+      "closed_at": null,
+      "open_days": 10,
+      "building_area_sqm": 62000.0,
+      "building_main_purpose": "교육연구시설",
+      "building_lookup_status": "success",
+      "total_score": 87,
+      "is_recommended": true,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "터보냉동기",
+          "중앙공조(AHU)",
+          "보일러/열원"
+        ],
+        "required_certs": [
+          "신입/경력무관"
+        ],
+        "preferred_certs": [
+          "공조냉동기계산업기사",
+          "전기기능사"
+        ],
+        "salary_summary": "월 320만원 / 교대수당 포함",
+        "risk_flags": [
+          "계약직 (과거 동일 현장 재공고 이력 있음)"
+        ],
+        "one_line_summary": "화성 동탄 대기업 R&D 유틸리티 기계·공조 3조2교대 재공고",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 87
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-05",
+      "series": {
+        "dedup_key": "bc8607b5ff2d5e69",
+        "repost_count": 1,
+        "avg_open_days": 12.0,
+        "history": [
+          {
+            "id": "saramin_MOCK-RND-OLD",
+            "source": "saramin",
+            "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 (마감 회차)",
+            "status": "closed",
+            "posted_at": "2026-11-10T00:00:00+00:00",
+            "first_seen_at": "2026-11-24T00:00:00+00:00",
+            "last_seen_at": "2026-11-24T00:00:00+00:00",
+            "closed_at": "2026-11-24T00:00:00+00:00",
+            "deadline_raw": "2026-11-24",
+            "open_days": 14,
+            "total_score": 82,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-OLD"
+          },
+          {
+            "id": "saramin_MOCK-RND-05",
+            "source": "saramin",
+            "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 신입",
+            "status": "open",
+            "posted_at": "2026-12-19T00:00:00+00:00",
+            "first_seen_at": "2026-12-29T14:59:21+00:00",
+            "last_seen_at": "2026-12-29T14:59:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시 마감",
+            "open_days": 10,
+            "total_score": 87,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-05"
+          }
+        ]
+      }
+    }
+  ],
+  "closed_jobs": [
+    {
+      "id": "saramin_MOCK-RND-OLD",
+      "source": "saramin",
+      "source_job_id": "MOCK-RND-OLD",
+      "dedup_key": "bc8607b5ff2d5e69",
+      "company_name": "에스앤아이코퍼레이션",
+      "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 (마감 회차)",
+      "work_address": "경기도 화성시 동탄대로 123",
+      "work_type": "3조2교대",
+      "employment_type": "계약직",
+      "salary_raw": "월 310만원 (교대수당 포함)",
+      "status": "closed",
+      "miss_count": 0,
+      "posted_at": "2026-11-10T00:00:00+00:00",
+      "deadline_raw": "2026-11-24",
+      "first_seen_at": "2026-11-24T00:00:00+00:00",
+      "last_seen_at": "2026-11-24T00:00:00+00:00",
+      "closed_at": "2026-11-24T00:00:00+00:00",
+      "open_days": 14,
+      "building_area_sqm": 62000.0,
+      "building_main_purpose": "교육연구시설",
+      "building_lookup_status": "success",
+      "total_score": 82,
+      "is_recommended": true,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "터보냉동기",
+          "중앙공조(AHU)",
+          "보일러/열원"
+        ],
+        "required_certs": [
+          "신입/경력무관"
+        ],
+        "preferred_certs": [
+          "공조냉동기계산업기사",
+          "전기기능사"
+        ],
+        "salary_summary": "월 310만원 / 교대수당 포함",
+        "risk_flags": [
+          "계약직 12개월 후 평가 전환"
+        ],
+        "one_line_summary": "화성 동탄 대기업 R&D센터 기계설비 3조2교대 이전 모집 회차",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 15,
+          "shift": 7,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 82
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-OLD",
+      "series": {
+        "dedup_key": "bc8607b5ff2d5e69",
+        "repost_count": 1,
+        "avg_open_days": 12.0,
+        "history": [
+          {
+            "id": "saramin_MOCK-RND-OLD",
+            "source": "saramin",
+            "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 (마감 회차)",
+            "status": "closed",
+            "posted_at": "2026-11-10T00:00:00+00:00",
+            "first_seen_at": "2026-11-24T00:00:00+00:00",
+            "last_seen_at": "2026-11-24T00:00:00+00:00",
+            "closed_at": "2026-11-24T00:00:00+00:00",
+            "deadline_raw": "2026-11-24",
+            "open_days": 14,
+            "total_score": 82,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-OLD"
+          },
+          {
+            "id": "saramin_MOCK-RND-05",
+            "source": "saramin",
+            "title": "[화성 동탄] 대기업 R&D센터 기계설비 유틸리티 운영 신입",
+            "status": "open",
+            "posted_at": "2026-12-19T00:00:00+00:00",
+            "first_seen_at": "2026-12-29T14:59:21+00:00",
+            "last_seen_at": "2026-12-29T14:59:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시 마감",
+            "open_days": 10,
+            "total_score": 87,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=MOCK-RND-05"
+          }
+        ]
+      }
+    }
+  ]
+}

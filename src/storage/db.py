@@ -1,0 +1,314 @@
+# SQLite(data/infra_radar.db) 스키마 초기화 및 crawl_runs/job_series/jobs CRUD를 담당한다.
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterator
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+class Database:
+    """Infra-Radar Archive용 SQLite 데이터베이스 래퍼."""
+
+    def __init__(self, db_path: str | Path) -> None:
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.init_schema()
+
+    @contextmanager
+    def connect(self) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON;")
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    def init_schema(self) -> None:
+        with self.connect() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS crawl_runs (
+                    run_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    source TEXT NOT NULL,
+                    started_at TEXT NOT NULL,
+                    finished_at TEXT,
+                    status TEXT NOT NULL CHECK(status IN ('running', 'success', 'failed')),
+                    fetched_count INTEGER NOT NULL DEFAULT 0,
+                    error_msg TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS job_series (
+                    dedup_key TEXT PRIMARY KEY,
+                    normalized_company TEXT NOT NULL,
+                    normalized_site TEXT NOT NULL,
+                    normalized_role TEXT NOT NULL,
+                    repost_count INTEGER NOT NULL DEFAULT 0,
+                    avg_open_days REAL,
+                    updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS jobs (
+                    id TEXT PRIMARY KEY,
+                    source TEXT NOT NULL,
+                    source_job_id TEXT NOT NULL,
+                    dedup_key TEXT NOT NULL,
+                    company_name TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    work_address TEXT DEFAULT '',
+                    work_type TEXT DEFAULT '',
+                    employment_type TEXT DEFAULT '',
+                    salary_raw TEXT DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open', 'closed')),
+                    miss_count INTEGER NOT NULL DEFAULT 0,
+                    posted_at TEXT,
+                    deadline_raw TEXT DEFAULT '',
+                    first_seen_at TEXT NOT NULL,
+                    last_seen_at TEXT NOT NULL,
+                    closed_at TEXT,
+                    building_area_sqm REAL,
+                    building_main_purpose TEXT,
+                    building_lookup_status TEXT DEFAULT 'fallback',
+                    total_score INTEGER NOT NULL DEFAULT 0,
+                    llm_analysis_json TEXT NOT NULL DEFAULT '{}',
+                    url TEXT DEFAULT '',
+                    FOREIGN KEY (dedup_key) REFERENCES job_series(dedup_key)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_jobs_source_status ON jobs(source, status);
+                CREATE INDEX IF NOT EXISTS idx_jobs_dedup_key ON jobs(dedup_key);
+                CREATE INDEX IF NOT EXISTS idx_jobs_total_score ON jobs(total_score DESC);
+                """
+            )
+
+    def start_crawl_run(self, source: str, started_at: str | None = None) -> int:
+        ts = started_at or utc_now_iso()
+        with self.connect() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO crawl_runs (source, started_at, status, fetched_count)
+                VALUES (?, ?, 'running', 0)
+                """,
+                (source, ts),
+            )
+            return int(cursor.lastrowid)
+
+    def finish_crawl_run(
+        self,
+        run_id: int,
+        status: str,
+        fetched_count: int,
+        error_msg: str = "",
+        finished_at: str | None = None,
+    ) -> None:
+        ts = finished_at or utc_now_iso()
+        with self.connect() as conn:
+            conn.execute(
+                """
+                UPDATE crawl_runs
+                SET finished_at = ?, status = ?, fetched_count = ?, error_msg = ?
+                WHERE run_id = ?
+                """,
+                (ts, status, fetched_count, error_msg or None, run_id),
+            )
+
+    def get_latest_crawl_time(self) -> str | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                """
+                SELECT MAX(finished_at) AS latest
+                FROM crawl_runs
+                WHERE status = 'success'
+                """
+            ).fetchone()
+            if row and row["latest"]:
+                return str(row["latest"])
+            return None
+
+    def upsert_job_series(
+        self,
+        dedup_key: str,
+        normalized_company: str,
+        normalized_site: str,
+        normalized_role: str,
+        updated_at: str | None = None,
+    ) -> None:
+        ts = updated_at or utc_now_iso()
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO job_series (
+                    dedup_key, normalized_company, normalized_site, normalized_role,
+                    repost_count, avg_open_days, updated_at
+                ) VALUES (?, ?, ?, ?, 0, NULL, ?)
+                ON CONFLICT(dedup_key) DO UPDATE SET
+                    normalized_company = excluded.normalized_company,
+                    normalized_site = excluded.normalized_site,
+                    normalized_role = excluded.normalized_role,
+                    updated_at = excluded.updated_at
+                """,
+                (dedup_key, normalized_company, normalized_site, normalized_role, ts),
+            )
+
+    def get_job_series(self, dedup_key: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM job_series WHERE dedup_key = ?",
+                (dedup_key,),
+            ).fetchone()
+            return dict(row) if row else None
+
+    def update_series_stats(
+        self,
+        dedup_key: str,
+        repost_count: int,
+        avg_open_days: float | None,
+        updated_at: str | None = None,
+    ) -> None:
+        ts = updated_at or utc_now_iso()
+        with self.connect() as conn:
+            conn.execute(
+                """
+                UPDATE job_series
+                SET repost_count = ?, avg_open_days = ?, updated_at = ?
+                WHERE dedup_key = ?
+                """,
+                (repost_count, avg_open_days, ts, dedup_key),
+            )
+
+    def upsert_job(self, job_data: dict[str, Any]) -> None:
+        analysis_json = job_data.get("llm_analysis_json")
+        if isinstance(analysis_json, dict):
+            analysis_json = json.dumps(analysis_json, ensure_ascii=False)
+        elif not analysis_json:
+            analysis_json = "{}"
+
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO jobs (
+                    id, source, source_job_id, dedup_key, company_name, title,
+                    work_address, work_type, employment_type, salary_raw,
+                    status, miss_count, posted_at, deadline_raw,
+                    first_seen_at, last_seen_at, closed_at,
+                    building_area_sqm, building_main_purpose, building_lookup_status,
+                    total_score, llm_analysis_json, url
+                ) VALUES (
+                    ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?,
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?
+                )
+                ON CONFLICT(id) DO UPDATE SET
+                    dedup_key = excluded.dedup_key,
+                    company_name = excluded.company_name,
+                    title = excluded.title,
+                    work_address = excluded.work_address,
+                    work_type = excluded.work_type,
+                    employment_type = excluded.employment_type,
+                    salary_raw = excluded.salary_raw,
+                    status = excluded.status,
+                    miss_count = excluded.miss_count,
+                    posted_at = COALESCE(excluded.posted_at, jobs.posted_at),
+                    deadline_raw = excluded.deadline_raw,
+                    last_seen_at = excluded.last_seen_at,
+                    closed_at = excluded.closed_at,
+                    building_area_sqm = excluded.building_area_sqm,
+                    building_main_purpose = excluded.building_main_purpose,
+                    building_lookup_status = excluded.building_lookup_status,
+                    total_score = excluded.total_score,
+                    llm_analysis_json = excluded.llm_analysis_json,
+                    url = excluded.url
+                """,
+                (
+                    job_data["id"],
+                    job_data["source"],
+                    job_data["source_job_id"],
+                    job_data["dedup_key"],
+                    job_data["company_name"],
+                    job_data["title"],
+                    job_data.get("work_address", ""),
+                    job_data.get("work_type", ""),
+                    job_data.get("employment_type", ""),
+                    job_data.get("salary_raw", ""),
+                    job_data.get("status", "open"),
+                    job_data.get("miss_count", 0),
+                    job_data.get("posted_at"),
+                    job_data.get("deadline_raw", ""),
+                    job_data["first_seen_at"],
+                    job_data["last_seen_at"],
+                    job_data.get("closed_at"),
+                    job_data.get("building_area_sqm"),
+                    job_data.get("building_main_purpose"),
+                    job_data.get("building_lookup_status", "fallback"),
+                    int(job_data.get("total_score", 0)),
+                    analysis_json,
+                    job_data.get("url", ""),
+                ),
+            )
+
+    def get_job(self, job_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            return dict(row) if row else None
+
+    def get_open_jobs_by_source(self, source: str) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM jobs WHERE source = ? AND status = 'open'",
+                (source,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def get_all_jobs(self) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute("SELECT * FROM jobs ORDER BY total_score DESC, last_seen_at DESC").fetchall()
+            return [dict(r) for r in rows]
+
+    def get_jobs_by_dedup_key(self, dedup_key: str) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT * FROM jobs
+                WHERE dedup_key = ?
+                ORDER BY COALESCE(posted_at, first_seen_at) ASC, id ASC
+                """,
+                (dedup_key,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def get_all_series_map(self) -> dict[str, dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute("SELECT * FROM job_series").fetchall()
+            return {str(r["dedup_key"]): dict(r) for r in rows}
+
+    def update_job_miss_and_status(
+        self,
+        job_id: str,
+        miss_count: int,
+        status: str,
+        closed_at: str | None,
+    ) -> None:
+        with self.connect() as conn:
+            conn.execute(
+                """
+                UPDATE jobs
+                SET miss_count = ?, status = ?, closed_at = ?
+                WHERE id = ?
+                """,
+                (miss_count, status, closed_at, job_id),
+            )

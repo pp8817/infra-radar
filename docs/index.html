@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- Infra-Radar Archive 정적 웹 대시보드 메인 HTML 문서다. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infra-Radar Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <!-- 상단 헤더 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-blue-600"></span>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900">Infra-Radar Archive</h1>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">v1.0 MVP</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">기계·공조 중심 대형 설비·IDC 채용 공고 누적 아카이브</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-export-notes" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+          내 메모 JSON 백업
+        </button>
+        <button id="btn-import-notes" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+          내 메모 JSON 복원
+        </button>
+        <input id="input-import-notes" type="file" accept="application/json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- 상단 요약 바 -->
+    <section aria-label="요약 통계" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">진행 중 공고</p>
+        <p id="stat-open-count" class="text-2xl font-bold text-slate-900 mt-1">-</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">80점 이상 추천</p>
+        <p id="stat-recommended-count" class="text-2xl font-bold text-blue-600 mt-1">-</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">누적 마감 아카이브</p>
+        <p id="stat-closed-count" class="text-2xl font-bold text-slate-700 mt-1">-</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">마지막 크롤링 시각</p>
+        <p id="stat-last-crawled" class="text-sm font-semibold text-slate-800 mt-2 truncate">-</p>
+      </div>
+    </section>
+
+    <!-- 메인 탭 + 필터 바 -->
+    <section class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2" role="tablist">
+          <button id="tab-open" type="button" role="tab" aria-selected="true" class="tab-btn tab-active">
+            진행 중 공고 <span id="tab-open-badge" class="ml-1 text-xs opacity-80">0</span>
+          </button>
+          <button id="tab-closed" type="button" role="tab" aria-selected="false" class="tab-btn">
+            마감 아카이브 <span id="tab-closed-badge" class="ml-1 text-xs opacity-80">0</span>
+          </button>
+        </div>
+        <div class="text-xs text-slate-500" id="result-count-label">표시 중: 0건</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+        <input id="filter-search" type="search" placeholder="회사명, 공고명, 설비 키워드 검색" class="lg:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="filter-tier" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">현장 티어 전체</option>
+          <option value="IDC">IDC / 데이터센터</option>
+          <option value="HOSPITAL">대학·대형병원</option>
+          <option value="RND_UTILITY">R&amp;D / 유틸리티</option>
+          <option value="LARGE_OFFICE">대형빌딩</option>
+        </select>
+        <select id="filter-shift" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">근무 형태 전체</option>
+          <option value="4조2교대">4조2교대</option>
+          <option value="3조2교대">3조2교대</option>
+          <option value="주간">주간</option>
+        </select>
+        <select id="filter-location" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">출퇴근 권역 전체</option>
+          <option value="1">1권역 (화성·수원·용인·오산·평택)</option>
+          <option value="2">2권역 (분당·판교·안양·과천·의왕·군포)</option>
+          <option value="3">3권역 (서울 강남·서초·송파·구로·금천)</option>
+        </select>
+        <select id="filter-my-status" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="">내 지원 상태 전체</option>
+          <option value="미검토">미검토</option>
+          <option value="관심">관심</option>
+          <option value="지원완료">지원완료</option>
+          <option value="서류탈락">서류탈락</option>
+          <option value="면접">면접</option>
+          <option value="보류">보류</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+          <input id="filter-entry-only" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+          <span>신입 / 경력무관만 보기</span>
+        </label>
+        <button id="btn-reset-filters" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">
+          필터 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- 알림 토스트 -->
+    <div id="status-banner" class="hidden rounded-lg px-4 py-2.5 text-sm border"></div>
+
+    <!-- 공고 카드 목록 -->
+    <section id="jobs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+    <!-- 빈 상태 -->
+    <div id="empty-state" class="hidden bg-white rounded-xl border border-dashed border-slate-300 p-10 text-center">
+      <p class="text-sm font-medium text-slate-700">조건에 맞는 공고가 없습니다.</p>
+      <p class="text-xs text-slate-500 mt-1">검색어나 필터 조건을 조정해 보세요.</p>
+    </div>
+  </main>
+
+  <!-- 공고 상세 드로어(모달) -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"></div>
+    <div class="relative h-full w-full flex justify-end">
+      <aside class="relative w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl p-6 space-y-6">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2" id="modal-badges"></div>
+            <h2 id="modal-title" class="text-lg font-bold text-slate-900"></h2>
+            <p id="modal-subtitle" class="text-sm text-slate-600"></p>
+          </div>
+          <button id="modal-close" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="닫기">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <div>
+            <p class="text-xs text-slate-500">LLM 한 줄 요약</p>
+            <p id="modal-summary" class="text-sm font-medium text-slate-900 mt-0.5"></p>
+          </div>
+          <a id="modal-origin-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition shrink-0">
+            원본 공고 보기 ↗
+          </a>
+        </div>
+
+        <!-- 점수 세부 내역 -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-900">점수 세부 내역 (Breakdown)</h3>
+            <span id="modal-total-score" class="text-sm font-bold text-blue-600"></span>
+          </div>
+          <div id="modal-breakdown" class="space-y-2"></div>
+        </section>
+
+        <!-- 건축물대장 & 기본 스펙 -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-lg border border-slate-200 p-3 space-y-1">
+            <p class="text-xs font-medium text-slate-500">건축물대장 스펙</p>
+            <p id="modal-building-spec" class="font-medium text-slate-800"></p>
+            <p id="modal-building-status" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-3 space-y-1">
+            <p class="text-xs font-medium text-slate-500">근무 / 급여 / 마감</p>
+            <p id="modal-work-info" class="font-medium text-slate-800"></p>
+            <p id="modal-deadline-info" class="text-xs text-slate-500"></p>
+          </div>
+        </section>
+
+        <!-- 설비 태그 & 자격증 -->
+        <section class="space-y-3">
+          <div>
+            <h3 class="text-xs font-semibold text-slate-500 mb-1.5">핵심 설비 태그</h3>
+            <div id="modal-equipments" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <h3 class="text-xs font-semibold text-slate-500 mb-1.5">필수 자격</h3>
+              <div id="modal-required-certs" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <h3 class="text-xs font-semibold text-slate-500 mb-1.5">우대 자격</h3>
+              <div id="modal-preferred-certs" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+          <div id="modal-risk-wrap" class="hidden">
+            <h3 class="text-xs font-semibold text-amber-700 mb-1.5">리스크 플래그</h3>
+            <div id="modal-risk-flags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 재공고 타임라인 -->
+        <section class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-900">재공고 타임라인</h3>
+            <span id="modal-series-summary" class="text-xs text-slate-500"></span>
+          </div>
+          <ol id="modal-timeline" class="border-l-2 border-slate-200 pl-4 space-y-2.5 text-xs"></ol>
+        </section>
+
+        <!-- 개인 관리 & 수동 메모 (localStorage 저장) -->
+        <section class="border-t border-slate-200 pt-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-900">개인 관리 &amp; 수동 메모</h3>
+            <span class="text-xs text-slate-400">브라우저 localStorage 자동 저장</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <label for="modal-user-status" class="text-xs font-medium text-slate-600">내 지원 상태</label>
+            <select id="modal-user-status" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="미검토">미검토</option>
+              <option value="관심">관심</option>
+              <option value="지원완료">지원완료</option>
+              <option value="서류탈락">서류탈락</option>
+              <option value="면접">면접</option>
+              <option value="보류">보류</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="modal-user-memo" class="text-xs font-medium text-slate-600">수동 메모 (지원자 수·나이대·경력·자격증·면접 메모)</label>
+            <textarea id="modal-user-memo" rows="4" placeholder="예: 지원자 14명 / 20대 후반~30대 초 / 공조산업기사 보유자 3명 / 1차 면접 일정 확인" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="modal-memo-saved-at" class="text-xs text-emerald-600"></span>
+            <button id="btn-save-memo" type="button" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition">
+              메모 저장
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
