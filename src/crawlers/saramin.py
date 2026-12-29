@@ -1,51 +1,81 @@
-# 사람인 채용 검색 목록 및 상세 페이지를 파싱하는 Playwright 크롤러다.
+# 사람인 검색 목록 및 상세(relay/view, view-detail)를 httpx+BeautifulSoup으로 수집하는 크롤러다.
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any
-from urllib.parse import quote, urljoin
+
+import httpx
+from bs4 import BeautifulSoup
 
 from src.crawlers.base import BaseCrawler
-from src.models import RawJob
+from src.models import CrawlResult, RawJob
+
+logger = logging.getLogger(__name__)
 
 SARAMIN_BASE_URL = "https://www.saramin.co.kr"
 SARAMIN_JOB_ID_RE = re.compile(r"rec_idx=(\d+)")
 
 # 실제 사이트 DOM 변경 시 이 상수만 수정한다.
 SELECTORS = {
-    "list_links": "a[href*='rec_idx=']",
-    "company_name": ".company_name, .title_inner a.company, [class*='company']",
-    "title": "h1.tit_job, .title_inner h1, h1",
-    "work_address": ".jv_summary .cont dl:has-text('근무지역') dd, .area_location",
-    "work_type": ".jv_summary .cont dl:has-text('근무일시') dd, .jv_summary .cont dl:has-text('근무형태') dd",
-    "employment_type": ".jv_summary .cont dl:has-text('근무형태') dd",
-    "salary_raw": ".jv_summary .cont dl:has-text('급여') dd",
-    "posted_at": ".info_period dt:has-text('시작일') + dd",
-    "deadline_raw": ".info_period dt:has-text('마감일') + dd, .info_period .end",
-    "content_container": ".jv_cont.jv_detail, .wrap_jv_cont, main",
-    "content_images": ".jv_cont.jv_detail img, .user_content img",
+    "list_items": ".item_recruit",
+    "item_title": ".job_tit a",
+    "item_company": ".corp_name a",
+    "item_conditions": ".job_condition span",
+    "item_deadline": ".job_date .date",
+    "detail_images": "img",
 }
+
+
+def _parse_meta_description(meta_desc: str) -> dict[str, str]:
+    """사람인 relay/view의 meta description에서 회사명, 급여, 마감일 등을 보조 추출한다."""
+    result: dict[str, str] = {}
+    if not meta_desc:
+        return result
+    deadline_match = re.search(r"마감일\s*:\s*([0-9\-./]+|상시채용|채용시)", meta_desc)
+    if deadline_match:
+        result["deadline_raw"] = deadline_match.group(1).strip()
+    parts = [p.strip() for p in meta_desc.split(",") if p.strip()]
+    if parts:
+        result["company_name"] = parts[0]
+    for part in parts:
+        if any(k in part for k in ("만원", "연봉", "월급", "시급", "면접 후 결정", "회사내규")):
+            result.setdefault("salary_raw", part)
+    return result
 
 
 class SaraminCrawler(BaseCrawler):
     source_name = "saramin"
 
     def build_search_url(self, keyword: str, page_no: int) -> str:
+        from urllib.parse import quote
+
         encoded = quote(keyword)
         return (
             f"{SARAMIN_BASE_URL}/zf_user/search/recruit"
             f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4"
         )
 
-    def parse_list_page(self, page: Any, list_url: str) -> list[tuple[str, str]]:
-        page.goto(list_url, wait_until="domcontentloaded")
-        page.wait_for_timeout(1200)
-        links = page.locator(SELECTORS["list_links"])
-        found: list[tuple[str, str]] = []
+    def _headers(self, referer: str | None = None) -> dict[str, str]:
+        headers = {
+            "User-Agent": self.pick_user_agent(),
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        }
+        if referer:
+            headers["Referer"] = referer
+        return headers
+
+    def parse_list_html(self, html: str) -> list[dict[str, str]]:
+        soup = BeautifulSoup(html, "html.parser")
+        items: list[dict[str, str]] = []
         seen: set[str] = set()
-        for idx in range(links.count()):
-            href = links.nth(idx).get_attribute("href") or ""
+
+        for card in soup.select(SELECTORS["list_items"]):
+            title_el = card.select_one(SELECTORS["item_title"])
+            if not title_el:
+                continue
+            href = str(title_el.get("href") or "")
             match = SARAMIN_JOB_ID_RE.search(href)
             if not match:
                 continue
@@ -53,33 +83,157 @@ class SaraminCrawler(BaseCrawler):
             if job_id in seen:
                 continue
             seen.add(job_id)
-            detail_url = f"{SARAMIN_BASE_URL}/zf_user/jobs/relay/view?rec_idx={job_id}"
-            if href.startswith("http"):
-                detail_url = urljoin(SARAMIN_BASE_URL, href)
-            found.append((job_id, detail_url))
-        return found
 
-    def parse_detail_page(self, page: Any, source_job_id: str, detail_url: str) -> RawJob | None:
-        page.goto(detail_url, wait_until="domcontentloaded")
-        page.wait_for_timeout(1000)
+            company_el = card.select_one(SELECTORS["item_company"])
+            conds = [s.get_text(" ", strip=True) for s in card.select(SELECTORS["item_conditions"])]
+            deadline_el = card.select_one(SELECTORS["item_deadline"])
 
-        title = self.safe_text(page, SELECTORS["title"])
-        company_name = self.safe_text(page, SELECTORS["company_name"])
+            items.append(
+                {
+                    "source_job_id": job_id,
+                    "title": title_el.get_text(" ", strip=True),
+                    "company_name": company_el.get_text(" ", strip=True) if company_el else "",
+                    "work_address": conds[0] if len(conds) >= 1 else "",
+                    "employment_type": conds[3] if len(conds) >= 4 else "",
+                    "deadline_raw": deadline_el.get_text(" ", strip=True) if deadline_el else "",
+                    "url": f"{SARAMIN_BASE_URL}/zf_user/jobs/relay/view?rec_idx={job_id}",
+                }
+            )
+
+        # 카드 셀렉터가 바뀐 경우를 위한 링크 폴백
+        if not items:
+            for link in soup.select("a[href*='rec_idx=']"):
+                href = str(link.get("href") or "")
+                match = SARAMIN_JOB_ID_RE.search(href)
+                if not match:
+                    continue
+                job_id = match.group(1)
+                if job_id in seen:
+                    continue
+                seen.add(job_id)
+                items.append(
+                    {
+                        "source_job_id": job_id,
+                        "title": link.get_text(" ", strip=True),
+                        "company_name": "",
+                        "work_address": "",
+                        "employment_type": "",
+                        "deadline_raw": "",
+                        "url": f"{SARAMIN_BASE_URL}/zf_user/jobs/relay/view?rec_idx={job_id}",
+                    }
+                )
+        return items
+
+    def fetch_detail_job(self, client: httpx.Client, summary: dict[str, str]) -> RawJob | None:
+        job_id = summary["source_job_id"]
+        view_url = f"{SARAMIN_BASE_URL}/zf_user/jobs/relay/view?rec_idx={job_id}"
+        detail_url = f"{SARAMIN_BASE_URL}/zf_user/jobs/relay/view-detail?rec_idx={job_id}"
+
+        meta_info: dict[str, str] = {}
+        og_title = ""
+        try:
+            view_resp = client.get(view_url, headers=self._headers())
+            view_resp.raise_for_status()
+            view_soup = BeautifulSoup(view_resp.text, "html.parser")
+            desc_el = view_soup.select_one("meta[name='description']")
+            if desc_el and desc_el.get("content"):
+                meta_info = _parse_meta_description(str(desc_el.get("content")))
+            og_el = view_soup.select_one("meta[property='og:title']")
+            if og_el and og_el.get("content"):
+                og_title = str(og_el.get("content")).strip()
+        except Exception as exc:
+            logger.debug("[saramin] view 메타 조회 실패 (id=%s): %s", job_id, exc)
+
+        content_text = ""
+        image_urls: list[str] = []
+        try:
+            detail_resp = client.get(detail_url, headers=self._headers(referer=view_url))
+            detail_resp.raise_for_status()
+            detail_soup = BeautifulSoup(detail_resp.text, "html.parser")
+            content_text = " ".join(detail_soup.get_text(" ", strip=True).split())
+            raw_imgs = [
+                str(img.get("src"))
+                for img in detail_soup.select(SELECTORS["detail_images"])
+                if str(img.get("src") or "").startswith("http")
+            ]
+            image_urls = [
+                u for u in raw_imgs if not any(noise in u.lower() for noise in ("logo", "icon", "badge"))
+            ][:10]
+        except Exception as exc:
+            logger.warning("[saramin] view-detail 조회 실패 (id=%s): %s", job_id, exc)
+
+        title = summary.get("title") or og_title
+        company_name = summary.get("company_name") or meta_info.get("company_name", "")
         if not title and not company_name:
             return None
 
+        work_address = summary.get("work_address", "")
+        addr_match = re.search(r"근무지\s+([가-힣0-9A-Za-z·()\- ]{2,40})", content_text)
+        if not work_address and addr_match:
+            work_address = addr_match.group(1).strip()
+
         return RawJob(
             source="saramin",
-            source_job_id=source_job_id,
+            source_job_id=job_id,
             company_name=company_name or "미상 기업",
             title=title or "제목 미상",
-            work_address=self.safe_text(page, SELECTORS["work_address"]),
-            work_type=self.safe_text(page, SELECTORS["work_type"]),
-            employment_type=self.safe_text(page, SELECTORS["employment_type"]),
-            salary_raw=self.safe_text(page, SELECTORS["salary_raw"]),
-            posted_at=self.safe_text(page, SELECTORS["posted_at"]) or None,
-            deadline_raw=self.safe_text(page, SELECTORS["deadline_raw"]),
-            content_text=self.safe_text(page, SELECTORS["content_container"]),
-            content_image_urls=self.safe_attr_list(page, SELECTORS["content_images"], "src"),
-            url=detail_url,
+            work_address=work_address,
+            work_type="",
+            employment_type=summary.get("employment_type", ""),
+            salary_raw=meta_info.get("salary_raw", ""),
+            posted_at=None,
+            deadline_raw=meta_info.get("deadline_raw") or summary.get("deadline_raw", ""),
+            content_text=content_text[:8000],
+            content_image_urls=image_urls,
+            url=view_url,
         )
+
+    def crawl(self, keywords: list[str]) -> CrawlResult:
+        """사람인 검색/상세 엔드포인트를 httpx로 수집하며 랜덤 딜레이 및 단일 공고 스킵을 적용한다."""
+        collected: dict[str, RawJob] = {}
+        try:
+            with httpx.Client(follow_redirects=True, timeout=self.timeout_ms / 1000.0) as client:
+                for keyword in keywords:
+                    for page_no in range(1, self.max_pages_per_keyword + 1):
+                        list_url = self.build_search_url(keyword, page_no)
+                        logger.info("[saramin] 검색 목록 조회: %s (p.%d)", keyword, page_no)
+                        try:
+                            resp = client.get(list_url, headers=self._headers())
+                            resp.raise_for_status()
+                            summaries = self.parse_list_html(resp.text)
+                        except Exception as exc:
+                            logger.warning("[saramin] 목록 파싱 실패 (%s p.%d): %s", keyword, page_no, exc)
+                            continue
+
+                        for summary in summaries[: self.max_jobs_per_keyword]:
+                            job_id = summary["source_job_id"]
+                            if job_id in collected:
+                                continue
+                            self.polite_delay()
+                            try:
+                                raw_job = self.fetch_detail_job(client, summary)
+                                if raw_job:
+                                    collected[job_id] = raw_job
+                            except Exception as exc:
+                                logger.warning("[saramin] 공고 상세 파싱 스킵 (id=%s): %s", job_id, exc)
+                        self.polite_delay()
+
+            return CrawlResult(source="saramin", status="success", jobs=list(collected.values()))
+        except Exception as exc:
+            logger.exception("[saramin] 크롤링 전체 실패: %s", exc)
+            return CrawlResult(
+                source="saramin",
+                status="failed",
+                jobs=list(collected.values()),
+                error_msg=str(exc),
+            )
+
+    def parse_list_page(self, page: Any, list_url: str) -> list[tuple[str, str]]:
+        # BaseCrawler 인터페이스 호환용 (실제 실행은 crawl()에서 httpx 사용)
+        page.goto(list_url, wait_until="domcontentloaded")
+        return [(item["source_job_id"], item["url"]) for item in self.parse_list_html(page.content())]
+
+    def parse_detail_page(self, page: Any, source_job_id: str, detail_url: str) -> RawJob | None:
+        # BaseCrawler 인터페이스 호환용 (실제 실행은 crawl()에서 httpx 사용)
+        with httpx.Client(follow_redirects=True, timeout=self.timeout_ms / 1000.0) as client:
+            return self.fetch_detail_job(client, {"source_job_id": source_job_id, "url": detail_url})

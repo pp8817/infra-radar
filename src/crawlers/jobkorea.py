@@ -1,7 +1,8 @@
-# 잡코리아 채용 검색 목록 및 상세 페이지를 파싱하는 Playwright 크롤러다.
+# 잡코리아 채용 검색 목록 및 상세 페이지를 JSON-LD 우선으로 파싱하는 Playwright 크롤러다.
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 from urllib.parse import quote, urljoin
@@ -15,17 +16,43 @@ JOBKOREA_JOB_ID_RE = re.compile(r"/Recruit/GI_Read/(\d+)")
 # 실제 사이트 DOM 변경 시 이 상수만 수정한다.
 SELECTORS = {
     "list_links": "a[href*='/Recruit/GI_Read/']",
-    "company_name": ".coName, .gir-company-name, [class*='CompanyName'], a.co_name",
-    "title": "h1, .tit, [class*='JobTitle']",
-    "work_address": ".tbList tr:has-text('근무지역') td, [class*='location'], .artReadCoInfo .tList",
-    "work_type": ".tbList tr:has-text('근무일시') td, .tbList tr:has-text('근무형태') td",
-    "employment_type": ".tbList tr:has-text('고용형태') td",
-    "salary_raw": ".tbList tr:has-text('급여') td",
-    "posted_at": ".date .t1, [class*='startDate'], .tbList tr:has-text('시작일') td",
-    "deadline_raw": ".date .t2, [class*='endDate'], .tbList tr:has-text('마감일') td",
-    "content_container": "#gib_frame, .artReadJobSum, .detail_content, main",
-    "content_images": "#gib_frame img, .detail_content img, .artReadDetail img",
+    "ld_json": "script[type='application/ld+json']",
+    "company_name": "h2.underline, .coName, .gir-company-name, [class*='CompanyName'], a.co_name",
+    "title": "main h1, h1.font-bold, .tit, [class*='JobTitle']",
+    "content_container": "main, #gib_frame, .artReadJobSum, .detail_content",
+    "content_images": "main img, #gib_frame img, .detail_content img, .artReadDetail img",
 }
+
+_EMP_MAP = {
+    "FULL_TIME": "정규직",
+    "PART_TIME": "파트타임",
+    "CONTRACTOR": "계약직",
+    "TEMPORARY": "계약직/파견",
+    "INTERN": "인턴",
+}
+
+
+def _extract_after_label(text: str, labels: tuple[str, ...]) -> str:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    for idx, line in enumerate(lines):
+        if line in labels and idx + 1 < len(lines):
+            return lines[idx + 1]
+    return ""
+
+
+def _parse_jobposting_jsonld(raw_scripts: list[str]) -> dict[str, Any]:
+    for raw in raw_scripts:
+        if not raw:
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        candidates = data if isinstance(data, list) else [data]
+        for item in candidates:
+            if isinstance(item, dict) and item.get("@type") == "JobPosting":
+                return item
+    return {}
 
 
 class JobkoreaCrawler(BaseCrawler):
@@ -54,27 +81,89 @@ class JobkoreaCrawler(BaseCrawler):
             found.append((job_id, urljoin(JOBKOREA_BASE_URL, href.split("?")[0])))
         return found
 
+    def _safe_nonempty_heading(self, page: Any, selector: str) -> str:
+        try:
+            locator = page.locator(selector)
+            for idx in range(min(locator.count(), 10)):
+                text = (locator.nth(idx).inner_text(timeout=2000) or "").strip()
+                if text:
+                    return text
+        except Exception:
+            return ""
+        return ""
+
     def parse_detail_page(self, page: Any, source_job_id: str, detail_url: str) -> RawJob | None:
         page.goto(detail_url, wait_until="domcontentloaded")
-        page.wait_for_timeout(1000)
+        page.wait_for_timeout(1200)
 
-        title = self.safe_text(page, SELECTORS["title"])
-        company_name = self.safe_text(page, SELECTORS["company_name"])
+        # 1) JSON-LD(JobPosting) 우선 파싱
+        ld_scripts: list[str] = []
+        try:
+            ld_scripts = page.locator(SELECTORS["ld_json"]).all_text_contents()
+        except Exception:
+            ld_scripts = []
+        ld = _parse_jobposting_jsonld(ld_scripts)
+
+        body_text = ""
+        try:
+            body_text = (page.locator("body").inner_text(timeout=4000) or "").strip()
+        except Exception:
+            body_text = ""
+
+        # 2) 필드 추출 (JSON-LD -> DOM/라벨 보조)
+        title = str(ld.get("title") or "").strip() or self._safe_nonempty_heading(page, SELECTORS["title"])
+        hiring_org = ld.get("hiringOrganization") if isinstance(ld.get("hiringOrganization"), dict) else {}
+        company_name = str(hiring_org.get("name") or "").strip() or self._safe_nonempty_heading(
+            page, SELECTORS["company_name"]
+        )
         if not title and not company_name:
             return None
+
+        job_loc = ld.get("jobLocation")
+        if isinstance(job_loc, list) and job_loc:
+            job_loc = job_loc[0]
+        addr_obj = job_loc.get("address") if isinstance(job_loc, dict) and isinstance(job_loc.get("address"), dict) else {}
+        ld_address = " ".join(
+            str(addr_obj.get(k) or "").strip()
+            for k in ("addressRegion", "addressLocality", "streetAddress")
+            if addr_obj.get(k)
+        ).strip()
+        work_address = (
+            _extract_after_label(body_text, ("근무지주소", "근무지역", "지역"))
+            or ld_address
+        )
+
+        emp_raw = ld.get("employmentType")
+        if isinstance(emp_raw, list):
+            emp_raw = emp_raw[0] if emp_raw else ""
+        employment_type = _EMP_MAP.get(str(emp_raw), str(emp_raw or "")).strip() or _extract_after_label(
+            body_text, ("고용형태",)
+        )
+
+        work_type = _extract_after_label(body_text, ("근무시간", "근무형태", "근무일시"))
+        salary_raw = _extract_after_label(body_text, ("급여",))
+        posted_at = str(ld.get("datePosted") or "").strip() or None
+        deadline_raw = str(ld.get("validThrough") or "").strip() or _extract_after_label(body_text, ("마감일", "접수마감"))
+
+        content_text = self.safe_text(page, SELECTORS["content_container"]) or body_text
+        image_urls = self.safe_attr_list(page, SELECTORS["content_images"], "src")
+        # 광고/트래킹/아이콘 이미지를 최대한 걸러낸다.
+        filtered_imgs = [
+            u for u in image_urls if not any(noise in u.lower() for noise in ("logo", "icon", "banner", "criteo", "ad."))
+        ]
 
         return RawJob(
             source="jobkorea",
             source_job_id=source_job_id,
             company_name=company_name or "미상 기업",
             title=title or "제목 미상",
-            work_address=self.safe_text(page, SELECTORS["work_address"]),
-            work_type=self.safe_text(page, SELECTORS["work_type"]),
-            employment_type=self.safe_text(page, SELECTORS["employment_type"]),
-            salary_raw=self.safe_text(page, SELECTORS["salary_raw"]),
-            posted_at=self.safe_text(page, SELECTORS["posted_at"]) or None,
-            deadline_raw=self.safe_text(page, SELECTORS["deadline_raw"]),
-            content_text=self.safe_text(page, SELECTORS["content_container"]),
-            content_image_urls=self.safe_attr_list(page, SELECTORS["content_images"], "src"),
+            work_address=work_address,
+            work_type=work_type,
+            employment_type=employment_type,
+            salary_raw=salary_raw,
+            posted_at=posted_at,
+            deadline_raw=deadline_raw,
+            content_text=content_text[:8000],
+            content_image_urls=filtered_imgs,
             url=detail_url,
         )
