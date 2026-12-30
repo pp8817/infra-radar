@@ -1,7 +1,7 @@
 # Infra-Radar Archive 스코어링 가중치 및 임계값 설정
 
 thresholds:
-  min_save_score: 60
+  min_save_score: 45
   recommend_score: 80
   small_building_cutoff_sqm: 10000
   miss_count_to_close: 2

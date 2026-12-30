@@ -110,7 +110,25 @@ _RETRYABLE_ERROR_MARKERS = (
 )
 
 
+class DailyQuotaExhaustedError(RuntimeError):
+    """Gemini 무료 일일 요청 한도(RPD)가 소진되었을 때 즉시 중단하기 위한 예외다."""
+
+
+_DAILY_QUOTA_MARKERS = (
+    "generaterequestsperday",
+    "per day limit exceeded",
+    "requests per day",
+)
+
+
+def _is_daily_quota_error(exc: Exception) -> bool:
+    msg = f"{type(exc).__name__} {exc}".lower()
+    return any(marker in msg for marker in _DAILY_QUOTA_MARKERS)
+
+
 def _is_retryable_error(exc: Exception) -> bool:
+    if _is_daily_quota_error(exc):
+        return False
     msg = f"{type(exc).__name__} {exc}".lower()
     return any(marker.lower() in msg for marker in _RETRYABLE_ERROR_MARKERS)
 
@@ -217,6 +235,8 @@ class GeminiAnalyzer:
                 break
             except Exception as exc:
                 last_exc = exc
+                if _is_daily_quota_error(exc):
+                    raise DailyQuotaExhaustedError(str(exc)) from exc
                 if attempt >= self.max_retries or not _is_retryable_error(exc):
                     raise
                 delay = min(

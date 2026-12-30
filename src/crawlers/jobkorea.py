@@ -63,8 +63,8 @@ class JobkoreaCrawler(BaseCrawler):
 
     def build_search_url(self, keyword: str, page_no: int) -> str:
         encoded = quote(keyword)
-        # 신입/경력무관 필터(careerType=1,4) 기준 검색 URL
-        return f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit&Page_No={page_no}&careerType=1,4"
+        # 신입/경력무관 필터(careerType=1,4) + 최신 등록순(Ord=RegDtDesc)
+        return f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit&Page_No={page_no}&careerType=1,4&Ord=RegDtDesc"
 
     def parse_list_page(self, page: Any, list_url: str) -> list[tuple[str, str]]:
         page.goto(list_url, wait_until="domcontentloaded")

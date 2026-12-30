@@ -106,6 +106,7 @@ function getFilteredJobs() {
   const location = document.getElementById("filter-location").value;
   const myStatus = document.getElementById("filter-my-status").value;
   const entryOnly = document.getElementById("filter-entry-only").checked;
+  const minScore = Number(document.getElementById("filter-min-score").value || 0);
 
   return baseList.filter((job) => {
     const a = job.llm_analysis || {};
@@ -116,6 +117,7 @@ function getFilteredJobs() {
     if (location && String(job.location_tier) !== location) return false;
     if (myStatus && note.status !== myStatus) return false;
     if (entryOnly && !a.entry_level_ok) return false;
+    if (minScore && Number(job.total_score || 0) < minScore) return false;
 
     if (search) {
       const hay = [
@@ -430,7 +432,7 @@ function bindEvents() {
   document.getElementById("tab-open").addEventListener("click", () => switchTab("open"));
   document.getElementById("tab-closed").addEventListener("click", () => switchTab("closed"));
 
-  ["filter-search", "filter-tier", "filter-shift", "filter-location", "filter-my-status", "filter-entry-only"].forEach((id) => {
+  ["filter-search", "filter-tier", "filter-shift", "filter-location", "filter-my-status", "filter-entry-only", "filter-min-score"].forEach((id) => {
     const el = document.getElementById(id);
     const evt = id === "filter-search" ? "input" : "change";
     el.addEventListener(evt, renderJobs);
@@ -442,6 +444,7 @@ function bindEvents() {
     document.getElementById("filter-shift").value = "";
     document.getElementById("filter-location").value = "";
     document.getElementById("filter-my-status").value = "";
+    document.getElementById("filter-min-score").value = "";
     document.getElementById("filter-entry-only").checked = false;
     renderJobs();
   });

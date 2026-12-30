@@ -54,7 +54,7 @@ class SaraminCrawler(BaseCrawler):
         encoded = quote(keyword)
         return (
             f"{SARAMIN_BASE_URL}/zf_user/search/recruit"
-            f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4&loc_mcd=101000,102000"
+            f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4&loc_mcd=101000,102000&sort=RD"
         )
 
     def _headers(self, referer: str | None = None) -> dict[str, str]:

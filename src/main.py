@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 from pathlib import Path
 from typing import Any
@@ -15,10 +16,11 @@ from src.config_loader import (
     load_keywords_config,
     load_scoring_config,
 )
+from src.crawlers.base import is_target_region
 from src.crawlers.jobkorea import JobkoreaCrawler
 from src.crawlers.saramin import SaraminCrawler
 from src.enrichers.building_api import BuildingEnricher
-from src.enrichers.llm_analyzer import GeminiAnalyzer
+from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
 from src.models import BuildingSpec, CrawlResult, LLMAnalysisResult, RawJob, ScoreBreakdown
 from src.pipeline.filter import HardBlacklistFilter
 from src.pipeline.lifecycle import LifecycleManager
@@ -280,6 +282,7 @@ def run_pipeline(
     *,
     mock: bool = False,
     dry_run: bool = False,
+    reanalyze: bool = False,
     db_path: str | Path = DEFAULT_DB_PATH,
     export_path: str | Path = DEFAULT_EXPORT_PATH,
 ) -> dict[str, Any]:
@@ -337,12 +340,16 @@ def run_pipeline(
     stats: dict[str, Any] = {
         "fetched": 0,
         "dropped_blacklist": 0,
+        "dropped_non_target_region": 0,
         "dropped_small_building": 0,
         "dropped_low_score": 0,
+        "reused_cached": 0,
         "saved": 0,
         "llm_errors": 0,
+        "quota_exhausted": False,
         "sources": {},
     }
+    quota_exhausted = False
 
     for result in crawl_results:
         run_id = db.start_crawl_run(result.source) if db is not None else None
@@ -354,11 +361,50 @@ def run_pipeline(
             job_pk = f"{job.source}_{job.source_job_id}"
             seen_ids.add(job_pk)
 
+            # 0단계: 이미 DB에 분석된 공고는 API/LLM 재호출 없이 기존 분석을 재사용해 last_seen_at만 갱신한다.
+            if not reanalyze and not mock and db is not None and lifecycle is not None:
+                existing = db.get_job(job_pk)
+                if existing is not None:
+                    try:
+                        cached_analysis = json.loads(existing.get("llm_analysis_json") or "{}")
+                    except json.JSONDecodeError:
+                        cached_analysis = {}
+                    lifecycle.record_seen_job(
+                        source=job.source,
+                        source_job_id=job.source_job_id,
+                        company_name=job.company_name or existing["company_name"],
+                        title=job.title or existing["title"],
+                        work_address=job.work_address or existing["work_address"],
+                        work_type=job.work_type or existing["work_type"],
+                        employment_type=job.employment_type or existing["employment_type"],
+                        salary_raw=job.salary_raw or existing["salary_raw"],
+                        posted_at=job.posted_at or existing["posted_at"],
+                        deadline_raw=job.deadline_raw or existing["deadline_raw"],
+                        building_area_sqm=existing["building_area_sqm"],
+                        building_main_purpose=existing["building_main_purpose"],
+                        building_lookup_status=existing["building_lookup_status"],
+                        total_score=int(existing["total_score"]),
+                        llm_analysis=cached_analysis,
+                        url=job.url or existing["url"],
+                        role_focus=str(cached_analysis.get("role_focus") or "OTHER"),
+                    )
+                    stats["reused_cached"] += 1
+                    continue
+
+            # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 LLM 호출 전 스킵한다.
+            if not mock and not is_target_region(job.work_address):
+                stats["dropped_non_target_region"] += 1
+                logger.info("[DROP-지역] %s (%s): 비대상 지역 (%s)", job.title, job_pk, job.work_address)
+                continue
+
             # 1단계: 하드 블랙리스트 필터
             flt = hard_filter.evaluate(job)
             if not flt.passed:
                 stats["dropped_blacklist"] += 1
                 logger.info("[DROP-1단계] %s (%s): %s", job.title, job_pk, flt.reason)
+                continue
+
+            if quota_exhausted:
                 continue
 
             # 2단계: 건축물대장 조회 + 화이트리스트 폴백 + 소규모 빌딩 컷오프
@@ -380,6 +426,12 @@ def run_pipeline(
                 else:
                     raw_analysis = analyzer.analyze(job, b_spec)
                 analysis = scorer.recalculate(raw_analysis)
+            except DailyQuotaExhaustedError as exc:
+                quota_exhausted = True
+                stats["quota_exhausted"] = True
+                stats["llm_errors"] += 1
+                logger.warning("[HALT-LLM] Gemini 일일 한도 소진으로 신규 LLM 분석을 중단합니다 (%s): %s", job_pk, exc)
+                continue
             except Exception as exc:
                 stats["llm_errors"] += 1
                 logger.warning("[SKIP-3단계] LLM 분석 실패 (%s): %s", job_pk, exc)
@@ -450,6 +502,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Infra-Radar Archive 파이프라인 실행기")
     parser.add_argument("--mock", action="store_true", help="실제 크롤링/API 호출 없이 샘플 공고 5건으로 실행")
     parser.add_argument("--dry-run", action="store_true", help="DB 및 JSON 저장 없이 파이프라인만 시뮬레이션")
+    parser.add_argument("--reanalyze", action="store_true", help="이미 DB에 저장된 공고도 API/LLM으로 다시 분석")
     parser.add_argument("--db-path", default=str(DEFAULT_DB_PATH), help="SQLite DB 경로")
     parser.add_argument("--output-path", default=str(DEFAULT_EXPORT_PATH), help="내보낼 jobs.json 경로")
     args = parser.parse_args()
@@ -458,6 +511,7 @@ def main() -> None:
     stats = run_pipeline(
         mock=args.mock,
         dry_run=args.dry_run,
+        reanalyze=args.reanalyze,
         db_path=args.db_path,
         export_path=args.output_path,
     )

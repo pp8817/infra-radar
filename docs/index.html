@@ -101,10 +101,18 @@
       </div>
 
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
-          <input id="filter-entry-only" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
-          <span>신입 / 경력무관만 보기</span>
-        </label>
+        <div class="flex items-center gap-4 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+            <input id="filter-entry-only" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>신입 / 경력무관만 보기</span>
+          </label>
+          <select id="filter-min-score" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">점수 전체 (45점+)</option>
+            <option value="60">60점 이상</option>
+            <option value="70">70점 이상</option>
+            <option value="80">80점 이상 추천</option>
+          </select>
+        </div>
         <button id="btn-reset-filters" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">
           필터 초기화
         </button>

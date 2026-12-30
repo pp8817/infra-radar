@@ -7,6 +7,9 @@ seed_keywords:
   - 공조냉동
   - 데이터센터 시설
   - IDC 설비
+  - 기계설비유지관리자
+  - 건물관리
+  - 유틸리티
 
 # 전기기사 단독 시드는 노이즈가 커서 제외 (우대/보조 키워드로만 활용)
 excluded_seed_keywords:
@@ -58,6 +61,21 @@ hard_blacklist:
     - 인테리어
     - CAD 설계
     - 영선 전담
+    - 기술영업
+    - 제품영업
+    - B2B 영업
+    - 인재Pool
+    - 인재풀
+    - Talent Pool
+    - 설계
+    - IT보안
+    - 전사IT
+    - PLC
+    - SCADA
+    - 현장소장
+    - 5년 이상
+    - 7년 이상
+    - 10년 이상
   avoid_shifts:
     - 격일제
     - 24시간 격일

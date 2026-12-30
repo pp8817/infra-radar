@@ -12,10 +12,11 @@ from unittest.mock import patch
 
 from src.crawlers.base import is_target_region
 from src.enrichers.building_api import BuildingEnricher
-from src.enrichers.llm_analyzer import GeminiAnalyzer
+from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
 from src.main import run_pipeline
-from src.models import BuildingSpec, LLMAnalysisResult, RawJob, ScoreBreakdown
+from src.models import BuildingSpec, CrawlResult, LLMAnalysisResult, RawJob, ScoreBreakdown
 from src.pipeline.scorer import JobScorer
+from src.storage.db import Database
 
 
 class TestStage2Pipeline(unittest.TestCase):
@@ -203,6 +204,95 @@ class TestStage2Pipeline(unittest.TestCase):
         self.assertEqual(calls["count"], 3)
         self.assertEqual(sleep_calls, [1.0, 2.0])
         self.assertEqual(res.one_line_summary, "ok")
+
+    def test_gemini_halts_immediately_on_daily_quota_error(self) -> None:
+        analyzer = GeminiAnalyzer(api_key="dummy-key", max_retries=3, backoff_base_seconds=1.0)
+        calls = {"count": 0}
+
+        class FakeModels:
+            def generate_content(self, **_kwargs):
+                calls["count"] += 1
+                raise RuntimeError("429 RESOURCE_EXHAUSTED: GenerateRequestsPerDayPerProjectPerModel-FreeTier limit 500")
+
+        class FakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = FakeModels()
+
+        fake_genai = types.ModuleType("google.genai")
+        fake_genai.Client = FakeClient
+        fake_genai_types = types.ModuleType("google.genai.types")
+        fake_genai_types.GenerateContentConfig = lambda **kwargs: kwargs
+        fake_genai_types.Part = types.SimpleNamespace(from_bytes=lambda **kwargs: kwargs)
+        fake_genai.types = fake_genai_types
+        fake_google = types.ModuleType("google")
+        fake_google.genai = fake_genai
+
+        job = RawJob(
+            source="saramin",
+            source_job_id="quota-1",
+            company_name="테스트",
+            title="판교 IDC 기계설비",
+            content_text="담당업무: 항온항습기 운영 " * 20,
+        )
+        sleep_calls: list[float] = []
+        with (
+            patch.dict(
+                sys.modules,
+                {"google": fake_google, "google.genai": fake_genai, "google.genai.types": fake_genai_types},
+            ),
+            patch("src.enrichers.llm_analyzer.time.sleep", side_effect=lambda s: sleep_calls.append(s)),
+        ):
+            with self.assertRaises(DailyQuotaExhaustedError):
+                analyzer.analyze(job, BuildingSpec())
+
+        self.assertEqual(calls["count"], 1)
+        self.assertEqual(sleep_calls, [])
+
+    def test_pipeline_reuses_cached_analysis_for_existing_job(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = Path(tmpdir) / "cache.db"
+            out_path = Path(tmpdir) / "jobs.json"
+            db = Database(db_path)
+            db.upsert_job_series("k1", "에스텍시스템", "분당구", "mechanical_hvac")
+            db.upsert_job(
+                {
+                    "id": "jobkorea_CACHED-1",
+                    "source": "jobkorea",
+                    "source_job_id": "CACHED-1",
+                    "dedup_key": "k1",
+                    "company_name": "에스텍시스템",
+                    "title": "판교 IDC 기계설비",
+                    "work_address": "경기도 성남시 분당구 판교역로 240",
+                    "status": "open",
+                    "miss_count": 1,
+                    "first_seen_at": "2026-12-20T00:00:00+00:00",
+                    "last_seen_at": "2026-12-29T00:00:00+00:00",
+                    "building_lookup_status": "success",
+                    "total_score": 88,
+                    "llm_analysis_json": {"role_focus": "MECHANICAL_HVAC", "total_score": 88},
+                    "url": "https://example.com/1",
+                }
+            )
+            cached_job = RawJob(
+                source="jobkorea",
+                source_job_id="CACHED-1",
+                company_name="에스텍시스템",
+                title="판교 IDC 기계설비",
+                work_address="경기도 성남시 분당구 판교역로 240",
+                content_text="담당업무: 항온항습기",
+            )
+            with (
+                patch("src.main.JobkoreaCrawler.crawl", return_value=CrawlResult(source="jobkorea", status="success", jobs=[cached_job])),
+                patch("src.main.SaraminCrawler.crawl", return_value=CrawlResult(source="saramin", status="success", jobs=[])),
+                patch("src.main.GeminiAnalyzer.analyze", side_effect=AssertionError("LLM must not be called for cached job")),
+            ):
+                stats = run_pipeline(mock=False, db_path=db_path, export_path=out_path)
+
+            self.assertEqual(stats["reused_cached"], 1)
+            self.assertEqual(stats["llm_errors"], 0)
+            updated = db.get_job("jobkorea_CACHED-1")
+            assert updated is not None
+            self.assertEqual(updated["miss_count"], 0)
 
 
 if __name__ == "__main__":
