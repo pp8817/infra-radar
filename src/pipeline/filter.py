@@ -41,16 +41,19 @@ class HardBlacklistFilter:
         company_name: str = "",
         employment_type: str = "",
         work_type: str = "",
+        ignore_keywords: set[str] | None = None,
     ) -> FilterResult:
         """목록 카드 단계에서 제목·회사명·고용형태·근무형태만으로 사전 스킵 여부를 판별한다."""
+        ignored = {k.lower() for k in (ignore_keywords or set())}
+
         company_lower = (company_name or "").lower()
         for kw in self.avoid_companies:
-            if kw and kw.lower() in company_lower:
+            if kw and kw.lower() not in ignored and kw.lower() in company_lower:
                 return FilterResult(passed=False, reason=f"단순 파견/아웃소싱 제외: {kw}", matched_keyword=kw)
 
         emp_lower = (employment_type or "").lower()
         for kw in self.avoid_employment_types:
-            if kw and kw.lower() in emp_lower:
+            if kw and kw.lower() not in ignored and kw.lower() in emp_lower:
                 return FilterResult(passed=False, reason=f"고용형태 제외: {kw}", matched_keyword=kw)
 
         hard_check_text = f"{title} {work_type}".lower()
@@ -61,7 +64,7 @@ class HardBlacklistFilter:
         )
         for label, keywords in checks:
             for keyword in keywords:
-                if keyword and keyword.lower() in hard_check_text:
+                if keyword and keyword.lower() not in ignored and keyword.lower() in hard_check_text:
                     return FilterResult(
                         passed=False,
                         reason=f"{label}: {keyword}",

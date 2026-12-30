@@ -74,6 +74,14 @@ class TestHardBlacklistFilter(unittest.TestCase):
             res = self.flt.evaluate_card(title=title, company_name="테스트")
             self.assertFalse(res.passed, msg=title)
 
+    def test_evaluate_card_ignore_keywords_prevents_welfare_false_positive(self) -> None:
+        res = self.flt.evaluate_card(
+            title="판교 IDC 설비엔지니어 / 무료 주차 지원 / 보안구역 출입",
+            company_name="에스텍시스템",
+            ignore_keywords={"주차", "안내", "보안"},
+        )
+        self.assertTrue(res.passed)
+
 
 if __name__ == "__main__":
     unittest.main()

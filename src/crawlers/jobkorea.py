@@ -100,13 +100,30 @@ class JobkoreaCrawler(BaseCrawler):
             if card_text and not is_target_region(card_text):
                 skipped_region += 1
                 continue
-            if card_text and self.pre_filter is not None:
-                pf = self.pre_filter.evaluate_card(
-                    title=card_text,
-                    company_name=card_text,
-                    employment_type=card_text,
-                )
-                if not pf.passed:
+            if self.pre_filter is not None:
+                title_text = ""
+                try:
+                    title_text = (link.inner_text(timeout=1500) or "").strip()
+                except Exception:
+                    title_text = ""
+                # 제목 분리가 되면 제목 기준으로만 직무/현장 블랙리스트를 검사하고,
+                # 불가피하게 카드 전체 텍스트를 쓸 때는 복리후생 오탐 위험 키워드를 제외한다.
+                if title_text:
+                    pf = self.pre_filter.evaluate_card(
+                        title=title_text,
+                        company_name=card_text,
+                        employment_type=card_text,
+                    )
+                elif card_text:
+                    pf = self.pre_filter.evaluate_card(
+                        title=card_text,
+                        company_name=card_text,
+                        employment_type=card_text,
+                        ignore_keywords={"주차", "안내", "보안"},
+                    )
+                else:
+                    pf = None
+                if pf is not None and not pf.passed:
                     skipped_blacklist += 1
                     continue
 

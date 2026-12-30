@@ -301,6 +301,8 @@ class TestStage2Pipeline(unittest.TestCase):
         queries = build_search_queries(companies_cfg, keywords_cfg)
         self.assertIn("에스앤아이코퍼레이션", queries)
         self.assertIn("KT에스테이트", queries)
+        for added in ("존슨콘트롤즈", "삼구아이앤씨", "한화63시티", "자이에스앤디", "CBRE", "JLL", "HVAC", "공조냉동"):
+            self.assertIn(added, queries)
         self.assertIn("데이터센터", queries)
         self.assertIn("UPS", queries)
         self.assertNotIn("시설관리", queries)
