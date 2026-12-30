@@ -52,9 +52,10 @@ class SaraminCrawler(BaseCrawler):
         from urllib.parse import quote
 
         encoded = quote(keyword)
+        # 경력 필터 완화(신입·경력무관·경력 1~3년 허용), 서울·경기 + 최신 등록순
         return (
             f"{SARAMIN_BASE_URL}/zf_user/search/recruit"
-            f"?searchword={encoded}&recruitPage={page_no}&exp_cd=1,4&loc_mcd=101000,102000&sort=RD"
+            f"?searchword={encoded}&recruitPage={page_no}&loc_mcd=101000,102000&sort=RD"
         )
 
     def _headers(self, referer: str | None = None) -> dict[str, str]:
@@ -206,18 +207,29 @@ class SaraminCrawler(BaseCrawler):
                             continue
 
                         skipped_region = 0
+                        skipped_blacklist = 0
                         kept_summaries = []
                         for summary in summaries:
-                            if is_target_region(summary.get("work_address", "")):
-                                kept_summaries.append(summary)
-                            else:
+                            if not is_target_region(summary.get("work_address", "")):
                                 skipped_region += 1
-                        if skipped_region:
+                                continue
+                            if self.pre_filter is not None:
+                                pf = self.pre_filter.evaluate_card(
+                                    title=summary.get("title", ""),
+                                    company_name=summary.get("company_name", ""),
+                                    employment_type=summary.get("employment_type", ""),
+                                )
+                                if not pf.passed:
+                                    skipped_blacklist += 1
+                                    continue
+                            kept_summaries.append(summary)
+                        if skipped_region or skipped_blacklist:
                             logger.info(
-                                "[saramin] 지역 사전 필터 스킵 (%s p.%d): %d건",
+                                "[saramin] 카드 사전 필터 스킵 (%s p.%d): 지역=%d건, 블랙리스트=%d건",
                                 keyword,
                                 page_no,
                                 skipped_region,
+                                skipped_blacklist,
                             )
 
                         for summary in kept_summaries[: self.max_jobs_per_keyword]:

@@ -52,6 +52,28 @@ class TestHardBlacklistFilter(unittest.TestCase):
         self.assertTrue(res.passed)
         self.assertIn("공사", res.soft_review_hits)
 
+    def test_drops_dispatch_and_outsourcing_company(self) -> None:
+        dispatch_job = RawJob(
+            source="saramin",
+            source_job_id="d1",
+            company_name="에스텍시스템",
+            title="데이터센터 설비 기사",
+            employment_type="파견직",
+        )
+        self.assertFalse(self.flt.evaluate(dispatch_job).passed)
+
+        outsourcing = self.flt.evaluate_card(
+            title="건물 시설관리 기사",
+            company_name="(주)프로에스콤",
+            employment_type="정규직",
+        )
+        self.assertFalse(outsourcing.passed)
+
+    def test_drops_semiconductor_equipment_noise_in_card(self) -> None:
+        for title in ("반도체 장비 CS엔지니어 모집", "디스플레이 셋업 엔지니어", "교대 생산직 채용"):
+            res = self.flt.evaluate_card(title=title, company_name="테스트")
+            self.assertFalse(res.passed, msg=title)
+
 
 if __name__ == "__main__":
     unittest.main()

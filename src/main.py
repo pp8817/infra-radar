@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from src.config_loader import (
     DEFAULT_DB_PATH,
     DEFAULT_EXPORT_PATH,
+    load_companies_config,
     load_keywords_config,
     load_scoring_config,
 )
@@ -278,6 +279,20 @@ def build_mock_dataset() -> tuple[list[dict[str, Any]], list[CrawlResult], dict[
     return historical_closed, crawl_results, mock_buildings, mock_analyses
 
 
+def build_search_queries(
+    companies_cfg: dict[str, Any],
+    keywords_cfg: dict[str, Any],
+) -> list[str]:
+    """8:2 하이브리드 수집용 쿼리 목록(트랙1 타깃 운영사 + 트랙2 고순도 키워드)을 생성한다."""
+    companies = [str(c).strip() for c in companies_cfg.get("target_companies", []) if str(c).strip()]
+    high_purity = [
+        str(k).strip()
+        for k in (keywords_cfg.get("high_purity_keywords") or keywords_cfg.get("seed_keywords") or [])
+        if str(k).strip()
+    ]
+    return list(dict.fromkeys([*companies, *high_purity]))
+
+
 def run_pipeline(
     *,
     mock: bool = False,
@@ -287,6 +302,7 @@ def run_pipeline(
     export_path: str | Path = DEFAULT_EXPORT_PATH,
 ) -> dict[str, Any]:
     load_dotenv()
+    companies_cfg = load_companies_config()
     keywords_cfg = load_keywords_config()
     scoring_cfg = load_scoring_config()
 
@@ -331,10 +347,11 @@ def run_pipeline(
                     closed_at=item["closed_at"],
                 )
     else:
-        seed_keywords = [str(k) for k in keywords_cfg.get("seed_keywords", [])]
+        search_queries = build_search_queries(companies_cfg, keywords_cfg)
+        logger.info("8:2 하이브리드 검색 쿼리 %d개 실행", len(search_queries))
         crawl_results = [
-            JobkoreaCrawler().crawl(seed_keywords),
-            SaraminCrawler().crawl(seed_keywords),
+            JobkoreaCrawler(pre_filter=hard_filter).crawl(search_queries),
+            SaraminCrawler(pre_filter=hard_filter).crawl(search_queries),
         ]
 
     stats: dict[str, Any] = {

@@ -63,8 +63,8 @@ class JobkoreaCrawler(BaseCrawler):
 
     def build_search_url(self, keyword: str, page_no: int) -> str:
         encoded = quote(keyword)
-        # 신입/경력무관 필터(careerType=1,4) + 최신 등록순(Ord=RegDtDesc)
-        return f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit&Page_No={page_no}&careerType=1,4&Ord=RegDtDesc"
+        # 경력 필터 완화(신입·경력무관·경력 1~3년 허용) + 최신 등록순(Ord=RegDtDesc)
+        return f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit&Page_No={page_no}&Ord=RegDtDesc"
 
     def parse_list_page(self, page: Any, list_url: str) -> list[tuple[str, str]]:
         page.goto(list_url, wait_until="domcontentloaded")
@@ -73,6 +73,7 @@ class JobkoreaCrawler(BaseCrawler):
         found: list[tuple[str, str]] = []
         seen: set[str] = set()
         skipped_region = 0
+        skipped_blacklist = 0
         for idx in range(links.count()):
             link = links.nth(idx)
             href = link.get_attribute("href") or ""
@@ -84,7 +85,7 @@ class JobkoreaCrawler(BaseCrawler):
                 continue
             seen.add(job_id)
 
-            # 상위 카드 텍스트에서 지역 정보를 확인해 타 지역은 상세 페이지 방문 전 스킵한다.
+            # 상위 카드 텍스트에서 지역 및 블랙리스트(파견·아웃소싱·비타깃 직무)를 상세 방문 전 스킵한다.
             card_text = ""
             try:
                 card_text = link.evaluate(
@@ -99,10 +100,23 @@ class JobkoreaCrawler(BaseCrawler):
             if card_text and not is_target_region(card_text):
                 skipped_region += 1
                 continue
+            if card_text and self.pre_filter is not None:
+                pf = self.pre_filter.evaluate_card(
+                    title=card_text,
+                    company_name=card_text,
+                    employment_type=card_text,
+                )
+                if not pf.passed:
+                    skipped_blacklist += 1
+                    continue
 
             found.append((job_id, urljoin(JOBKOREA_BASE_URL, href.split("?")[0])))
-        if skipped_region:
-            logger.info("[jobkorea] 지역 사전 필터 스킵: %d건", skipped_region)
+        if skipped_region or skipped_blacklist:
+            logger.info(
+                "[jobkorea] 카드 사전 필터 스킵: 지역=%d건, 블랙리스트=%d건",
+                skipped_region,
+                skipped_blacklist,
+            )
         return found
 
     def _safe_nonempty_heading(self, page: Any, selector: str) -> str:

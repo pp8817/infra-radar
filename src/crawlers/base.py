@@ -122,12 +122,14 @@ class BaseCrawler(ABC):
         max_pages_per_keyword: int = 2,
         max_jobs_per_keyword: int = 20,
         timeout_ms: int = 20000,
+        pre_filter: Any = None,
     ) -> None:
         self.min_delay = min_delay
         self.max_delay = max_delay
         self.max_pages_per_keyword = max_pages_per_keyword
         self.max_jobs_per_keyword = max_jobs_per_keyword
         self.timeout_ms = timeout_ms
+        self.pre_filter = pre_filter
 
     def pick_user_agent(self) -> str:
         return random.choice(USER_AGENTS)

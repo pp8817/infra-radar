@@ -19,6 +19,13 @@ def load_yaml(path: Path) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+def load_companies_config(path: Path | None = None) -> dict[str, Any]:
+    target = path or (CONFIG_DIR / "companies.yaml")
+    if not target.exists():
+        return {}
+    return load_yaml(target)
+
+
 def load_keywords_config(path: Path | None = None) -> dict[str, Any]:
     return load_yaml(path or (CONFIG_DIR / "keywords.yaml"))
 

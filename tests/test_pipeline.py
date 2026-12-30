@@ -10,10 +10,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from src.config_loader import load_companies_config, load_keywords_config
 from src.crawlers.base import is_target_region
 from src.enrichers.building_api import BuildingEnricher
 from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
-from src.main import run_pipeline
+from src.main import build_search_queries, run_pipeline
 from src.models import BuildingSpec, CrawlResult, LLMAnalysisResult, RawJob, ScoreBreakdown
 from src.pipeline.scorer import JobScorer
 from src.storage.db import Database
@@ -293,6 +294,18 @@ class TestStage2Pipeline(unittest.TestCase):
             updated = db.get_job("jobkorea_CACHED-1")
             assert updated is not None
             self.assertEqual(updated["miss_count"], 0)
+
+    def test_hybrid_search_queries_combine_companies_and_high_purity_keywords(self) -> None:
+        companies_cfg = load_companies_config()
+        keywords_cfg = load_keywords_config()
+        queries = build_search_queries(companies_cfg, keywords_cfg)
+        self.assertIn("에스앤아이코퍼레이션", queries)
+        self.assertIn("KT에스테이트", queries)
+        self.assertIn("데이터센터", queries)
+        self.assertIn("UPS", queries)
+        self.assertNotIn("시설관리", queries)
+        self.assertNotIn("건물관리", queries)
+        self.assertEqual(len(queries), len(set(queries)))
 
 
 if __name__ == "__main__":
