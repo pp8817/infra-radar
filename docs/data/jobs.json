@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T17:51:15+00:00",
-  "last_crawled_at": "2026-12-30T05:52:41+00:00",
+  "generated_at": "2026-12-31T05:23:38+00:00",
+  "last_crawled_at": "2026-12-31T05:23:38+00:00",
   "summary": {
-    "open_count": 16,
-    "recommended_count": 3,
+    "open_count": 17,
+    "recommended_count": 4,
     "closed_count": 0,
-    "total_count": 16
+    "total_count": 17
   },
   "open_jobs": [
     {
@@ -106,9 +106,9 @@
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-29T16:21:34+00:00",
-      "last_seen_at": "2026-12-30T04:49:30+00:00",
+      "last_seen_at": "2026-12-31T05:13:07+00:00",
       "closed_at": null,
-      "open_days": 9,
+      "open_days": 10,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
@@ -149,22 +149,8 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 6.3,
+        "avg_open_days": 7.0,
         "history": [
-          {
-            "id": "jobkorea_50577644",
-            "source": "jobkorea",
-            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
-            "status": "open",
-            "posted_at": "2026-12-21",
-            "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-30T04:51:29+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
-            "total_score": 84,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
-          },
           {
             "id": "jobkorea_50577924",
             "source": "jobkorea",
@@ -172,12 +158,26 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-30T04:49:30+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
+            "open_days": 10,
             "total_score": 84,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924"
+          },
+          {
+            "id": "jobkorea_50577644",
+            "source": "jobkorea",
+            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-30T04:51:29+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 10,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
           },
           {
             "id": "saramin_55923448",
@@ -212,9 +212,9 @@
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-30T04:51:29+00:00",
-      "last_seen_at": "2026-12-30T04:51:29+00:00",
+      "last_seen_at": "2026-12-31T05:13:07+00:00",
       "closed_at": null,
-      "open_days": 9,
+      "open_days": 10,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
@@ -260,22 +260,8 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 6.3,
+        "avg_open_days": 7.0,
         "history": [
-          {
-            "id": "jobkorea_50577644",
-            "source": "jobkorea",
-            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
-            "status": "open",
-            "posted_at": "2026-12-21",
-            "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-30T04:51:29+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
-            "total_score": 84,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
-          },
           {
             "id": "jobkorea_50577924",
             "source": "jobkorea",
@@ -283,12 +269,26 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-30T04:49:30+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
+            "open_days": 10,
             "total_score": 84,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924"
+          },
+          {
+            "id": "jobkorea_50577644",
+            "source": "jobkorea",
+            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-30T04:51:29+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 10,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
           },
           {
             "id": "saramin_55923448",
@@ -308,6 +308,89 @@
       }
     },
     {
+      "id": "jobkorea_50607873",
+      "source": "jobkorea",
+      "source_job_id": "50607873",
+      "dedup_key": "f4516c787ebc6ecd",
+      "company_name": "에이치디씨랩스㈜",
+      "title": "[HDC랩스] 수원덕산병원 시설기사 채용",
+      "work_address": "경기 수원시 권선구",
+      "work_type": "08:30~17:30, 17:30~08:30",
+      "employment_type": "계약직",
+      "salary_raw": "월급 285만원(면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-28",
+      "deadline_raw": "2027-01-28T23:59",
+      "first_seen_at": "2026-12-31T05:01:28+00:00",
+      "last_seen_at": "2026-12-31T05:01:28+00:00",
+      "closed_at": null,
+      "open_days": 3,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 82,
+      "is_recommended": true,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조3교대",
+        "key_equipments": [
+          "공조냉동",
+          "가스점검",
+          "소방안전관리"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "가스기능사",
+          "공조냉동기계산업기사",
+          "소방안전관리자",
+          "전기기능사",
+          "기계정비기능사"
+        ],
+        "salary_summary": "월급 285만원",
+        "risk_flags": [
+          "계약직 12개월 포지션",
+          "주주야야비비 형태의 4조 3교대 근무"
+        ],
+        "one_line_summary": "수원덕산병원 대기업(HDC랩스) 시설관리 신입 및 경력직 채용 공고",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 82
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607873",
+      "series": {
+        "dedup_key": "f4516c787ebc6ecd",
+        "repost_count": 0,
+        "avg_open_days": 3.0,
+        "history": [
+          {
+            "id": "jobkorea_50607873",
+            "source": "jobkorea",
+            "title": "[HDC랩스] 수원덕산병원 시설기사 채용",
+            "status": "open",
+            "posted_at": "2026-12-28",
+            "first_seen_at": "2026-12-31T05:01:28+00:00",
+            "last_seen_at": "2026-12-31T05:01:28+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-28T23:59",
+            "open_days": 3,
+            "total_score": 82,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607873"
+          }
+        ]
+      }
+    },
+    {
       "id": "jobkorea_50574398",
       "source": "jobkorea",
       "source_job_id": "50574398",
@@ -319,7 +402,7 @@
       "employment_type": "계약직",
       "salary_raw": "월급 320만원",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-30T04:54:14+00:00",
@@ -380,97 +463,6 @@
             "open_days": 9,
             "total_score": 77,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574398"
-          }
-        ]
-      }
-    },
-    {
-      "id": "jobkorea_50577536",
-      "source": "jobkorea",
-      "source_job_id": "50577536",
-      "dedup_key": "15f55aa2df0f4ce3",
-      "company_name": "존슨콘트롤즈인터내셔널코리아㈜",
-      "title": "[ 화성 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
-      "work_address": "경기 화성시 병점구",
-      "work_type": "월·화·수·목·금",
-      "employment_type": "정규직",
-      "salary_raw": "회사내규에 따름(면접 후 결정)",
-      "status": "open",
-      "miss_count": 0,
-      "posted_at": "2026-12-21",
-      "deadline_raw": "2027-01-21T23:59",
-      "first_seen_at": "2026-12-30T04:51:22+00:00",
-      "last_seen_at": "2026-12-30T04:51:22+00:00",
-      "closed_at": null,
-      "open_days": 9,
-      "building_area_sqm": null,
-      "building_main_purpose": null,
-      "building_lookup_status": "fallback",
-      "total_score": 74,
-      "is_recommended": false,
-      "location_tier": 1,
-      "llm_analysis": {
-        "facility_tier": "RND_UTILITY",
-        "role_focus": "MECHANICAL_HVAC",
-        "entry_level_ok": true,
-        "requires_engineer_license": false,
-        "shift_type": "주간",
-        "key_equipments": [
-          "chiller",
-          "HVAC",
-          "York"
-        ],
-        "required_certs": [],
-        "preferred_certs": [
-          "공조냉동기계기능사",
-          "공조냉동기계기사"
-        ],
-        "salary_summary": "회사내규에 따름(면접 후 결정)",
-        "risk_flags": [],
-        "one_line_summary": "화성 삼성전자 내 존슨콘트롤즈 HVAC 서비스 엔지니어 주간근무 포지션으로 공조냉동 실무 경력 확보에 유리함.",
-        "score_breakdown": {
-          "facility": 25,
-          "equipment": 15,
-          "entry_fit": 20,
-          "shift": 4,
-          "location": 10,
-          "penalty": 0
-        },
-        "total_score": 74
-      },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577536",
-      "series": {
-        "dedup_key": "15f55aa2df0f4ce3",
-        "repost_count": 1,
-        "avg_open_days": 5.0,
-        "history": [
-          {
-            "id": "jobkorea_50577536",
-            "source": "jobkorea",
-            "title": "[ 화성 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
-            "status": "open",
-            "posted_at": "2026-12-21",
-            "first_seen_at": "2026-12-30T04:51:22+00:00",
-            "last_seen_at": "2026-12-30T04:51:22+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
-            "total_score": 74,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577536"
-          },
-          {
-            "id": "saramin_55897522",
-            "source": "saramin",
-            "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
-            "status": "open",
-            "posted_at": null,
-            "first_seen_at": "2026-12-29T16:33:50+00:00",
-            "last_seen_at": "2026-12-30T05:20:57+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-20",
-            "open_days": 1,
-            "total_score": 70,
-            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522"
           }
         ]
       }
@@ -548,6 +540,97 @@
             "open_days": 1,
             "total_score": 74,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55949728"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50577536",
+      "source": "jobkorea",
+      "source_job_id": "50577536",
+      "dedup_key": "15f55aa2df0f4ce3",
+      "company_name": "존슨콘트롤즈인터내셔널코리아㈜",
+      "title": "[ 화성 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
+      "work_address": "경기 화성시 병점구",
+      "work_type": "월·화·수·목·금",
+      "employment_type": "정규직",
+      "salary_raw": "회사내규에 따름(면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-21",
+      "deadline_raw": "2027-01-21T23:59",
+      "first_seen_at": "2026-12-30T04:51:22+00:00",
+      "last_seen_at": "2026-12-31T05:13:07+00:00",
+      "closed_at": null,
+      "open_days": 10,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 74,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "chiller",
+          "HVAC",
+          "York"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기능사",
+          "공조냉동기계기사"
+        ],
+        "salary_summary": "회사내규에 따름(면접 후 결정)",
+        "risk_flags": [],
+        "one_line_summary": "화성 삼성전자 내 존슨콘트롤즈 HVAC 서비스 엔지니어 주간근무 포지션으로 공조냉동 실무 경력 확보에 유리함.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 74
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577536",
+      "series": {
+        "dedup_key": "15f55aa2df0f4ce3",
+        "repost_count": 1,
+        "avg_open_days": 5.5,
+        "history": [
+          {
+            "id": "jobkorea_50577536",
+            "source": "jobkorea",
+            "title": "[ 화성 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-30T04:51:22+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 10,
+            "total_score": 74,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577536"
+          },
+          {
+            "id": "saramin_55897522",
+            "source": "saramin",
+            "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-29T16:33:50+00:00",
+            "last_seen_at": "2026-12-30T05:20:57+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-20",
+            "open_days": 1,
+            "total_score": 70,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522"
           }
         ]
       }
@@ -690,7 +773,7 @@
       "series": {
         "dedup_key": "15f55aa2df0f4ce3",
         "repost_count": 1,
-        "avg_open_days": 5.0,
+        "avg_open_days": 5.5,
         "history": [
           {
             "id": "jobkorea_50577536",
@@ -699,10 +782,10 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:22+00:00",
-            "last_seen_at": "2026-12-30T04:51:22+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
+            "open_days": 10,
             "total_score": 74,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577536"
           },
@@ -783,22 +866,8 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 6.3,
+        "avg_open_days": 7.0,
         "history": [
-          {
-            "id": "jobkorea_50577644",
-            "source": "jobkorea",
-            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
-            "status": "open",
-            "posted_at": "2026-12-21",
-            "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-30T04:51:29+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
-            "total_score": 84,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
-          },
           {
             "id": "jobkorea_50577924",
             "source": "jobkorea",
@@ -806,12 +875,26 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-30T04:49:30+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
+            "open_days": 10,
             "total_score": 84,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577924"
+          },
+          {
+            "id": "jobkorea_50577644",
+            "source": "jobkorea",
+            "title": "[ 평택 삼성전자] HVAC Service Engineer(공조냉동 서비스 엔지니어)",
+            "status": "open",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-30T04:51:29+00:00",
+            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 10,
+            "total_score": 84,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50577644"
           },
           {
             "id": "saramin_55923448",
@@ -842,7 +925,7 @@
       "employment_type": "계약직",
       "salary_raw": "월급 297만원(면접 후 결정)",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-29",
       "deadline_raw": "2027-01-29T23:59",
       "first_seen_at": "2026-12-30T04:52:37+00:00",
@@ -915,7 +998,7 @@
       "employment_type": "인턴",
       "salary_raw": "회사내규에 따름",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-29",
       "deadline_raw": "2027-01-04T23:59",
       "first_seen_at": "2026-12-30T04:43:41+00:00",
@@ -1065,7 +1148,7 @@
       "employment_type": "정규직",
       "salary_raw": "회사 내규에 따름 (면접 후 결정)",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-15",
       "deadline_raw": "2027-01-14T23:59",
       "first_seen_at": "2026-12-30T04:39:07+00:00",
@@ -1138,7 +1221,7 @@
       "employment_type": "정규직",
       "salary_raw": "회사내규에 따름",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-03",
       "deadline_raw": "2027-01-03T23:59",
       "first_seen_at": "2026-12-30T04:42:49+00:00",
@@ -1286,7 +1369,7 @@
       "employment_type": "정규직",
       "salary_raw": "회사내규에 따름",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": "2026-12-09",
       "deadline_raw": "2027-12-08T15:00",
       "first_seen_at": "2026-12-29T16:18:21+00:00",
