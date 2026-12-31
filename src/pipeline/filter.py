@@ -125,7 +125,7 @@ class HardBlacklistFilter:
             return "oem_cs"
         if any(k in haystack for k in ("idc", "데이터센터", "전산센터", "equinix", "kt클라우드", "lg cns 데이터센터", "방재기사")):
             return "idc"
-        if any(k in haystack for k in ("삼구아이앤씨", "티에스이엔씨", "스템코", "슈나이더", "schneider", "bms", "epms", "bems", "bas", "ddc", "유틸리티", "클린룸")):
+        if any(k in haystack for k in ("삼구아이앤씨", "티에스이엔씨", "스템코", "윈팩", "압축기", "수처리", "슈나이더", "schneider", "bms", "epms", "bems", "bas", "ddc", "유틸리티", "클린룸")):
             return "utility_vendor"
         if any(k in haystack for k in ("지식산업센터", "지산", "테크노밸리")):
             return "fm_knowledgesic"

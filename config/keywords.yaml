@@ -139,6 +139,11 @@ llm_whitelist_keywords:
   - 셋업
   - 트러블슈팅
   - Troubleshooting
+  - 압축기
+  - 수처리
+  - 항온항습기
+  - 냉각탑
+  - 공무
 
 # 우선 태깅 키워드 (LLM 주입 및 카드/상세 보조)
 priority_tag_keywords:
@@ -160,6 +165,11 @@ priority_tag_keywords:
   - 트러블슈팅
   - Troubleshooting
   - PM/BM
+  - 압축기
+  - 수처리
+  - 항온항습기
+  - 냉각탑
+  - 공무
 
 # 거처 이동 / 기숙사 제공 감지 키워드
 relocation_keywords:

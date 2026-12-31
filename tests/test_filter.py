@@ -97,6 +97,12 @@ class TestHardBlacklistFilter(unittest.TestCase):
         jisan_job = self._make_job("동탄 지식산업센터 시설관리 기사", "중앙공조 운전")
         self.assertEqual(self.flt.classify_site_type(jisan_job), "fm_knowledgesic")
 
+        winpac_job = self._make_job("윈팩 유틸리티 공무 설비", "압축기 수처리 냉각탑 운영")
+        self.assertEqual(self.flt.classify_site_type(winpac_job), "utility_vendor")
+        wtags = self.flt.extract_priority_tags(winpac_job)
+        for expected in ("압축기", "수처리", "냉각탑", "공무"):
+            self.assertIn(expected, wtags)
+
     def test_evaluate_card_ignore_keywords_prevents_welfare_false_positive(self) -> None:
         res = self.flt.evaluate_card(
             title="판교 IDC 설비엔지니어 / 무료 주차 지원 / 보안구역 출입",

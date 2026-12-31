@@ -347,6 +347,7 @@ class TestStage2Pipeline(unittest.TestCase):
             "한화63시티",
             "자이에스앤디",
             "Equinix",
+            "윈팩",
             "FST 칠러",
             "GST CS",
             "슈나이더 일렉트릭",
