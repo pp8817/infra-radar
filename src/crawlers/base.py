@@ -22,6 +22,7 @@ USER_AGENTS = [
 
 TARGET_REGION_KEYWORDS: tuple[str, ...] = (
     "경기",
+    "인천",
     "화성",
     "수원",
     "용인",
@@ -69,7 +70,6 @@ TARGET_REGION_KEYWORDS: tuple[str, ...] = (
 
 NON_TARGET_REGION_MARKERS: tuple[str, ...] = (
     "서울",
-    "인천",
     "부산",
     "대구",
     "대전",

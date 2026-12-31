@@ -48,14 +48,23 @@ def _parse_meta_description(meta_desc: str) -> dict[str, str]:
 class SaraminCrawler(BaseCrawler):
     source_name = "saramin"
 
+    def __init__(
+        self,
+        *,
+        max_consecutive_timeouts: int = 3,
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(**kwargs)
+        self.max_consecutive_timeouts = max_consecutive_timeouts
+
     def build_search_url(self, keyword: str, page_no: int) -> str:
         from urllib.parse import quote
 
         encoded = quote(keyword)
-        # 경력 필터 완화(신입·경력무관·경력 1~3년 허용), 서울·경기 + 최신 등록순
+        # 경력 필터 완화(신입·경력무관·경력 1~3년 허용), 서울·경기·인천 + 최신 등록순
         return (
             f"{SARAMIN_BASE_URL}/zf_user/search/recruit"
-            f"?searchword={encoded}&recruitPage={page_no}&loc_mcd=101000,102000&sort=RD"
+            f"?searchword={encoded}&recruitPage={page_no}&loc_mcd=101000,102000,108000&sort=RD"
         )
 
     def _headers(self, referer: str | None = None) -> dict[str, str]:
@@ -190,18 +199,43 @@ class SaraminCrawler(BaseCrawler):
         )
 
     def crawl(self, keywords: list[str]) -> CrawlResult:
-        """사람인 검색/상세 엔드포인트를 httpx로 수집하며 랜덤 딜레이 및 단일 공고 스킵을 적용한다."""
+        """사람인 검색/상세 엔드포인트를 httpx로 수집하며 연속 타임아웃 서킷 브레이커를 적용한다."""
         collected: dict[str, RawJob] = {}
+        consecutive_timeouts = 0
+        circuit_opened = False
         try:
             with httpx.Client(follow_redirects=True, timeout=self.timeout_ms / 1000.0) as client:
                 for keyword in keywords:
+                    if circuit_opened:
+                        break
                     for page_no in range(1, self.max_pages_per_keyword + 1):
+                        if circuit_opened:
+                            break
                         list_url = self.build_search_url(keyword, page_no)
                         logger.info("[saramin] 검색 목록 조회: %s (p.%d)", keyword, page_no)
                         try:
                             resp = client.get(list_url, headers=self._headers())
                             resp.raise_for_status()
+                            consecutive_timeouts = 0
                             summaries = self.parse_list_html(resp.text)
+                        except httpx.TimeoutException as exc:
+                            consecutive_timeouts += 1
+                            logger.warning(
+                                "[saramin] 목록 타임아웃 (%s p.%d, 연속 %d/%d): %s",
+                                keyword,
+                                page_no,
+                                consecutive_timeouts,
+                                self.max_consecutive_timeouts,
+                                exc,
+                            )
+                            if consecutive_timeouts >= self.max_consecutive_timeouts:
+                                logger.warning(
+                                    "[saramin] 연속 %d회 타임아웃으로 서킷 브레이커 작동 — 조기 중단합니다.",
+                                    consecutive_timeouts,
+                                )
+                                circuit_opened = True
+                                break
+                            continue
                         except Exception as exc:
                             logger.warning("[saramin] 목록 파싱 실패 (%s p.%d): %s", keyword, page_no, exc)
                             continue
@@ -245,6 +279,13 @@ class SaraminCrawler(BaseCrawler):
                                 logger.warning("[saramin] 공고 상세 파싱 스킵 (id=%s): %s", job_id, exc)
                         self.polite_delay()
 
+            if circuit_opened and not collected:
+                return CrawlResult(
+                    source="saramin",
+                    status="failed",
+                    jobs=[],
+                    error_msg=f"연속 {self.max_consecutive_timeouts}회 타임아웃으로 조기 중단 (IP 차단/지연 의심)",
+                )
             return CrawlResult(source="saramin", status="success", jobs=list(collected.values()))
         except Exception as exc:
             logger.exception("[saramin] 크롤링 전체 실패: %s", exc)

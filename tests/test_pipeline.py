@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 from src.config_loader import load_companies_config, load_keywords_config
 from src.crawlers.base import is_target_region
+from src.crawlers.saramin import SaraminCrawler
 from src.enrichers.building_api import BuildingEnricher
 from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
 from src.main import build_search_queries, run_pipeline
@@ -299,15 +300,58 @@ class TestStage2Pipeline(unittest.TestCase):
         companies_cfg = load_companies_config()
         keywords_cfg = load_keywords_config()
         queries = build_search_queries(companies_cfg, keywords_cfg)
-        self.assertIn("에스앤아이코퍼레이션", queries)
-        self.assertIn("KT에스테이트", queries)
-        for added in ("존슨콘트롤즈", "삼구아이앤씨", "한화63시티", "자이에스앤디", "CBRE", "JLL", "HVAC", "공조냉동"):
-            self.assertIn(added, queries)
-        self.assertIn("데이터센터", queries)
-        self.assertIn("UPS", queries)
+        for expected in (
+            "에스앤아이코퍼레이션",
+            "KT에스테이트",
+            "존슨콘트롤즈",
+            "한화63시티",
+            "자이에스앤디",
+            "LG CNS 데이터센터",
+            "KT클라우드 데이터센터",
+            "서브원 설비",
+            "CBRE 시설관리",
+            "JLL 시설관리",
+            "에스텍시스템 시설",
+            "아스타아이비에스 설비",
+            "삼구아이앤씨 시설",
+            "HVAC",
+            "공조냉동",
+            "데이터센터",
+            "UPS",
+        ):
+            self.assertIn(expected, queries)
+        self.assertNotIn("LG CNS", queries)
+        self.assertNotIn("에스텍시스템", queries)
         self.assertNotIn("시설관리", queries)
         self.assertNotIn("건물관리", queries)
         self.assertEqual(len(queries), len(set(queries)))
+
+    def test_saramin_circuit_breaker_stops_after_3_consecutive_timeouts(self) -> None:
+        import httpx
+
+        crawler = SaraminCrawler(max_pages_per_keyword=2, max_consecutive_timeouts=3, timeout_ms=20000)
+        attempts = {"count": 0}
+
+        class FakeClient:
+            def __init__(self, **_kwargs) -> None:
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def get(self, *_args, **_kwargs):
+                attempts["count"] += 1
+                raise httpx.ReadTimeout("timed out")
+
+        with patch("src.crawlers.saramin.httpx.Client", FakeClient):
+            res = crawler.crawl(["q1", "q2", "q3", "q4"])
+
+        self.assertEqual(attempts["count"], 3)
+        self.assertEqual(res.status, "failed")
+        self.assertEqual(res.jobs, [])
 
 
 if __name__ == "__main__":

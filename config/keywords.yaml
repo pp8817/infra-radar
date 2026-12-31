@@ -102,6 +102,24 @@ soft_review_keywords:
   - 시공
   - 기성
 
+# 3단계 Gemini 호출 전 1차 화이트리스트 게이트 (최소 1개 이상 포함될 때만 LLM 채점 호출)
+llm_whitelist_keywords:
+  - 시설
+  - 설비
+  - 전기
+  - 기계
+  - 공조
+  - 냉동
+  - HVAC
+  - 기전
+  - 유틸리티
+  - 데이터센터
+  - IDC
+  - 방재
+  - 에너지
+  - FM
+  - 유지보수
+
 # 2단계 건축물대장 소규모 컷오프 제외 특수 용도명
 special_building_purposes:
   - 방송통신시설

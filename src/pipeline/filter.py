@@ -33,6 +33,16 @@ class HardBlacklistFilter:
         self.soft_review_keywords: list[str] = [
             str(k) for k in cfg.get("soft_review_keywords", ["공사", "공무", "시공", "기성"])
         ]
+        self.llm_whitelist_keywords: list[str] = [
+            str(k)
+            for k in cfg.get(
+                "llm_whitelist_keywords",
+                [
+                    "시설", "설비", "전기", "기계", "공조", "냉동", "HVAC",
+                    "기전", "유틸리티", "데이터센터", "IDC", "방재", "에너지", "FM", "유지보수",
+                ],
+            )
+        ]
 
     def evaluate_card(
         self,
@@ -72,6 +82,11 @@ class HardBlacklistFilter:
                     )
 
         return FilterResult(passed=True)
+
+    def passes_llm_whitelist(self, job: RawJob) -> bool:
+        """제목·근무형태·본문 앞부분에 설비/시설 핵심어가 최소 1개 이상 있어야 LLM 채점을 호출한다."""
+        haystack = f"{job.title} {job.work_type} {(job.content_text or '')[:400]}".lower()
+        return any(kw and kw.lower() in haystack for kw in self.llm_whitelist_keywords)
 
     def evaluate(self, job: RawJob) -> FilterResult:
         # 본문 복리후생("제휴 호텔/리조트 할인", "기숙사 오피스텔") 오탐을 막기 위해 제목·회사명·고용형태·근무형태만 즉시 Drop 검사한다.

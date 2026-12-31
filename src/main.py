@@ -358,6 +358,7 @@ def run_pipeline(
         "fetched": 0,
         "dropped_blacklist": 0,
         "dropped_non_target_region": 0,
+        "dropped_non_facility_whitelist": 0,
         "dropped_small_building": 0,
         "dropped_low_score": 0,
         "reused_cached": 0,
@@ -419,6 +420,12 @@ def run_pipeline(
             if not flt.passed:
                 stats["dropped_blacklist"] += 1
                 logger.info("[DROP-1단계] %s (%s): %s", job.title, job_pk, flt.reason)
+                continue
+
+            # 1.5단계: Gemini 호출 전 설비/시설 화이트리스트 게이트 (비설비 공고 토큰 낭비 차단)
+            if not mock and not hard_filter.passes_llm_whitelist(job):
+                stats["dropped_non_facility_whitelist"] += 1
+                logger.info("[DROP-화이트리스트] %s (%s): 핵심 설비/시설 키워드 없음", job.title, job_pk)
                 continue
 
             if quota_exhausted:

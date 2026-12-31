@@ -82,6 +82,13 @@ class TestHardBlacklistFilter(unittest.TestCase):
         )
         self.assertTrue(res.passed)
 
+    def test_passes_llm_whitelist_gate(self) -> None:
+        facility_job = self._make_job("LG CNS 데이터센터 운영", "항온항습기 및 UPS 유지보수")
+        self.assertTrue(self.flt.passes_llm_whitelist(facility_job))
+
+        non_facility_job = self._make_job("LG CNS 클라우드 프론트엔드 개발자", "React, TypeScript 개발 및 운영")
+        self.assertFalse(self.flt.passes_llm_whitelist(non_facility_job))
+
 
 if __name__ == "__main__":
     unittest.main()

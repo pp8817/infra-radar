@@ -61,14 +61,48 @@ def _parse_jobposting_jsonld(raw_scripts: list[str]) -> dict[str, Any]:
 class JobkoreaCrawler(BaseCrawler):
     source_name = "jobkorea"
 
+    def __init__(self, *, max_pages_per_keyword: int = 3, **kwargs: Any) -> None:
+        super().__init__(max_pages_per_keyword=max_pages_per_keyword, **kwargs)
+
     def build_search_url(self, keyword: str, page_no: int) -> str:
         encoded = quote(keyword)
-        # 경력 필터 완화(신입·경력무관·경력 1~3년 허용) + 최신 등록순(Ord=RegDtDesc)
-        return f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit&Page_No={page_no}&Ord=RegDtDesc"
+        # 경력 필터 완화 + 수도권 지역 필터 파라미터(local=I000,B000,K000) + 최신 등록순(Ord=RegDtDesc)
+        return (
+            f"{JOBKOREA_BASE_URL}/Search/?stext={encoded}&tabType=recruit"
+            f"&Page_No={page_no}&local=I000,B000,K000&Ord=RegDtDesc"
+        )
+
+    def _apply_metro_region_filter(self, page: Any) -> None:
+        """잡코리아 Next.js 검색 화면에서 지역 UI 필터(서울/경기/인천) 적용을 보조 시도한다."""
+        try:
+            loc_btn = page.locator("button:has-text('지역')").first
+            if loc_btn.count() == 0:
+                return
+            loc_btn.click(timeout=2000)
+            page.wait_for_timeout(300)
+            for city in ("서울", "경기", "인천"):
+                city_btn = page.locator(f"button:has-text('{city}')").first
+                if city_btn.count() == 0:
+                    continue
+                city_btn.click(timeout=1500)
+                page.wait_for_timeout(150)
+                all_btn = page.get_by_text(f"{city}전체", exact=True).first
+                if all_btn.count() == 0:
+                    all_btn = page.get_by_text("전체", exact=True).first
+                if all_btn.count() > 0:
+                    all_btn.click(timeout=1500)
+                    page.wait_for_timeout(150)
+            apply_btn = page.locator("button:has-text('적용하기')").first
+            if apply_btn.count() > 0 and apply_btn.is_visible():
+                apply_btn.click(timeout=2000)
+                page.wait_for_timeout(800)
+        except Exception as exc:
+            logger.debug("[jobkorea] 지역 UI 필터 적용 스킵(URL/카드 필터로 대체): %s", exc)
 
     def parse_list_page(self, page: Any, list_url: str) -> list[tuple[str, str]]:
         page.goto(list_url, wait_until="domcontentloaded")
         page.wait_for_timeout(1200)
+        self._apply_metro_region_filter(page)
         links = page.locator(SELECTORS["list_links"])
         found: list[tuple[str, str]] = []
         seen: set[str] = set()
