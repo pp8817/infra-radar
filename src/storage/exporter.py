@@ -33,6 +33,18 @@ def _parse_analysis(raw_json: str | dict[str, Any] | None) -> dict[str, Any]:
         return {}
 
 
+def _parse_json_list(raw_json: str | list[Any] | None) -> list[str]:
+    if isinstance(raw_json, list):
+        return [str(x) for x in raw_json]
+    if not raw_json:
+        return []
+    try:
+        parsed = json.loads(raw_json)
+        return [str(x) for x in parsed] if isinstance(parsed, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
 def build_export_payload(
     db: Database,
     scoring_config: dict[str, Any] | None = None,
@@ -72,6 +84,18 @@ def build_export_payload(
         analysis = _parse_analysis(job.get("llm_analysis_json"))
         dedup_key = str(job["dedup_key"])
         series_info = series_map.get(dedup_key, {})
+        career_proof_keywords = _parse_json_list(job.get("career_proof_keywords_json")) or _parse_json_list(
+            analysis.get("career_proof_keywords")
+        )
+        barrier_flags = _parse_json_list(job.get("barrier_flags_json")) or _parse_json_list(
+            analysis.get("barrier_flags")
+        )
+        site_type = str(job.get("site_type") or analysis.get("site_type") or "fm_large")
+        entry_bucket = str(analysis.get("entry_bucket") or job.get("entry_bucket") or "safety_fm")
+        shift_tier = str(analysis.get("shift_tier") or job.get("shift_tier") or "preferred")
+        employment_risk = str(analysis.get("employment_risk") or job.get("employment_risk") or "unknown")
+        dorm_or_relocation_ok = bool(job.get("dorm_or_relocation_ok", False))
+
         record = {
             "id": job["id"],
             "source": job["source"],
@@ -97,6 +121,13 @@ def build_export_payload(
             "total_score": int(job["total_score"]),
             "is_recommended": int(job["total_score"]) >= recommend_score,
             "location_tier": detect_location_tier(str(job.get("work_address", "")), cfg),
+            "site_type": site_type,
+            "entry_bucket": entry_bucket,
+            "shift_tier": shift_tier,
+            "employment_risk": employment_risk,
+            "career_proof_keywords": career_proof_keywords,
+            "barrier_flags": barrier_flags,
+            "dorm_or_relocation_ok": dorm_or_relocation_ok,
             "llm_analysis": analysis,
             "url": job["url"],
             "series": {
@@ -120,6 +151,9 @@ def build_export_payload(
         "summary": {
             "open_count": len(open_jobs),
             "recommended_count": sum(1 for j in open_jobs if j["is_recommended"]),
+            "tier1_count": sum(1 for j in open_jobs if j.get("entry_bucket") == "tier1_cs_idc"),
+            "stretch_count": sum(1 for j in open_jobs if j.get("entry_bucket") == "stretch_oem_bms"),
+            "bridge_count": sum(1 for j in open_jobs if j.get("shift_tier") == "bridge"),
             "closed_count": len(closed_jobs),
             "total_count": len(all_jobs),
         },

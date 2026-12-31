@@ -62,17 +62,40 @@ class TestHardBlacklistFilter(unittest.TestCase):
         )
         self.assertFalse(self.flt.evaluate(dispatch_job).passed)
 
-        outsourcing = self.flt.evaluate_card(
-            title="건물 시설관리 기사",
+        # 프로에스콤은 1축 포함 대상이므로 시설 직무는 통과해야 한다.
+        proescom = self.flt.evaluate_card(
+            title="대형 사옥 시설 설비 기사",
             company_name="(주)프로에스콤",
             employment_type="정규직",
         )
-        self.assertFalse(outsourcing.passed)
+        self.assertTrue(proescom.passed)
 
-    def test_drops_semiconductor_equipment_noise_in_card(self) -> None:
-        for title in ("반도체 장비 CS엔지니어 모집", "디스플레이 셋업 엔지니어", "교대 생산직 채용"):
+    def test_drops_battery_ev_firmware_but_allows_chiller_setup_cs(self) -> None:
+        for title in ("이차전지 배터리 공정 설비", "EV 충전기 펌웨어 개발", "임베디드 제어기"):
             res = self.flt.evaluate_card(title=title, company_name="테스트")
             self.assertFalse(res.passed, msg=title)
+
+        for title in ("반도체 Chiller CS엔지니어 신입", "칠러 Set-up 및 셋업 유지보수"):
+            res = self.flt.evaluate_card(title=title, company_name="FST")
+            self.assertTrue(res.passed, msg=title)
+
+    def test_classify_site_type_and_priority_tags(self) -> None:
+        cs_job = self._make_job("FST 반도체 Chiller Set-up CS엔지니어", "TCU 시운전 및 트러블슈팅")
+        self.assertEqual(self.flt.classify_site_type(cs_job), "oem_cs")
+        tags = self.flt.extract_priority_tags(cs_job)
+        self.assertIn("Chiller", tags)
+        self.assertIn("TCU", tags)
+        self.assertIn("시운전", tags)
+
+        idc_job = self._make_job("Equinix 데이터센터 설비 운영", "UPS 발전기 점검")
+        self.assertEqual(self.flt.classify_site_type(idc_job), "idc")
+
+        bms_job = self._make_job("Schneider BMS/EPMS 주니어", "DDC 자동제어 기숙사 제공")
+        self.assertEqual(self.flt.classify_site_type(bms_job), "utility_vendor")
+        self.assertTrue(self.flt.has_relocation_support(bms_job))
+
+        jisan_job = self._make_job("동탄 지식산업센터 시설관리 기사", "중앙공조 운전")
+        self.assertEqual(self.flt.classify_site_type(jisan_job), "fm_knowledgesic")
 
     def test_evaluate_card_ignore_keywords_prevents_welfare_false_positive(self) -> None:
         res = self.flt.evaluate_card(

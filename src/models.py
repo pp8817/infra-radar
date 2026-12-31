@@ -7,15 +7,22 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 
+JobSource = Literal["jobkorea", "saramin", "work24", "company_career"]
 FacilityTier = Literal["IDC", "HOSPITAL", "RND_UTILITY", "LARGE_OFFICE", "UNKNOWN"]
 RoleFocus = Literal["MECHANICAL_HVAC", "INTEGRATED", "ELECTRICAL_ONLY", "CONSTRUCTION", "OTHER"]
 ShiftType = Literal["4조2교대", "4조3교대", "3조2교대", "주간", "기타"]
 BuildingLookupStatus = Literal["success", "fallback", "not_found", "skipped"]
 CrawlStatus = Literal["success", "failed"]
 
+SiteType = Literal["oem_cs", "idc", "utility_vendor", "fm_large", "fm_knowledgesic", "fm_small"]
+ShiftTier = Literal["preferred", "bridge", "avoid_flag"]
+EmploymentRisk = Literal["regular", "contract_or_subcontract", "unknown"]
+EntryBucket = Literal["tier1_cs_idc", "stretch_oem_bms", "safety_fm", "backup_knowledgesic"]
+BarrierFlag = Literal["major_req", "business_english", "senior_preferred", "license_gap", "low_wage_shift"]
+
 
 class RawJob(BaseModel):
-    source: Literal["jobkorea", "saramin"]
+    source: JobSource
     source_job_id: str
     company_name: str
     title: str
@@ -70,12 +77,17 @@ class LLMAnalysisResult(BaseModel):
     salary_summary: str = ""
     risk_flags: list[str] = Field(default_factory=list)
     one_line_summary: str = ""
+    career_proof_keywords: list[str] = Field(default_factory=list)
+    shift_tier: ShiftTier = "preferred"
+    employment_risk: EmploymentRisk = "unknown"
+    entry_bucket: EntryBucket = "safety_fm"
+    barrier_flags: list[BarrierFlag] = Field(default_factory=list)
     score_breakdown: ScoreBreakdown = Field(default_factory=ScoreBreakdown)
     total_score: int = 0
 
 
 class CrawlResult(BaseModel):
-    source: Literal["jobkorea", "saramin"]
+    source: JobSource
     status: CrawlStatus = "success"
     jobs: list[RawJob] = Field(default_factory=list)
     error_msg: str = ""

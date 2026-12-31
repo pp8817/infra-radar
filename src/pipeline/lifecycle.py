@@ -101,6 +101,13 @@ class LifecycleManager:
         seen_at: str | None = None,
         status: str = "open",
         closed_at: str | None = None,
+        site_type: str = "fm_large",
+        entry_bucket: str = "safety_fm",
+        shift_tier: str = "preferred",
+        employment_risk: str = "unknown",
+        career_proof_keywords: list[str] | None = None,
+        barrier_flags: list[str] | None = None,
+        dorm_or_relocation_ok: bool = False,
     ) -> str:
         now_ts = seen_at or utc_now_iso()
         job_id = f"{source}_{source_job_id}"
@@ -147,6 +154,13 @@ class LifecycleManager:
                 "total_score": total_score,
                 "llm_analysis_json": llm_analysis,
                 "url": url,
+                "site_type": site_type,
+                "entry_bucket": entry_bucket,
+                "shift_tier": shift_tier,
+                "employment_risk": employment_risk,
+                "career_proof_keywords_json": career_proof_keywords or [],
+                "barrier_flags_json": barrier_flags or [],
+                "dorm_or_relocation_ok": int(bool(dorm_or_relocation_ok)),
             }
         )
         self.refresh_series_stats(dedup_key, updated_at=now_ts)

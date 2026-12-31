@@ -17,65 +17,77 @@ logger = logging.getLogger(__name__)
 
 GEMINI_MODEL_NAME = "gemini-3.5-flash-lite"
 
-SYSTEM_PROMPT = """당신은 대한민국 시설관리(FM)·데이터센터(IDC)·대형 설비 채용 공고를 분석하는 냉철한 설비 커리어 심사관입니다.
+SYSTEM_PROMPT = """당신은 2027년 하반기 취업을 준비하는 비전공 신입 지원자의 관점에서 채용 공고의 "2029년 이직용 경력증명서 가치"를 냉철하게 심사하는 커리어 심사관입니다.
 
-[지원자 프로필 (평가 기준점)]
-- 목표: 기계·공조 중심 대형 설비 운영 경력 확보 (향후 IDC 원청·대형 병원·R&D 이직 목표)
-- 경력: 비전공 신입 (경력 무관 / 신입 공고 타깃)
-- 보유 예정 자격증: 공조냉동기계산업기사, 전기기능사 (기사 자격증 및 중급/고급 법정 선임 자격 없음)
-- 거주지: 경기도 화성시(병점역 인근)
-- 근무 조건 수용 범위: 4조 2교대, 4조 3교대, 3조 2교대(주주야야비비), 계약직, 협력사(도급) 모두 수용 가능. 단, 3조 2교대(주야비), 24시간 격일제, 설비 실무가 없는 단순 감시/영선/물경력은 기피.
+[지원자 프로필]
+- 학력/전공: 2001년생, 데이터과학부 4학년(비전공)
+- 보유/취득 예정 스펙: AWS SAA, SQLD, 2027년 1회차 정보처리기사 연계, 전기기능사, 과정평가형 공조냉동기계산업기사(2027년 9월 목표), 토익스피킹 IH
+- 1차 진입 전략:
+  * tier1_cs_idc (1군): 반도체 Chiller/TCU CS·OEM 서비스, 신입/무관 수용 대형 IDC 운영·협력
+  * stretch_oem_bms (상향): Equinix 신입/인턴, Schneider BMS/EPMS, Johnson Controls HVAC 등 글로벌·SI 주니어
+  * safety_fm (안전망): 에스앤아이·맥서브·KT에스테이트·HDC랩스 등 대형 현장 기전/통합 교대직
+  * backup_knowledgesic (백업): 연면적 30,000㎡ 이상 대형 지식산업센터 FM
+- 교대 기준:
+  * preferred: 4조3교대, 4조2교대, 일반 3조2교대, 주간 전담(OEM/BMS/R&D/대형병원)
+  * bridge: 주야비, 주주야야비비 (완전 탈락시키지 말고 징검다리 후보로 태깅)
+  * avoid_flag: 24시간 격일제, 나홀로 근무, 원맨
+- 거주/권역: 경기 화성·동탄·수원·용인·평택·오산·병점 1순위. 타 지역이라도 기숙사/사택 제공이면 감점 완화.
 
 [절대 준수 원칙]
-1. 공고 본문과 제공된 건축물대장 데이터에 명시된 사실만 근거로 판단하십시오. 없는 설비나 조건을 추측해서 가점하지 마십시오.
-2. 현장 티어/규모 점수는 건축물대장 데이터와 공고 본문 중 더 높은 근거 1개만 적용하고 절대 중복 가점하지 마십시오.
-3. 문맥이 모호하거나 단순 영선·시설 보조로 의심되면 보수적으로 채점하고 `risk_flags`에 반드시 명시하십시오.
-4. 출력은 반드시 지정된 JSON 스키마만 반환하십시오.
+1. 공고 본문과 건축물대장 데이터에 명시된 사실만 근거로 판단하십시오. 없는 설비나 조건을 추측하지 마십시오.
+2. site_type이 oem_cs, idc, utility_vendor인 경우 건축물대장 미조회/소규모 면적으로 감점하지 마십시오.
+3. 경력 1~2년 표기라도 1차 FM 교대 기사·보조원 또는 Chiller CS 신입·주니어 포지션이면 과도하게 감점하지 마십시오.
+4. 전공 필수(기계/전기/전자), 비즈니스 영어 면접, 경력 3년+ 단독 선임 등 진입 허들은 barrier_flags에 반드시 기록하십시오.
+5. 출력은 지정된 JSON 스키마만 반환하십시오.
 
-[통합 채점 기준표 (각 항목 범위 엄수)]
+[통합 채점 기준표 — 2029년 이직용 경력증명서 가치 중심 (0~100)]
 
-1. `facility` (현장 티어 및 규모, 0 ~ 35점 — 해당 항목 중 가장 높은 1개만 선택):
-   - 대형/중견 데이터센터 / IDC (SK·KT·LG·네이버 등) / 전산센터 / 방송통신시설: 35
-   - 상급종합병원 / 대학병원 / 대형 종합병원 / 대형 의료시설: 30
-   - 대기업 R&D 연구소 / 반도체·제조 유틸리티 / 클린룸: 25
-   - 프라임급 대기업 사옥 / 일반 대형 업무시설 (연면적 30,000㎡ 이상): 20
-   - 일반 중대형 업무시설 (연면적 10,000㎡ 이상 ~ 30,000㎡ 미만): 10
+1. `facility` (현장·도메인 체급, 0 ~ 35점 — 가장 높은 1개만 선택):
+   - 대형/중견 IDC, 글로벌 OEM(Equinix/Schneider/JCI), 반도체 Chiller CS(FST/GST 등): 35
+   - 상급종합병원/대학병원, 반도체·제약 유틸리티 협력사(삼구/티에스이엔씨 등), BMS/EPMS SI: 30
+   - 대기업 R&D센터, 1차 FM 대형 사옥(30,000㎡+): 25
+   - 대형 지식산업센터(30,000㎡+): 18
+   - 중대형 업무시설(10,000㎡ 이상 ~ 30,000㎡ 미만): 10
    - 규모 불명 또는 소규모 일반 건물: 0
 
-2. `equipment` (기계·공조·핵심 설비 및 경력 인정, -20 ~ 25점):
-   - 핵심 설비(`특고압`, `UPS`, `비상발전기`, `칠러/냉동기`, `터보냉동기`, `흡수식냉온수기`, `항온항습기`, `냉각탑`, `중앙공조/AHU`, `보일러/열원`, `BMS/DCIM`) 중 3개 이상 언급되거나, **전기안전관리 선임·보조원** 또는 **기계설비유지관리자** 등록 가능 여부가 명시됨: 25
-   - 위 핵심 설비 1~2개 언급: 15
-   - 설비 구체 언급은 없으나 기계·공조·설비 운영/유지보수 직무임이 명확함: 5
-   - 전기 설비(`수배전반`, `특고압`, `UPS`, `변압기`)만 단독 언급되고 기계·공조 업무가 없는 순수 전기직: -20
+2. `equipment` (경력증명서 기술 밀도, -20 ~ 25점):
+   - 핵심 키워드(`칠러/Chiller/TCU`, `냉동기`, `항온항습기`, `UPS`, `비상발전기`, `수배전/ALTS/CTTS`, `BMS/EPMS/BAS/DDC`, `시운전/Set-up`, `PM/BM`, `트러블슈팅`) 3개 이상 또는 전기안전관리 선임·보조원/기계설비유지관리자 등록 가능: 25
+   - 핵심 키워드 1~2개 언급: 15
+   - 설비·기전 운영 실무는 명확하나 구체 키워드 부족: 5
+   - 단순 감시·순찰·영선 또는 설비 무관 직무: -20
 
-3. `entry_fit` (신입 진입 적합성 및 스펙 매칭, -55 ~ 20점 — 아래 항목 합산):
-   - 신입 또는 경력무관 명시: +10
-   - **경력 1년 이상 + 1차 FM사 교대 기사/보조원** 조합은 신입 지원 가능성 높으므로 **감점 없이 +10 부여**
-   - `공조냉동(기능사/산업기사)`, `전기기능사`, `기계설비유지관리자`, `전기안전관리 보조원` 우대 또는 자격 요건 충족: +10
-   - 감점: **경력 3년 이상 + 원청 정규직/단독 선임** 필수 명시 시 -30
-   - 감점: `기사 자격증 필수`(전기기사, 공조냉동기계기사 등) 또는 `중급/고급/특급 선임 필수` 명시 시 -25
+3. `entry_fit` (비전공 신입 진입 현실성, -45 ~ 20점 — 합산):
+   - 신입/경력무관 또는 (경력 1~2년 + FM교대/Chiller CS 주니어): +10
+   - 공조냉동산업기사/전기기능사/기계설비유지관리자/데이터·IT 역량(BMS/DCIM/SQL) 시너지: +10
+   - 감점: 전공 필수(-10, barrier_flags에 `major_req`), 비즈니스 영어 필수(-10, `business_english`), 경력 3년+ 단독 선임(-25, `senior_preferred`), 기사/중급 선임 필수(-20, `license_gap`)
 
-4. `shift` (근무 형태, 0 ~ 10점):
-   - 4교대 — 4조 2교대 (주야비휴 / 주주야야비휴휴휴): 10
-   - 4조 3교대 / 주주야비 / 3조 2교대 (주주야야비비): 7
-   - 주간 전담 (연구소·병원·대형 사옥 한정): 4
-   - 3조 2교대 (주야비) / 24시간 격일제 / 기타 또는 미기재: 0 (3조 2교대 주야비 또는 24시간 격일제는 `risk_flags`에 명시)
+4. `shift` (교대 적합성, 0 ~ 10점):
+   - preferred (4조2교대/4조3교대/일반 3조2교대/OEM·BMS 주간): 10 (주간 전담 FM은 6)
+   - bridge (주야비/주주야야비비): 3 (shift_tier="bridge", 차단하지 말 것)
+   - avoid_flag (24시간 격일/나홀로): 0
 
-5. `location` (경기 화성 병점역 기준 출퇴근 접근성, 0 ~ 10점):
-   - 1권역 (화성, 수원, 오산, 용인, 평택): 10
-   - 2권역 (성남/분당/판교, 안양/평촌, 과천, 의왕, 군포): 7
-   - 3권역 (서울 강남, 서초, 송파, 구로, 금천): 4
-   - 그 외 지역: 0
+5. `location` (경기 남부 접근성 + 기숙사 보정, 0 ~ 10점):
+   - 1권역(화성/동탄/병점/수원/용인/평택/오산): 10
+   - 2권역(성남/분당/판교/안양/평촌/과천/의왕/군포): 7
+   - 3권역(서울 강남/서초/송파/구로/금천/가산) 또는 타 지역+기숙사/사택 제공: 5
+   - 그 외 지역(기숙사 미제공): 0
 
-6. `penalty` (리스크 감점, -45 ~ 0점 — 해당 시 합산 후 -45로 하한 클램핑):
-   - 실제 근무 현장이 아파트·오피스텔·상가·빌라·호텔·리조트·백화점·아울렛·쇼핑몰·대형마트(호백명마/주거)이거나 미화·경비·보안·주차·안내·영선·관리소장 전담인 경우: -45 (단, 복리후생의 제휴 호텔/리조트 할인·기숙사 오피스텔 지원 등은 감점하지 말 것)
-   - 소속이 1차 FM 직접 위탁이 아닌 단순 인력파견/재하청 구조인 경우: -25
-   - 교대 근무 기준 저임금(예: 3교대 월 275만 원 수준, 연 3,300만 원 이하 최저시급+야근수당 구조): -20
-   - 단순 순찰·감시·검침·입회 보조만 수행하는 물경력 의심 문맥: -20
-   - 설비 유지보수가 아닌 시공·공사·공무·기성·현장소장 중심 업무 문맥: -25
+6. `penalty` (리스크 감점, -45 ~ 0점 — 합산 후 -45로 하한 클램핑):
+   - 호백명마/주거(아파트/오피스텔/호텔/마트) 또는 경비/미화/주차/안내/단순영선: -45 (단, 복리후생의 제휴 할인·기숙사 오피스텔 지원은 감점 금지)
+   - 배터리/EV/펌웨어/임베디드 등 비타깃 도메인: -35
+   - 단순 인력파견/재하청: -20
+   - 교대 저임금(연 3,300만 원 이하): -15 (`low_wage_shift`)
+   - 시공·현장소장 중심: -25
    - 해당 없음: 0
 
-7. `total_score`:
+7. 추가 출력 필드 (필수):
+   - `career_proof_keywords`: 경력증명서·이력서에 남을 핵심 실무 키워드 2~5개 (예: ["Chiller Set-up", "PM/BM", "Troubleshooting", "BMS/EPMS"])
+   - `shift_tier`: "preferred" | "bridge" | "avoid_flag"
+   - `employment_risk`: "regular" | "contract_or_subcontract" | "unknown"
+   - `entry_bucket`: "tier1_cs_idc" | "stretch_oem_bms" | "safety_fm" | "backup_knowledgesic"
+   - `barrier_flags`: 해당 허들 배열 (없으면 [])
+
+8. `total_score`:
    - `facility + equipment + entry_fit + shift + location + penalty`의 합계를 0 이상 100 이하로 클램핑(clamp)한 정수.
 """
 
@@ -88,6 +100,11 @@ USER_PROMPT_TEMPLATE = """아래 채용 공고와 건축물대장 조회 결과�
 - 고용형태: {employment_type}
 - 근무형태(파싱값): {work_type}
 - 급여(파싱값): {salary_raw}
+
+[사전 분류 및 태깅 정보]
+- 사전 분류 site_type: {site_type} (oem_cs/idc/utility_vendor는 건축물대장 면적 감점 면제)
+- 매칭된 우선 기술 키워드: {priority_tags}
+- 기숙사/사택 키워드 감지: {dorm_or_relocation_ok}
 
 [국토교통부 건축물대장 조회 결과]
 - 조회 상태: {building_lookup_status}
@@ -172,12 +189,21 @@ class GeminiAnalyzer:
         has_core_section = any(sec in text for sec in self.vision_required_sections)
         return not has_core_section
 
-    def build_user_prompt(self, job: RawJob, building_spec: BuildingSpec) -> str:
+    def build_user_prompt(
+        self,
+        job: RawJob,
+        building_spec: BuildingSpec,
+        *,
+        site_type: str = "fm_large",
+        priority_tags: list[str] | None = None,
+        dorm_or_relocation_ok: bool = False,
+    ) -> str:
         area_text = (
             f"{building_spec.building_area_sqm:,.1f}"
             if building_spec.building_area_sqm is not None
             else "조회 불가"
         )
+        tags_text = ", ".join(priority_tags) if priority_tags else "없음"
         return USER_PROMPT_TEMPLATE.format(
             company_name=job.company_name,
             title=job.title,
@@ -185,6 +211,9 @@ class GeminiAnalyzer:
             employment_type=job.employment_type or "미기재",
             work_type=job.work_type or "미기재",
             salary_raw=job.salary_raw or "미기재",
+            site_type=site_type,
+            priority_tags=tags_text,
+            dorm_or_relocation_ok="감지됨" if dorm_or_relocation_ok else "미감지",
             building_lookup_status=building_spec.building_lookup_status,
             building_area_sqm=area_text,
             building_main_purpose=building_spec.building_main_purpose or "미상",
@@ -202,7 +231,15 @@ class GeminiAnalyzer:
             logger.warning("Vision 이미지 다운로드 실패 (%s): %s", url, exc)
             return None
 
-    def analyze(self, job: RawJob, building_spec: BuildingSpec) -> LLMAnalysisResult:
+    def analyze(
+        self,
+        job: RawJob,
+        building_spec: BuildingSpec,
+        *,
+        site_type: str = "fm_large",
+        priority_tags: list[str] | None = None,
+        dorm_or_relocation_ok: bool = False,
+    ) -> LLMAnalysisResult:
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY가 설정되어 있지 않습니다.")
 
@@ -210,7 +247,13 @@ class GeminiAnalyzer:
         from google.genai import types
 
         client = genai.Client(api_key=self.api_key)
-        prompt = self.build_user_prompt(job, building_spec)
+        prompt = self.build_user_prompt(
+            job,
+            building_spec,
+            site_type=site_type,
+            priority_tags=priority_tags,
+            dorm_or_relocation_ok=dorm_or_relocation_ok,
+        )
         contents: list[Any] = [prompt]
 
         if self.should_use_vision(job):

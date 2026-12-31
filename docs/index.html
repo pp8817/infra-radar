@@ -101,13 +101,30 @@
       </div>
 
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <div class="flex items-center gap-4 flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
           <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
             <input id="filter-entry-only" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
             <span>신입 / 경력무관만 보기</span>
           </label>
+          <label class="inline-flex items-center gap-2 text-sm text-amber-800 cursor-pointer select-none">
+            <input id="filter-include-bridge" type="checkbox" checked class="rounded border-amber-400 text-amber-600 focus:ring-amber-500" />
+            <span>징검다리 교대(bridge) 포함 보기</span>
+          </label>
+          <select id="filter-bucket" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">진입 버킷 전체</option>
+            <option value="tier1_cs_idc">1군 (Chiller CS·IDC)</option>
+            <option value="stretch_oem_bms">상향 (OEM·BMS)</option>
+            <option value="safety_fm">안전망 (대형 FM)</option>
+            <option value="backup_knowledgesic">백업 (대형 지산)</option>
+          </select>
+          <select id="filter-stretch-mode" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">스트레치 전체</option>
+            <option value="exclude">스트레치 제외</option>
+            <option value="only">스트레치만 보기</option>
+          </select>
           <select id="filter-min-score" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">점수 전체 (45점+)</option>
+            <option value="">점수 전체 (40점+)</option>
+            <option value="45">45점 이상</option>
             <option value="60">60점 이상</option>
             <option value="70">70점 이상</option>
             <option value="80">80점 이상 추천</option>

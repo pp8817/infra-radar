@@ -51,6 +51,16 @@ class TestStage2Pipeline(unittest.TestCase):
         drop, _ = enricher.should_drop_small_building(fallback_spec)
         self.assertFalse(drop)
 
+        # oem_cs / idc / utility_vendor 예외 트랙은 건축물대장 조회 및 컷오프 면제
+        for exempt_type in ("oem_cs", "idc", "utility_vendor"):
+            spec = enricher.lookup(
+                RawJob(source="jobkorea", source_job_id="ex1", company_name="FST", title="Chiller CS"),
+                site_type=exempt_type,
+            )
+            self.assertEqual(spec.building_lookup_status, "skipped")
+            drop, _ = enricher.should_drop_small_building(small_office, site_type=exempt_type)
+            self.assertFalse(drop)
+
     def test_selective_vision_rule(self) -> None:
         analyzer = GeminiAnalyzer(api_key="")
 
@@ -116,6 +126,36 @@ class TestStage2Pipeline(unittest.TestCase):
         )
         clamped = scorer.recalculate(negative_sum)
         self.assertEqual(clamped.total_score, 0)
+
+        # 주야비 교대는 bridge로 보정되고 40점 이상이면 저장 허용
+        bridge_job = RawJob(
+            source="saramin",
+            source_job_id="br1",
+            company_name="맥서브",
+            title="대형 사옥 기전 기사 (주야비)",
+            work_type="주야비",
+        )
+        bridge_res = scorer.recalculate(
+            LLMAnalysisResult(
+                score_breakdown=ScoreBreakdown(facility=25, equipment=15, entry_fit=10, shift=3, location=0, penalty=-10),
+                shift_tier="preferred",
+            ),
+            job=bridge_job,
+            site_type="fm_large",
+        )
+        self.assertEqual(bridge_res.shift_tier, "bridge")
+        self.assertEqual(bridge_res.total_score, 43)
+        self.assertTrue(scorer.should_save(bridge_res))
+
+        # oem_cs + 전공/영어 허들은 stretch_oem_bms로 보정
+        stretch_res = scorer.recalculate(
+            LLMAnalysisResult(
+                score_breakdown=ScoreBreakdown(facility=35, equipment=20, entry_fit=-10, shift=10, location=5, penalty=0),
+                barrier_flags=["business_english"],
+            ),
+            site_type="oem_cs",
+        )
+        self.assertEqual(stretch_res.entry_bucket, "stretch_oem_bms")
 
     def test_mock_end_to_end_pipeline(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -306,6 +346,13 @@ class TestStage2Pipeline(unittest.TestCase):
             "존슨콘트롤즈",
             "한화63시티",
             "자이에스앤디",
+            "Equinix",
+            "FST 칠러",
+            "GST CS",
+            "슈나이더 일렉트릭",
+            "Schneider BMS",
+            "BEMS",
+            "EPMS",
             "LG CNS 데이터센터",
             "KT클라우드 데이터센터",
             "서브원 설비",
@@ -313,7 +360,10 @@ class TestStage2Pipeline(unittest.TestCase):
             "JLL 시설관리",
             "에스텍시스템 시설",
             "아스타아이비에스 설비",
-            "삼구아이앤씨 시설",
+            "삼구아이앤씨 유틸리티",
+            "프로에스콤 시설",
+            "Chiller",
+            "TCU",
             "HVAC",
             "공조냉동",
             "데이터센터",

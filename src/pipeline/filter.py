@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from src.config_loader import load_keywords_config
-from src.models import RawJob
+from src.models import RawJob, SiteType
 
 
 @dataclass
@@ -38,10 +38,25 @@ class HardBlacklistFilter:
             for k in cfg.get(
                 "llm_whitelist_keywords",
                 [
-                    "시설", "설비", "전기", "기계", "공조", "냉동", "HVAC",
+                    "시설", "설비", "전기", "기계", "공조", "냉동", "HVAC", "칠러", "Chiller", "TCU",
                     "기전", "유틸리티", "데이터센터", "IDC", "방재", "에너지", "FM", "유지보수",
+                    "UPS", "BMS", "EPMS", "BAS", "DDC", "시운전", "Set-up", "셋업", "트러블슈팅",
                 ],
             )
+        ]
+        self.priority_tag_keywords: list[str] = [
+            str(k)
+            for k in cfg.get(
+                "priority_tag_keywords",
+                [
+                    "칠러", "Chiller", "TCU", "냉동기", "UPS", "발전기", "수배전", "ALTS", "CTTS",
+                    "BMS", "EPMS", "BAS", "시운전", "Set-up", "셋업", "트러블슈팅", "Troubleshooting", "PM/BM",
+                ],
+            )
+        ]
+        self.relocation_keywords: list[str] = [
+            str(k)
+            for k in cfg.get("relocation_keywords", ["기숙사", "사택", "주거지원", "숙소 제공", "이주비"])
         ]
 
     def evaluate_card(
@@ -87,6 +102,36 @@ class HardBlacklistFilter:
         """제목·근무형태·본문 앞부분에 설비/시설 핵심어가 최소 1개 이상 있어야 LLM 채점을 호출한다."""
         haystack = f"{job.title} {job.work_type} {(job.content_text or '')[:400]}".lower()
         return any(kw and kw.lower() in haystack for kw in self.llm_whitelist_keywords)
+
+    def extract_priority_tags(self, job: RawJob) -> list[str]:
+        """우선 태깅 대상 기술 키워드를 본문·제목에서 추출한다."""
+        haystack = f"{job.title} {job.work_type} {job.content_text}".lower()
+        found: list[str] = []
+        for kw in self.priority_tag_keywords:
+            if kw and kw.lower() in haystack and kw not in found:
+                found.append(kw)
+        return found
+
+    def has_relocation_support(self, job: RawJob) -> bool:
+        """기숙사·사택 등 거처 이동 지원 키워드 포함 여부를 반환한다."""
+        haystack = f"{job.title} {job.work_type} {job.content_text}".lower()
+        return any(kw and kw.lower() in haystack for kw in self.relocation_keywords)
+
+    def classify_site_type(self, job: RawJob) -> SiteType:
+        """건축물대장 예외 트랙 적용을 위해 공고의 site_type을 사전 분류한다."""
+        haystack = f"{job.company_name} {job.title} {(job.content_text or '')[:400]}".lower()
+
+        if any(k in haystack for k in ("fst", "gst", "현대공조", "존슨콘트롤즈", "johnson controls", "칠러", "chiller", "tcu", "시운전", "set-up", "cs엔지니어")):
+            return "oem_cs"
+        if any(k in haystack for k in ("idc", "데이터센터", "전산센터", "equinix", "kt클라우드", "lg cns 데이터센터", "방재기사")):
+            return "idc"
+        if any(k in haystack for k in ("삼구아이앤씨", "티에스이엔씨", "스템코", "슈나이더", "schneider", "bms", "epms", "bems", "bas", "ddc", "유틸리티", "클린룸")):
+            return "utility_vendor"
+        if any(k in haystack for k in ("지식산업센터", "지산", "테크노밸리")):
+            return "fm_knowledgesic"
+        if any(k in haystack for k in ("대학병원", "종합병원", "상급종합병원", "국립암센터", "r&d", "연구소", "사옥", "에스앤아이", "맥서브", "kt에스테이트", "hdc랩스", "한화63시티", "자이에스앤디", "cbre", "jll", "에스텍시스템", "아스타아이비에스", "ibs인더스트리")):
+            return "fm_large"
+        return "fm_small"
 
     def evaluate(self, job: RawJob) -> FilterResult:
         # 본문 복리후생("제휴 호텔/리조트 할인", "기숙사 오피스텔") 오탐을 막기 위해 제목·회사명·고용형태·근무형태만 즉시 Drop 검사한다.

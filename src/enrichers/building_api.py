@@ -16,6 +16,9 @@ logger = logging.getLogger(__name__)
 
 MOLIT_BR_TITLE_URL = "https://apis.data.go.kr/1613000/BldRgstHubService/getBrTitleInfo"
 
+# 고객사 팹 출장·상주 또는 자체 특수 설비 위주 트랙은 본사 연면적 기반 컷오프를 면제한다.
+EXEMPT_SITE_TYPES: frozenset[str] = frozenset({"oem_cs", "idc", "utility_vendor"})
+
 
 class BuildingEnricher:
     """건축물대장 연면적·주용도를 조회하고 실패 시 화이트리스트 폴백으로 통과 여부를 판정한다."""
@@ -54,8 +57,15 @@ class BuildingEnricher:
                 return keyword
         return None
 
-    def lookup(self, job: RawJob) -> BuildingSpec:
+    def lookup(self, job: RawJob, site_type: str | None = None) -> BuildingSpec:
         matched_kw = self.match_whitelist(job)
+        if site_type in EXEMPT_SITE_TYPES:
+            return BuildingSpec(
+                building_lookup_status="skipped",
+                matched_whitelist=bool(matched_kw),
+                matched_whitelist_keyword=matched_kw,
+            )
+
         norm_addr = self.address_normalizer.normalize(job.work_address)
 
         if not norm_addr or not self.api_key:
@@ -118,8 +128,10 @@ class BuildingEnricher:
                 normalized_address=norm_addr,
             )
 
-    def should_drop_small_building(self, spec: BuildingSpec) -> tuple[bool, str]:
-        """조회 성공 + 10,000㎡ 미만 + 비특수용도 + 비화이트리스트인 경우에만 Drop한다."""
+    def should_drop_small_building(self, spec: BuildingSpec, site_type: str | None = None) -> tuple[bool, str]:
+        """예외 트랙이 아니고 조회 성공 + 10,000㎡ 미만 + 비특수용도 + 비화이트리스트인 경우에만 Drop한다."""
+        if site_type in EXEMPT_SITE_TYPES:
+            return False, ""
         if spec.building_lookup_status != "success":
             return False, ""
         if spec.building_area_sqm is None or spec.building_area_sqm >= self.small_building_cutoff:

@@ -17,6 +17,33 @@ const LOCATION_LABELS = {
   0: "기타 권역",
 };
 
+const BUCKET_META = {
+  tier1_cs_idc: { label: "1군 CS·IDC", cls: "bg-blue-50 text-blue-700 border-blue-200" },
+  stretch_oem_bms: { label: "상향 OEM·BMS", cls: "bg-violet-50 text-violet-700 border-violet-200" },
+  safety_fm: { label: "안전망 FM", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  backup_knowledgesic: { label: "백업 지산", cls: "bg-slate-100 text-slate-600 border-slate-200" },
+};
+
+const SHIFT_TIER_META = {
+  preferred: { label: "선호 교대", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  bridge: { label: "징검다리 교대", cls: "bg-amber-50 text-amber-800 border-amber-300" },
+  avoid_flag: { label: "비선호 교대", cls: "bg-rose-50 text-rose-700 border-rose-200" },
+};
+
+const BARRIER_LABELS = {
+  major_req: "전공필수",
+  business_english: "비즈니스 영어",
+  senior_preferred: "경력우대",
+  license_gap: "자격허들",
+  low_wage_shift: "교대 저임금",
+};
+
+const EMPLOYMENT_RISK_LABELS = {
+  regular: "정규직",
+  contract_or_subcontract: "계약/도급",
+  unknown: "미확인",
+};
+
 const BREAKDOWN_META = [
   { key: "facility", label: "현장 티어·규모", max: 35, min: 0 },
   { key: "equipment", label: "기계·공조 설비", max: 25, min: -20 },
@@ -106,17 +133,31 @@ function getFilteredJobs() {
   const location = document.getElementById("filter-location").value;
   const myStatus = document.getElementById("filter-my-status").value;
   const entryOnly = document.getElementById("filter-entry-only").checked;
+  const includeBridge = document.getElementById("filter-include-bridge").checked;
+  const bucket = document.getElementById("filter-bucket").value;
+  const stretchMode = document.getElementById("filter-stretch-mode").value;
   const minScore = Number(document.getElementById("filter-min-score").value || 0);
 
   return baseList.filter((job) => {
     const a = job.llm_analysis || {};
     const note = getJobNote(job.id);
+    const jobBucket = job.entry_bucket || a.entry_bucket || "safety_fm";
+    const jobShiftTier = job.shift_tier || a.shift_tier || "preferred";
+    const barriers = job.barrier_flags || a.barrier_flags || [];
+    const isStretch =
+      jobBucket === "stretch_oem_bms" ||
+      barriers.includes("major_req") ||
+      barriers.includes("business_english");
 
     if (tier && a.facility_tier !== tier) return false;
     if (shift && (a.shift_type || job.work_type) !== shift) return false;
     if (location && String(job.location_tier) !== location) return false;
     if (myStatus && note.status !== myStatus) return false;
     if (entryOnly && !a.entry_level_ok) return false;
+    if (!includeBridge && jobShiftTier === "bridge") return false;
+    if (bucket && jobBucket !== bucket) return false;
+    if (stretchMode === "only" && !isStretch) return false;
+    if (stretchMode === "exclude" && isStretch) return false;
     if (minScore && Number(job.total_score || 0) < minScore) return false;
 
     if (search) {
@@ -186,6 +227,12 @@ function renderJobs() {
       const locLabel = LOCATION_LABELS[job.location_tier] || "기타 권역";
       const scoreClass = job.total_score >= 80 ? "bg-blue-600 text-white" : "bg-slate-800 text-white";
       const equipments = (a.key_equipments || []).slice(0, 4);
+      const jobBucket = job.entry_bucket || a.entry_bucket || "safety_fm";
+      const bucketMeta = BUCKET_META[jobBucket] || BUCKET_META.safety_fm;
+      const jobShiftTier = job.shift_tier || a.shift_tier || "preferred";
+      const shiftTierMeta = SHIFT_TIER_META[jobShiftTier] || SHIFT_TIER_META.preferred;
+      const proofKeywords = (job.career_proof_keywords || a.career_proof_keywords || []).slice(0, 4);
+      const barrierFlags = (job.barrier_flags || a.barrier_flags || []).slice(0, 3);
 
       const closedMeta =
         job.status === "closed"
@@ -200,11 +247,21 @@ function renderJobs() {
         : "";
       const myStatusBadge = `<span class="text-xs px-2 py-0.5 rounded-full border ${statusBadgeColor(note.status)}">${escapeHtml(note.status)}</span>`;
 
+      const proofLine =
+        proofKeywords.length > 0
+          ? `<p class="text-[11px] text-slate-500 truncate"><span class="font-semibold text-slate-600">경력증명서:</span> ${escapeHtml(proofKeywords.join(" · "))}</p>`
+          : "";
+      const barrierLine =
+        barrierFlags.length > 0
+          ? `<div class="flex flex-wrap gap-1">${barrierFlags.map((bf) => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">⚠ ${escapeHtml(BARRIER_LABELS[bf] || bf)}</span>`).join("")}</div>`
+          : "";
+
       return `
         <article class="job-card bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 cursor-pointer" data-job-id="${escapeHtml(job.id)}">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${bucketMeta.cls}">${escapeHtml(bucketMeta.label)}</span>
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(tierLabel)}</span>
                 ${recommendMeta}
                 ${repostMeta}
@@ -215,10 +272,12 @@ function renderJobs() {
 
             <div>
               <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(job.title)}</h3>
-              <p class="text-sm text-slate-600 mt-0.5">${escapeHtml(job.company_name)} · ${escapeHtml(locLabel)}</p>
+              <p class="text-sm text-slate-600 mt-0.5">${escapeHtml(job.company_name)} · ${escapeHtml(locLabel)}${job.dorm_or_relocation_ok ? " · 기숙사 가능" : ""}</p>
             </div>
 
             <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.one_line_summary || "요약 정보 없음")}</p>
+            ${proofLine}
+            ${barrierLine}
 
             <div class="flex flex-wrap gap-1.5">
               ${equipments.map((eq) => `<span class="text-[11px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(eq)}</span>`).join("")}
@@ -226,7 +285,8 @@ function renderJobs() {
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] px-1.5 py-0.5 rounded border ${shiftTierMeta.cls}">${escapeHtml(shiftTierMeta.label)}</span>
               <span>${escapeHtml(a.shift_type || job.work_type || "-")}</span>
               <span>·</span>
               <span>${escapeHtml(job.source)}</span>
@@ -302,13 +362,18 @@ function openModal(job) {
 
   const areaText = job.building_area_sqm != null ? `${Number(job.building_area_sqm).toLocaleString("ko-KR")}㎡` : "연면적 미확인";
   const purposeText = job.building_main_purpose || "주용도 미확인";
-  document.getElementById("modal-building-spec").textContent = `${areaText} · ${purposeText}`;
+  const siteTypeText = job.site_type || "fm_large";
+  document.getElementById("modal-building-spec").textContent = `${areaText} · ${purposeText} (${siteTypeText})`;
   document.getElementById("modal-building-status").textContent =
-    job.building_lookup_status === "fallback"
-      ? "조회 상태: fallback (화이트리스트 폴백 통과)"
-      : `조회 상태: ${job.building_lookup_status || "unknown"}`;
+    job.building_lookup_status === "skipped"
+      ? "조회 상태: skipped (OEM/IDC/유틸리티 면제 트랙)"
+      : job.building_lookup_status === "fallback"
+        ? "조회 상태: fallback (화이트리스트 폴백 통과)"
+        : `조회 상태: ${job.building_lookup_status || "unknown"}`;
 
-  document.getElementById("modal-work-info").textContent = `${a.shift_type || job.work_type || "-"} · ${job.employment_type || "-"} · ${a.salary_summary || job.salary_raw || "급여 미기재"}`;
+  const empRisk = EMPLOYMENT_RISK_LABELS[job.employment_risk || a.employment_risk || "unknown"] || "미확인";
+  const dormText = job.dorm_or_relocation_ok ? " · 기숙사/사택 가능" : "";
+  document.getElementById("modal-work-info").textContent = `${a.shift_type || job.work_type || "-"} · ${job.employment_type || empRisk}${dormText} · ${a.salary_summary || job.salary_raw || "급여 미기재"}`;
   document.getElementById("modal-deadline-info").textContent = `게시 ${formatDate(job.posted_at)} · 마감 ${job.status === "closed" ? formatDate(job.closed_at) : job.deadline_raw || "채용시 마감"}`;
 
   renderTagList("modal-equipments", a.key_equipments, "bg-sky-50 text-sky-700 border-sky-200");
@@ -432,7 +497,7 @@ function bindEvents() {
   document.getElementById("tab-open").addEventListener("click", () => switchTab("open"));
   document.getElementById("tab-closed").addEventListener("click", () => switchTab("closed"));
 
-  ["filter-search", "filter-tier", "filter-shift", "filter-location", "filter-my-status", "filter-entry-only", "filter-min-score"].forEach((id) => {
+  ["filter-search", "filter-tier", "filter-shift", "filter-location", "filter-my-status", "filter-entry-only", "filter-include-bridge", "filter-bucket", "filter-stretch-mode", "filter-min-score"].forEach((id) => {
     const el = document.getElementById(id);
     const evt = id === "filter-search" ? "input" : "change";
     el.addEventListener(evt, renderJobs);
@@ -444,8 +509,11 @@ function bindEvents() {
     document.getElementById("filter-shift").value = "";
     document.getElementById("filter-location").value = "";
     document.getElementById("filter-my-status").value = "";
+    document.getElementById("filter-bucket").value = "";
+    document.getElementById("filter-stretch-mode").value = "";
     document.getElementById("filter-min-score").value = "";
     document.getElementById("filter-entry-only").checked = false;
+    document.getElementById("filter-include-bridge").checked = true;
     renderJobs();
   });
 

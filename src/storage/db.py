@@ -92,6 +92,26 @@ class Database:
                 CREATE INDEX IF NOT EXISTS idx_jobs_total_score ON jobs(total_score DESC);
                 """
             )
+            # 2027 로드맵 확장 컬럼 멱등 마이그레이션
+            existing_cols = {
+                str(row["name"]) for row in conn.execute("PRAGMA table_info(jobs)").fetchall()
+            }
+            migrations = [
+                ("site_type", "ALTER TABLE jobs ADD COLUMN site_type TEXT DEFAULT 'fm_large'"),
+                ("entry_bucket", "ALTER TABLE jobs ADD COLUMN entry_bucket TEXT DEFAULT 'safety_fm'"),
+                ("shift_tier", "ALTER TABLE jobs ADD COLUMN shift_tier TEXT DEFAULT 'preferred'"),
+                ("employment_risk", "ALTER TABLE jobs ADD COLUMN employment_risk TEXT DEFAULT 'unknown'"),
+                ("career_proof_keywords_json", "ALTER TABLE jobs ADD COLUMN career_proof_keywords_json TEXT DEFAULT '[]'"),
+                ("barrier_flags_json", "ALTER TABLE jobs ADD COLUMN barrier_flags_json TEXT DEFAULT '[]'"),
+                ("dorm_or_relocation_ok", "ALTER TABLE jobs ADD COLUMN dorm_or_relocation_ok INTEGER DEFAULT 0"),
+            ]
+            for col_name, ddl in migrations:
+                if col_name not in existing_cols:
+                    conn.execute(ddl)
+
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_entry_bucket ON jobs(entry_bucket, status)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_shift_tier ON jobs(shift_tier, status)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_site_type ON jobs(site_type)")
 
     def start_crawl_run(self, source: str, started_at: str | None = None) -> int:
         ts = started_at or utc_now_iso()
@@ -195,6 +215,18 @@ class Database:
         elif not analysis_json:
             analysis_json = "{}"
 
+        proof_kws = job_data.get("career_proof_keywords_json")
+        if isinstance(proof_kws, list):
+            proof_kws = json.dumps(proof_kws, ensure_ascii=False)
+        elif not proof_kws:
+            proof_kws = "[]"
+
+        barrier_flags = job_data.get("barrier_flags_json")
+        if isinstance(barrier_flags, list):
+            barrier_flags = json.dumps(barrier_flags, ensure_ascii=False)
+        elif not barrier_flags:
+            barrier_flags = "[]"
+
         with self.connect() as conn:
             conn.execute(
                 """
@@ -204,13 +236,17 @@ class Database:
                     status, miss_count, posted_at, deadline_raw,
                     first_seen_at, last_seen_at, closed_at,
                     building_area_sqm, building_main_purpose, building_lookup_status,
-                    total_score, llm_analysis_json, url
+                    total_score, llm_analysis_json, url,
+                    site_type, entry_bucket, shift_tier, employment_risk,
+                    career_proof_keywords_json, barrier_flags_json, dorm_or_relocation_ok
                 ) VALUES (
                     ?, ?, ?, ?, ?, ?,
                     ?, ?, ?, ?,
                     ?, ?, ?, ?,
                     ?, ?, ?,
                     ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?, ?,
                     ?, ?, ?
                 )
                 ON CONFLICT(id) DO UPDATE SET
@@ -232,7 +268,14 @@ class Database:
                     building_lookup_status = excluded.building_lookup_status,
                     total_score = excluded.total_score,
                     llm_analysis_json = excluded.llm_analysis_json,
-                    url = excluded.url
+                    url = excluded.url,
+                    site_type = excluded.site_type,
+                    entry_bucket = excluded.entry_bucket,
+                    shift_tier = excluded.shift_tier,
+                    employment_risk = excluded.employment_risk,
+                    career_proof_keywords_json = excluded.career_proof_keywords_json,
+                    barrier_flags_json = excluded.barrier_flags_json,
+                    dorm_or_relocation_ok = excluded.dorm_or_relocation_ok
                 """,
                 (
                     job_data["id"],
@@ -258,6 +301,13 @@ class Database:
                     int(job_data.get("total_score", 0)),
                     analysis_json,
                     job_data.get("url", ""),
+                    job_data.get("site_type", "fm_large"),
+                    job_data.get("entry_bucket", "safety_fm"),
+                    job_data.get("shift_tier", "preferred"),
+                    job_data.get("employment_risk", "unknown"),
+                    proof_kws,
+                    barrier_flags,
+                    int(bool(job_data.get("dorm_or_relocation_ok", False))),
                 ),
             )
 

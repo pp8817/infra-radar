@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.config_loader import load_scoring_config
-from src.models import LLMAnalysisResult, ScoreBreakdown
+from src.models import LLMAnalysisResult, RawJob, ScoreBreakdown
 
 
 def _clamp(value: int, low: int, high: int) -> int:
@@ -33,7 +33,13 @@ class JobScorer:
             },
         )
 
-    def recalculate(self, analysis: LLMAnalysisResult) -> LLMAnalysisResult:
+    def recalculate(
+        self,
+        analysis: LLMAnalysisResult,
+        *,
+        job: RawJob | None = None,
+        site_type: str | None = None,
+    ) -> LLMAnalysisResult:
         raw_bd = analysis.score_breakdown
         clamped_bd = ScoreBreakdown(
             facility=_clamp(raw_bd.facility, self.ranges["facility"]["min"], self.ranges["facility"]["max"]),
@@ -52,10 +58,38 @@ class JobScorer:
             + clamped_bd.penalty
         )
         total = _clamp(raw_sum, self.ranges["total"]["min"], self.ranges["total"]["max"])
-        return analysis.model_copy(update={"score_breakdown": clamped_bd, "total_score": total})
+
+        shift_tier = analysis.shift_tier
+        entry_bucket = analysis.entry_bucket
+        if job is not None:
+            hay = f"{job.title} {job.work_type} {job.content_text}".lower()
+            if "24시간 격일" in hay or "격일제" in hay:
+                shift_tier = "avoid_flag"
+            elif "주야비" in hay or "주주야야비비" in hay:
+                shift_tier = "bridge"
+
+        if (
+            site_type in {"oem_cs", "utility_vendor"}
+            and any(f in analysis.barrier_flags for f in ("major_req", "business_english"))
+        ):
+            entry_bucket = "stretch_oem_bms"
+
+        return analysis.model_copy(
+            update={
+                "score_breakdown": clamped_bd,
+                "total_score": total,
+                "shift_tier": shift_tier,
+                "entry_bucket": entry_bucket,
+            }
+        )
 
     def should_save(self, analysis: LLMAnalysisResult) -> bool:
-        return analysis.total_score >= self.min_save_score
+        if analysis.total_score >= self.min_save_score:
+            return True
+        # 징검다리 교대·스트레치(전공/영어 허들) 공고는 40점 이상이면 대시보드 분리 검토용으로 저장
+        if analysis.shift_tier == "bridge" or analysis.entry_bucket == "stretch_oem_bms":
+            return analysis.total_score >= 40
+        return False
 
     def is_recommended(self, analysis: LLMAnalysisResult) -> bool:
         return analysis.total_score >= self.recommend_score

@@ -4,12 +4,18 @@ high_purity_keywords:
   - "데이터센터"
   - "IDC"
   - "전산센터"
+  - "칠러 CS"
+  - "Chiller"
+  - "TCU"
   - "항온항습"
   - "UPS"
   - "HVAC"
   - "공조냉동"
+  - "BMS"
+  - "EPMS"
   - "연구소 시설관리"
   - "병원 시설관리"
+  - "지식산업센터 시설"
 
 # 전기기사 단독 시드는 노이즈가 커서 제외 (우대/보조 키워드로만 활용)
 excluded_seed_keywords:
@@ -57,18 +63,22 @@ hard_blacklist:
     - 입주민
     - 관리사무소
   avoid_roles:
+    - 배터리
+    - 이차전지
+    - EV
+    - 펌웨어
+    - 임베디드
     - 미화
     - 보안
     - 경비
     - 주차
     - 안내
     - 영선
+    - 단순 영선
+    - 영선 전담
     - 관리소장
     - 인테리어
     - CAD 설계
-    - 반도체 장비
-    - CS엔지니어
-    - 셋업
     - 생산직
     - 기술영업
     - 제품영업
@@ -79,8 +89,6 @@ hard_blacklist:
     - 설계
     - IT보안
     - 전사IT
-    - PLC
-    - SCADA
     - 현장소장
     - 5년 이상
     - 7년 이상
@@ -92,8 +100,7 @@ hard_blacklist:
     - 원맨
   avoid_employment_types:
     - 파견
-  avoid_companies:
-    - 프로에스콤
+  avoid_companies: []
 
 # 1단계에서 무조건 Drop하지 않고 3단계 LLM 문맥 판별로 이관할 단어
 soft_review_keywords:
@@ -111,6 +118,9 @@ llm_whitelist_keywords:
   - 공조
   - 냉동
   - HVAC
+  - 칠러
+  - Chiller
+  - TCU
   - 기전
   - 유틸리티
   - 데이터센터
@@ -119,6 +129,45 @@ llm_whitelist_keywords:
   - 에너지
   - FM
   - 유지보수
+  - UPS
+  - BMS
+  - EPMS
+  - BAS
+  - DDC
+  - 시운전
+  - Set-up
+  - 셋업
+  - 트러블슈팅
+  - Troubleshooting
+
+# 우선 태깅 키워드 (LLM 주입 및 카드/상세 보조)
+priority_tag_keywords:
+  - 칠러
+  - Chiller
+  - TCU
+  - 냉동기
+  - UPS
+  - 발전기
+  - 수배전
+  - ALTS
+  - CTTS
+  - BMS
+  - EPMS
+  - BAS
+  - 시운전
+  - Set-up
+  - 셋업
+  - 트러블슈팅
+  - Troubleshooting
+  - PM/BM
+
+# 거처 이동 / 기숙사 제공 감지 키워드
+relocation_keywords:
+  - 기숙사
+  - 사택
+  - 주거지원
+  - 숙소 제공
+  - 이주비
 
 # 2단계 건축물대장 소규모 컷오프 제외 특수 용도명
 special_building_purposes:

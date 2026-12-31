@@ -20,7 +20,8 @@ from src.config_loader import (
 from src.crawlers.base import is_target_region
 from src.crawlers.jobkorea import JobkoreaCrawler
 from src.crawlers.saramin import SaraminCrawler
-from src.enrichers.building_api import BuildingEnricher
+from src.crawlers.work24 import Work24Crawler
+from src.enrichers.building_api import EXEMPT_SITE_TYPES, BuildingEnricher
 from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
 from src.models import BuildingSpec, CrawlResult, LLMAnalysisResult, RawJob, ScoreBreakdown
 from src.pipeline.filter import HardBlacklistFilter
@@ -283,8 +284,16 @@ def build_search_queries(
     companies_cfg: dict[str, Any],
     keywords_cfg: dict[str, Any],
 ) -> list[str]:
-    """8:2 하이브리드 수집용 쿼리 목록(트랙1 타깃 운영사 + 트랙2 고순도 키워드)을 생성한다."""
-    companies = [str(c).strip() for c in companies_cfg.get("target_companies", []) if str(c).strip()]
+    """2027 로드맵 3대 축(tracks) 기업/SI 검색어 + 고순도 키워드를 결합한다."""
+    companies: list[str] = []
+    tracks = companies_cfg.get("tracks")
+    if isinstance(tracks, dict):
+        for group_items in tracks.values():
+            if isinstance(group_items, list):
+                companies.extend(str(c).strip() for c in group_items if str(c).strip())
+    else:
+        companies.extend(str(c).strip() for c in companies_cfg.get("target_companies", []) if str(c).strip())
+
     high_purity = [
         str(k).strip()
         for k in (keywords_cfg.get("high_purity_keywords") or keywords_cfg.get("seed_keywords") or [])
@@ -348,10 +357,13 @@ def run_pipeline(
                 )
     else:
         search_queries = build_search_queries(companies_cfg, keywords_cfg)
-        logger.info("8:2 하이브리드 검색 쿼리 %d개 실행", len(search_queries))
+        logger.info("3대 축 하이브리드 검색 쿼리 %d개 실행", len(search_queries))
         crawl_results = [
             JobkoreaCrawler(pre_filter=hard_filter).crawl(search_queries),
             SaraminCrawler(pre_filter=hard_filter).crawl(search_queries),
+            Work24Crawler(pre_filter=hard_filter).crawl(
+                [str(k) for k in keywords_cfg.get("high_purity_keywords", [])]
+            ),
         ]
 
     stats: dict[str, Any] = {
@@ -409,11 +421,16 @@ def run_pipeline(
                     stats["reused_cached"] += 1
                     continue
 
-            # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 LLM 호출 전 스킵한다.
+            site_type = hard_filter.classify_site_type(job)
+            priority_tags = hard_filter.extract_priority_tags(job)
+            dorm_ok = hard_filter.has_relocation_support(job)
+
+            # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 기숙사/핵심 예외 트랙이 아닌 한 스킵한다.
             if not mock and not is_target_region(job.work_address):
-                stats["dropped_non_target_region"] += 1
-                logger.info("[DROP-지역] %s (%s): 비대상 지역 (%s)", job.title, job_pk, job.work_address)
-                continue
+                if not (dorm_ok and site_type in EXEMPT_SITE_TYPES):
+                    stats["dropped_non_target_region"] += 1
+                    logger.info("[DROP-지역] %s (%s): 비대상 지역 (%s)", job.title, job_pk, job.work_address)
+                    continue
 
             # 1단계: 하드 블랙리스트 필터
             flt = hard_filter.evaluate(job)
@@ -431,25 +448,31 @@ def run_pipeline(
             if quota_exhausted:
                 continue
 
-            # 2단계: 건축물대장 조회 + 화이트리스트 폴백 + 소규모 빌딩 컷오프
+            # 2단계: 건축물대장 조회 + 예외 트랙(oem_cs/idc/utility_vendor) 면제 + 소규모 빌딩 컷오프
             if mock and job.source_job_id in mock_buildings:
                 b_spec = mock_buildings[job.source_job_id]
             else:
-                b_spec = building_enricher.lookup(job)
+                b_spec = building_enricher.lookup(job, site_type=site_type)
 
-            should_drop, drop_reason = building_enricher.should_drop_small_building(b_spec)
+            should_drop, drop_reason = building_enricher.should_drop_small_building(b_spec, site_type=site_type)
             if should_drop:
                 stats["dropped_small_building"] += 1
                 logger.info("[DROP-2단계] %s (%s): %s", job.title, job_pk, drop_reason)
                 continue
 
-            # 3단계: Gemini Flash 맥락 분석 + 파이썬 점수 재합산
+            # 3단계: Gemini Flash 맥락 분석 + 파이썬 점수 재합산 및 버킷/교대 보정
             try:
                 if mock and job.source_job_id in mock_analyses:
                     raw_analysis = mock_analyses[job.source_job_id]
                 else:
-                    raw_analysis = analyzer.analyze(job, b_spec)
-                analysis = scorer.recalculate(raw_analysis)
+                    raw_analysis = analyzer.analyze(
+                        job,
+                        b_spec,
+                        site_type=site_type,
+                        priority_tags=priority_tags,
+                        dorm_or_relocation_ok=dorm_ok,
+                    )
+                analysis = scorer.recalculate(raw_analysis, job=job, site_type=site_type)
             except DailyQuotaExhaustedError as exc:
                 quota_exhausted = True
                 stats["quota_exhausted"] = True
@@ -492,6 +515,13 @@ def run_pipeline(
                     llm_analysis=analysis.model_dump(),
                     url=job.url,
                     role_focus=analysis.role_focus,
+                    site_type=site_type,
+                    entry_bucket=analysis.entry_bucket,
+                    shift_tier=analysis.shift_tier,
+                    employment_risk=analysis.employment_risk,
+                    career_proof_keywords=analysis.career_proof_keywords,
+                    barrier_flags=list(analysis.barrier_flags),
+                    dorm_or_relocation_ok=dorm_ok,
                 )
 
         if db is not None and lifecycle is not None and run_id is not None:
