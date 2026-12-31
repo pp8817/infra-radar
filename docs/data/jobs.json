@@ -1,13 +1,100 @@
 {
-  "generated_at": "2026-12-31T05:23:38+00:00",
-  "last_crawled_at": "2026-12-31T05:23:38+00:00",
+  "generated_at": "2026-12-31T10:12:17+00:00",
+  "last_crawled_at": "2026-12-31T10:12:17+00:00",
   "summary": {
-    "open_count": 17,
-    "recommended_count": 4,
-    "closed_count": 0,
-    "total_count": 17
+    "open_count": 51,
+    "recommended_count": 8,
+    "closed_count": 6,
+    "total_count": 57
   },
   "open_jobs": [
+    {
+      "id": "saramin_55597754",
+      "source": "saramin",
+      "source_job_id": "55597754",
+      "dedup_key": "00e68708f82eca6a",
+      "company_name": "(주)유엔에이엔지니어링",
+      "title": "신입 및 경력직원 채용공고",
+      "work_address": "경기 군포시",
+      "work_type": "",
+      "employment_type": "정규직·계약직",
+      "salary_raw": "",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "~ 01/16(토)",
+      "first_seen_at": "2026-12-31T09:34:36+00:00",
+      "last_seen_at": "2026-12-31T09:34:36+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 90,
+      "is_recommended": true,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "ELECTRICAL_ONLY",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "UPS",
+          "정류기",
+          "축전지",
+          "냉방기",
+          "소화설비",
+          "수배전반",
+          "발전기"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "전기산업기사",
+          "전기기사",
+          "CCNA",
+          "CCNP"
+        ],
+        "salary_summary": "미기재 (중식대, 교통비, 통신비, 복지포인트 등 지원)",
+        "risk_flags": [
+          "다양한 직무와 근무지가 혼재된 복합 채용 공고임",
+          "일부 포지션은 기계 공조 설비가 아닌 네트워크 관제 및 IT 직무임",
+          "건축물대장 정보 부재로 현장 규모 파악이 제한적임"
+        ],
+        "one_line_summary": "(주)유엔에이엔지니어링 통신국사 및 IDC 설비/네트워크 운용직 채용 공고로 다수의 직무가 복합되어 있음",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 90
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55597754",
+      "series": {
+        "dedup_key": "00e68708f82eca6a",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55597754",
+            "source": "saramin",
+            "title": "신입 및 경력직원 채용공고",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:34:36+00:00",
+            "last_seen_at": "2026-12-31T09:34:36+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/16(토)",
+            "open_days": 0,
+            "total_score": 90,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55597754"
+          }
+        ]
+      }
+    },
     {
       "id": "saramin_55863653",
       "source": "saramin",
@@ -20,7 +107,7 @@
       "employment_type": "계약직",
       "salary_raw": "면접 후 결정",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": null,
       "deadline_raw": "2026-12-31",
       "first_seen_at": "2026-12-30T05:00:11+00:00",
@@ -106,7 +193,7 @@
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-29T16:21:34+00:00",
-      "last_seen_at": "2026-12-31T05:13:07+00:00",
+      "last_seen_at": "2026-12-31T09:27:23+00:00",
       "closed_at": null,
       "open_days": 10,
       "building_area_sqm": null,
@@ -149,7 +236,7 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 7.0,
+        "avg_open_days": 7.3,
         "history": [
           {
             "id": "jobkorea_50577924",
@@ -158,7 +245,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -172,7 +259,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -182,14 +269,14 @@
           {
             "id": "saramin_55923448",
             "source": "saramin",
-            "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+            "title": "[평택 삼성전자]HVAC Service Engineer(공조냉동 서비스 엔지",
             "status": "open",
             "posted_at": null,
             "first_seen_at": "2026-12-29T16:33:53+00:00",
-            "last_seen_at": "2026-12-30T05:21:08+00:00",
+            "last_seen_at": "2026-12-31T09:39:29+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-23",
-            "open_days": 1,
+            "open_days": 2,
             "total_score": 70,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448"
           }
@@ -212,7 +299,7 @@
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-30T04:51:29+00:00",
-      "last_seen_at": "2026-12-31T05:13:07+00:00",
+      "last_seen_at": "2026-12-31T09:27:23+00:00",
       "closed_at": null,
       "open_days": 10,
       "building_area_sqm": null,
@@ -260,7 +347,7 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 7.0,
+        "avg_open_days": 7.3,
         "history": [
           {
             "id": "jobkorea_50577924",
@@ -269,7 +356,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -283,7 +370,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -293,16 +380,258 @@
           {
             "id": "saramin_55923448",
             "source": "saramin",
-            "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+            "title": "[평택 삼성전자]HVAC Service Engineer(공조냉동 서비스 엔지",
             "status": "open",
             "posted_at": null,
             "first_seen_at": "2026-12-29T16:33:53+00:00",
-            "last_seen_at": "2026-12-30T05:21:08+00:00",
+            "last_seen_at": "2026-12-31T09:39:29+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-23",
-            "open_days": 1,
+            "open_days": 2,
             "total_score": 70,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55974766",
+      "source": "saramin",
+      "source_job_id": "55974766",
+      "dedup_key": "ed2edc6542fdd68e",
+      "company_name": "(주)삼구아이앤씨",
+      "title": "판교 엔씨 R&D센터 (오피스 사옥) 기계팀 채용 - ㈜삼구아이앤씨",
+      "work_address": "경기 성남시",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-30",
+      "first_seen_at": "2026-12-31T09:47:02+00:00",
+      "last_seen_at": "2026-12-31T09:47:02+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 84,
+      "is_recommended": true,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조3교대",
+        "key_equipments": [
+          "공조기",
+          "냉동기",
+          "항온항습기",
+          "위생설비"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 협의 (연차 수당, 근속수당, 중식비 지원)",
+        "risk_flags": [
+          "감시단속적 근로자(감단직) 적용 현장",
+          "계약직 채용"
+        ],
+        "one_line_summary": "판교 엔씨 R&D센터 삼구아이앤씨 기계팀 계약직 공고, 주주당비 2인 4교대 및 공조냉동 설비 운영 직무",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 84
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55974766",
+      "series": {
+        "dedup_key": "ed2edc6542fdd68e",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55974766",
+            "source": "saramin",
+            "title": "판교 엔씨 R&D센터 (오피스 사옥) 기계팀 채용 - ㈜삼구아이앤씨",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:47:02+00:00",
+            "last_seen_at": "2026-12-31T09:47:02+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-30",
+            "open_days": 0,
+            "total_score": 84,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55974766"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55965885",
+      "source": "saramin",
+      "source_job_id": "55965885",
+      "dedup_key": "b3102f5a17f05cf1",
+      "company_name": "주식회사 이지에스브이에스코리아",
+      "title": "IDC 초급 시설 운영 엔지니어(영어혹은 중국어 가능)",
+      "work_address": "서울 금천구",
+      "work_type": "",
+      "employment_type": "기간제·계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-29",
+      "first_seen_at": "2026-12-31T09:53:24+00:00",
+      "last_seen_at": "2026-12-31T09:53:24+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 84,
+      "is_recommended": true,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "UPS",
+          "PDU",
+          "CRAC",
+          "CRAH",
+          "BMS",
+          "EMS",
+          "DCIM",
+          "전력"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "CDCP",
+          "전기기능사",
+          "공조냉동기계기능사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "근무형태가 3일 근무 3일 휴식(주야비 형태 변형 또는 미기재)으로 명시됨",
+          "어학 역량(영어 또는 중국어) 우대 조건 존재"
+        ],
+        "one_line_summary": "서울 금천구 소재 데이터센터 초급 시설 운영 엔지니어 채용 공고로 IDC 현장 티어와 공조·전력 설비 경험을 쌓을 수 있으나 3일 근무 3일 휴식 및 어학 요건이 있음.",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 84
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55965885",
+      "series": {
+        "dedup_key": "b3102f5a17f05cf1",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55965885",
+            "source": "saramin",
+            "title": "IDC 초급 시설 운영 엔지니어(영어혹은 중국어 가능)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:53:24+00:00",
+            "last_seen_at": "2026-12-31T09:53:24+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-29",
+            "open_days": 0,
+            "total_score": 84,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55965885"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55888182",
+      "source": "saramin",
+      "source_job_id": "55888182",
+      "dedup_key": "3764913d2679f6ae",
+      "company_name": "대덕전자(주)",
+      "title": "대덕전자(PCB) 공조냉동 안전관리자 채용",
+      "work_address": "경기 안산시 단원구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-04",
+      "first_seen_at": "2026-12-31T10:06:06+00:00",
+      "last_seen_at": "2026-12-31T10:06:06+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 84,
+      "is_recommended": true,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "냉동/공조 설비",
+          "공압 설비",
+          "클린룸 유틸리티"
+        ],
+        "required_certs": [
+          "냉동공조기계 산업기사 이상"
+        ],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "전문학사 이상(기계 계열) 학력 조건 충족 여부 확인 필요"
+        ],
+        "one_line_summary": "대덕전자 안산/시흥 사업장 공조냉동 안전관리자(신입/경력, 주간근무, 클린룸 및 유틸리티 운영)",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 84
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55888182",
+      "series": {
+        "dedup_key": "3764913d2679f6ae",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55888182",
+            "source": "saramin",
+            "title": "대덕전자(PCB) 공조냉동 안전관리자 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:06:06+00:00",
+            "last_seen_at": "2026-12-31T10:06:06+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-04",
+            "open_days": 0,
+            "total_score": 84,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55888182"
           }
         ]
       }
@@ -323,7 +652,7 @@
       "posted_at": "2026-12-28",
       "deadline_raw": "2027-01-28T23:59",
       "first_seen_at": "2026-12-31T05:01:28+00:00",
-      "last_seen_at": "2026-12-31T05:01:28+00:00",
+      "last_seen_at": "2026-12-31T09:25:35+00:00",
       "closed_at": null,
       "open_days": 3,
       "building_area_sqm": null,
@@ -380,89 +709,12 @@
             "status": "open",
             "posted_at": "2026-12-28",
             "first_seen_at": "2026-12-31T05:01:28+00:00",
-            "last_seen_at": "2026-12-31T05:01:28+00:00",
+            "last_seen_at": "2026-12-31T09:25:35+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-28T23:59",
             "open_days": 3,
             "total_score": 82,
             "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607873"
-          }
-        ]
-      }
-    },
-    {
-      "id": "jobkorea_50574398",
-      "source": "jobkorea",
-      "source_job_id": "50574398",
-      "dedup_key": "d5738a39bad6a414",
-      "company_name": "㈜아스타아이비에스",
-      "title": "[SK 판교데이터센터] 방재기사 모집(식사 제공, 4교대 근무)",
-      "work_address": "경기 성남시 분당구",
-      "work_type": "09:00~18:00, 09:00~18:00, 18:00~09:00",
-      "employment_type": "계약직",
-      "salary_raw": "월급 320만원",
-      "status": "open",
-      "miss_count": 1,
-      "posted_at": "2026-12-21",
-      "deadline_raw": "2027-01-21T23:59",
-      "first_seen_at": "2026-12-30T04:54:14+00:00",
-      "last_seen_at": "2026-12-30T04:54:14+00:00",
-      "closed_at": null,
-      "open_days": 9,
-      "building_area_sqm": null,
-      "building_main_purpose": null,
-      "building_lookup_status": "fallback",
-      "total_score": 77,
-      "is_recommended": false,
-      "location_tier": 2,
-      "llm_analysis": {
-        "facility_tier": "IDC",
-        "role_focus": "OTHER",
-        "entry_level_ok": true,
-        "requires_engineer_license": false,
-        "shift_type": "4조2교대",
-        "key_equipments": [],
-        "required_certs": [
-          "소방안전관리자 1급"
-        ],
-        "preferred_certs": [
-          "소방설비기사",
-          "소방설비산업기사"
-        ],
-        "salary_summary": "월급 320만원",
-        "risk_flags": [
-          "방재 및 소방 전담 직무로 기계·공조 실무 경험 확보에 한계가 있을 수 있음"
-        ],
-        "one_line_summary": "SK 판교데이터센터 방재기사 모집 공고로 4조 2교대 근무 및 데이터센터 경험을 쌓을 수 있는 신입 가능 포지션",
-        "score_breakdown": {
-          "facility": 35,
-          "equipment": 5,
-          "entry_fit": 20,
-          "shift": 10,
-          "location": 7,
-          "penalty": 0
-        },
-        "total_score": 77
-      },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574398",
-      "series": {
-        "dedup_key": "d5738a39bad6a414",
-        "repost_count": 0,
-        "avg_open_days": 9.0,
-        "history": [
-          {
-            "id": "jobkorea_50574398",
-            "source": "jobkorea",
-            "title": "[SK 판교데이터센터] 방재기사 모집(식사 제공, 4교대 근무)",
-            "status": "open",
-            "posted_at": "2026-12-21",
-            "first_seen_at": "2026-12-30T04:54:14+00:00",
-            "last_seen_at": "2026-12-30T04:54:14+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-21T23:59",
-            "open_days": 9,
-            "total_score": 77,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574398"
           }
         ]
       }
@@ -479,7 +731,7 @@
       "employment_type": "정규직",
       "salary_raw": "면접 후 결정",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": null,
       "deadline_raw": "2027-01-13",
       "first_seen_at": "2026-12-29T16:26:26+00:00",
@@ -560,7 +812,7 @@
       "posted_at": "2026-12-21",
       "deadline_raw": "2027-01-21T23:59",
       "first_seen_at": "2026-12-30T04:51:22+00:00",
-      "last_seen_at": "2026-12-31T05:13:07+00:00",
+      "last_seen_at": "2026-12-31T09:27:23+00:00",
       "closed_at": null,
       "open_days": 10,
       "building_area_sqm": null,
@@ -602,7 +854,7 @@
       "series": {
         "dedup_key": "15f55aa2df0f4ce3",
         "repost_count": 1,
-        "avg_open_days": 5.5,
+        "avg_open_days": 6.0,
         "history": [
           {
             "id": "jobkorea_50577536",
@@ -611,7 +863,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:22+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -621,14 +873,14 @@
           {
             "id": "saramin_55897522",
             "source": "saramin",
-            "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+            "title": "[화성 삼성전자]HVAC Service Engineer(공조냉동 서비스)",
             "status": "open",
             "posted_at": null,
             "first_seen_at": "2026-12-29T16:33:50+00:00",
-            "last_seen_at": "2026-12-30T05:20:57+00:00",
+            "last_seen_at": "2026-12-31T09:39:29+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-20",
-            "open_days": 1,
+            "open_days": 2,
             "total_score": 70,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522"
           }
@@ -636,24 +888,178 @@
       }
     },
     {
-      "id": "saramin_55424527",
+      "id": "saramin_55856438",
       "source": "saramin",
-      "source_job_id": "55424527",
-      "dedup_key": "20730d3874a06be7",
-      "company_name": "(주)삼구아이앤씨",
-      "title": "2026 삼구아이앤씨 SK하이닉스 용인캠퍼스 Utility 운영 신입 채용",
-      "work_address": "경기 용인시 처인구",
+      "source_job_id": "55856438",
+      "dedup_key": "ed2074c4f47df3b4",
+      "company_name": "(주)엔씨아이티에스",
+      "title": "[NC 자회사] ㈜NC ITS 시스템 엔지니어 채용",
+      "work_address": "서울 금천구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-09",
+      "first_seen_at": "2026-12-31T09:55:55+00:00",
+      "last_seen_at": "2026-12-31T09:55:55+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 74,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [
+          "서버",
+          "스토리지",
+          "네트워크"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "신입 기준 최소연봉 3,834만원",
+        "risk_flags": [
+          "시설관리(기계·공조·전기)가 아닌 IT 시스템/서버/네트워크 관제 및 관리 직무임",
+          "계약직 채용 공고"
+        ],
+        "one_line_summary": "엔씨소프트 자회사 IDC IT 시스템 관리 및 관제(4조 2교대, 계약직)",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 74
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55856438",
+      "series": {
+        "dedup_key": "ed2074c4f47df3b4",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55856438",
+            "source": "saramin",
+            "title": "[NC 자회사] ㈜NC ITS 시스템 엔지니어 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:55:55+00:00",
+            "last_seen_at": "2026-12-31T09:55:55+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-09",
+            "open_days": 0,
+            "total_score": 74,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55856438"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55969683",
+      "source": "saramin",
+      "source_job_id": "55969683",
+      "dedup_key": "931bed62928cbbb4",
+      "company_name": "(주)엠엠티",
+      "title": "(주)엠엠티 이천/용인 캠퍼스 필드 서비스(CS) 인력",
+      "work_address": "경기 이천시",
       "work_type": "",
       "employment_type": "정규직",
       "salary_raw": "면접 후 결정",
       "status": "open",
       "miss_count": 0,
       "posted_at": null,
-      "deadline_raw": "2027-01-26",
-      "first_seen_at": "2026-12-30T05:02:30+00:00",
-      "last_seen_at": "2026-12-30T05:02:30+00:00",
+      "deadline_raw": "2027-01-30",
+      "first_seen_at": "2026-12-31T09:58:12+00:00",
+      "last_seen_at": "2026-12-31T09:58:12+00:00",
       "closed_at": null,
       "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 74,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "진공 Pump",
+          "Trap",
+          "항온 항습실"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "건축물대장 정보 미상 및 반도체 장비 필드 서비스(CS) 직무로 일반 빌딩 시설관리와 업무 성격이 다름",
+          "근무형태가 주간 전담으로 기재되어 있으나 상세 교대 형태 확인 필요"
+        ],
+        "one_line_summary": "반도체 장비(Trap/Pump) 필드 서비스 및 유지보수 신입/경력 채용 공고",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 74
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55969683",
+      "series": {
+        "dedup_key": "931bed62928cbbb4",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55969683",
+            "source": "saramin",
+            "title": "(주)엠엠티 이천/용인 캠퍼스 필드 서비스(CS) 인력",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:58:12+00:00",
+            "last_seen_at": "2026-12-31T09:58:12+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-30",
+            "open_days": 0,
+            "total_score": 74,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55969683"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50382151",
+      "source": "jobkorea",
+      "source_job_id": "50382151",
+      "dedup_key": "a35d0c1c27096b31",
+      "company_name": "㈜에스앤아이코퍼레이션",
+      "title": "[S&I Corp.] 죽전IDC 기계 교대근무자 채용 (경기 용인)",
+      "work_address": "경기 용인시 수지구 대지로 233 (죽전동)",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "회사 내규에 따름 (면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-11-17",
+      "deadline_raw": "2027-01-16T23:59",
+      "first_seen_at": "2026-12-31T09:24:28+00:00",
+      "last_seen_at": "2026-12-31T09:24:28+00:00",
+      "closed_at": null,
+      "open_days": 44,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
@@ -661,28 +1067,23 @@
       "is_recommended": false,
       "location_tier": 1,
       "llm_analysis": {
-        "facility_tier": "RND_UTILITY",
+        "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
         "entry_level_ok": true,
         "requires_engineer_license": false,
-        "shift_type": "4조2교대",
-        "key_equipments": [
-          "배관",
-          "스크러버"
-        ],
+        "shift_type": "기타",
+        "key_equipments": [],
         "required_certs": [],
-        "preferred_certs": [
-          "공조냉동기계산업기사",
-          "전기기능사"
-        ],
-        "salary_summary": "면접 후 결정",
+        "preferred_certs": [],
+        "salary_summary": "회사 내규에 따름 (면접 후 결정)",
         "risk_flags": [
-          "근무형태가 주간 및 교대(주/야간)로 명시되어 있으며 3조 2교대 주야비 위험성 존재 가능"
+          "경력 2년 이상 요구 공고이나 지원자 프로필 기준(1차 FM사 교대 기사/보조원 조합)으로 지원 가능성 고려",
+          "근무 형태가 구체적으로 기재되지 않음"
         ],
-        "one_line_summary": "SK하이닉스 용인캠퍼스 유틸리티 운영 신입 채용 공고",
+        "one_line_summary": "S&I Corp. 죽전IDC 기계 설비 교대근무자 채용 공고 (계약직, 경력 2년 이상 요구)",
         "score_breakdown": {
-          "facility": 25,
-          "equipment": 15,
+          "facility": 35,
+          "equipment": 5,
           "entry_fit": 20,
           "shift": 0,
           "location": 10,
@@ -690,25 +1091,25 @@
         },
         "total_score": 70
       },
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55424527",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50382151",
       "series": {
-        "dedup_key": "20730d3874a06be7",
+        "dedup_key": "a35d0c1c27096b31",
         "repost_count": 0,
-        "avg_open_days": 0.0,
+        "avg_open_days": 44.0,
         "history": [
           {
-            "id": "saramin_55424527",
-            "source": "saramin",
-            "title": "2026 삼구아이앤씨 SK하이닉스 용인캠퍼스 Utility 운영 신입 채용",
+            "id": "jobkorea_50382151",
+            "source": "jobkorea",
+            "title": "[S&I Corp.] 죽전IDC 기계 교대근무자 채용 (경기 용인)",
             "status": "open",
-            "posted_at": null,
-            "first_seen_at": "2026-12-30T05:02:30+00:00",
-            "last_seen_at": "2026-12-30T05:02:30+00:00",
+            "posted_at": "2026-11-17",
+            "first_seen_at": "2026-12-31T09:24:28+00:00",
+            "last_seen_at": "2026-12-31T09:24:28+00:00",
             "closed_at": null,
-            "deadline_raw": "2027-01-26",
-            "open_days": 0,
+            "deadline_raw": "2027-01-16T23:59",
+            "open_days": 44,
             "total_score": 70,
-            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55424527"
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50382151"
           }
         ]
       }
@@ -718,8 +1119,8 @@
       "source": "saramin",
       "source_job_id": "55897522",
       "dedup_key": "15f55aa2df0f4ce3",
-      "company_name": "존슨콘트롤즈인터내셔널코리아(주)",
-      "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+      "company_name": "존슨콘트롤즈 인터내셔널코리아(주)",
+      "title": "[화성 삼성전자]HVAC Service Engineer(공조냉동 서비스)",
       "work_address": "경기 화성시 병점구",
       "work_type": "",
       "employment_type": "정규직",
@@ -729,9 +1130,9 @@
       "posted_at": null,
       "deadline_raw": "2027-01-20",
       "first_seen_at": "2026-12-29T16:33:50+00:00",
-      "last_seen_at": "2026-12-30T05:20:57+00:00",
+      "last_seen_at": "2026-12-31T09:39:29+00:00",
       "closed_at": null,
-      "open_days": 1,
+      "open_days": 2,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
@@ -773,7 +1174,7 @@
       "series": {
         "dedup_key": "15f55aa2df0f4ce3",
         "repost_count": 1,
-        "avg_open_days": 5.5,
+        "avg_open_days": 6.0,
         "history": [
           {
             "id": "jobkorea_50577536",
@@ -782,7 +1183,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:22+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -792,14 +1193,14 @@
           {
             "id": "saramin_55897522",
             "source": "saramin",
-            "title": "[화성 삼성전자]HVAC Service Engineer( 공조냉동 서비스)",
+            "title": "[화성 삼성전자]HVAC Service Engineer(공조냉동 서비스)",
             "status": "open",
             "posted_at": null,
             "first_seen_at": "2026-12-29T16:33:50+00:00",
-            "last_seen_at": "2026-12-30T05:20:57+00:00",
+            "last_seen_at": "2026-12-31T09:39:29+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-20",
-            "open_days": 1,
+            "open_days": 2,
             "total_score": 70,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897522"
           }
@@ -811,8 +1212,8 @@
       "source": "saramin",
       "source_job_id": "55923448",
       "dedup_key": "d6a21403ec6bbfcf",
-      "company_name": "존슨콘트롤즈인터내셔널코리아(주)",
-      "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+      "company_name": "존슨콘트롤즈 인터내셔널코리아(주)",
+      "title": "[평택 삼성전자]HVAC Service Engineer(공조냉동 서비스 엔지",
       "work_address": "경기 평택시",
       "work_type": "",
       "employment_type": "정규직",
@@ -822,9 +1223,9 @@
       "posted_at": null,
       "deadline_raw": "2027-01-23",
       "first_seen_at": "2026-12-29T16:33:53+00:00",
-      "last_seen_at": "2026-12-30T05:21:08+00:00",
+      "last_seen_at": "2026-12-31T09:39:29+00:00",
       "closed_at": null,
-      "open_days": 1,
+      "open_days": 2,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
@@ -866,7 +1267,7 @@
       "series": {
         "dedup_key": "d6a21403ec6bbfcf",
         "repost_count": 2,
-        "avg_open_days": 7.0,
+        "avg_open_days": 7.3,
         "history": [
           {
             "id": "jobkorea_50577924",
@@ -875,7 +1276,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-29T16:21:34+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -889,7 +1290,7 @@
             "status": "open",
             "posted_at": "2026-12-21",
             "first_seen_at": "2026-12-30T04:51:29+00:00",
-            "last_seen_at": "2026-12-31T05:13:07+00:00",
+            "last_seen_at": "2026-12-31T09:27:23+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-21T23:59",
             "open_days": 10,
@@ -899,14 +1300,14 @@
           {
             "id": "saramin_55923448",
             "source": "saramin",
-            "title": "[평택 삼성전자]HVAC Service Engineer( 공조냉동 서비스 엔지",
+            "title": "[평택 삼성전자]HVAC Service Engineer(공조냉동 서비스 엔지",
             "status": "open",
             "posted_at": null,
             "first_seen_at": "2026-12-29T16:33:53+00:00",
-            "last_seen_at": "2026-12-30T05:21:08+00:00",
+            "last_seen_at": "2026-12-31T09:39:29+00:00",
             "closed_at": null,
             "deadline_raw": "2027-01-23",
-            "open_days": 1,
+            "open_days": 2,
             "total_score": 70,
             "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923448"
           }
@@ -914,147 +1315,79 @@
       }
     },
     {
-      "id": "jobkorea_50609126",
-      "source": "jobkorea",
-      "source_job_id": "50609126",
-      "dedup_key": "d16e1a52d08a6f34",
-      "company_name": "㈜아스타아이비에스",
-      "title": "[양재 AI데이터센터KR1] 시설기사(소방) 구인",
-      "work_address": "서울 서초구",
-      "work_type": "09:00~18:00, 18:00~09:00",
-      "employment_type": "계약직",
-      "salary_raw": "월급 297만원(면접 후 결정)",
-      "status": "open",
-      "miss_count": 1,
-      "posted_at": "2026-12-29",
-      "deadline_raw": "2027-01-29T23:59",
-      "first_seen_at": "2026-12-30T04:52:37+00:00",
-      "last_seen_at": "2026-12-30T04:52:37+00:00",
-      "closed_at": null,
-      "open_days": 1,
-      "building_area_sqm": null,
-      "building_main_purpose": null,
-      "building_lookup_status": "fallback",
-      "total_score": 69,
-      "is_recommended": false,
-      "location_tier": 3,
-      "llm_analysis": {
-        "facility_tier": "IDC",
-        "role_focus": "OTHER",
-        "entry_level_ok": true,
-        "requires_engineer_license": false,
-        "shift_type": "4조2교대",
-        "key_equipments": [],
-        "required_certs": [],
-        "preferred_certs": [],
-        "salary_summary": "월급 297만원",
-        "risk_flags": [
-          "소방 직무 전담 채용으로 기계·공조 실무 경험 확보 제한 가능성",
-          "계약직 채용"
-        ],
-        "one_line_summary": "양재 AI데이터센터 소방 시설기사(4조2교대, 계약직) 채용 공고",
-        "score_breakdown": {
-          "facility": 35,
-          "equipment": 0,
-          "entry_fit": 20,
-          "shift": 10,
-          "location": 4,
-          "penalty": 0
-        },
-        "total_score": 69
-      },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50609126",
-      "series": {
-        "dedup_key": "d16e1a52d08a6f34",
-        "repost_count": 0,
-        "avg_open_days": 1.0,
-        "history": [
-          {
-            "id": "jobkorea_50609126",
-            "source": "jobkorea",
-            "title": "[양재 AI데이터센터KR1] 시설기사(소방) 구인",
-            "status": "open",
-            "posted_at": "2026-12-29",
-            "first_seen_at": "2026-12-30T04:52:37+00:00",
-            "last_seen_at": "2026-12-30T04:52:37+00:00",
-            "closed_at": null,
-            "deadline_raw": "2027-01-29T23:59",
-            "open_days": 1,
-            "total_score": 69,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50609126"
-          }
-        ]
-      }
-    },
-    {
-      "id": "jobkorea_50613628",
-      "source": "jobkorea",
-      "source_job_id": "50613628",
-      "dedup_key": "ab5a75382fc6c8a3",
-      "company_name": "카카오뱅크",
-      "title": "데이터센터 운영 관리자 (채용연계형 인턴)",
-      "work_address": "서울 마포구, 경기 성남시 분당구, 용인시 수지구",
+      "id": "saramin_55424527",
+      "source": "saramin",
+      "source_job_id": "55424527",
+      "dedup_key": "20730d3874a06be7",
+      "company_name": "(주)삼구아이앤씨",
+      "title": "2026 삼구아이앤씨 SK하이닉스 용인캠퍼스 Utility 운영 신입 채용",
+      "work_address": "경기 용인시 처인구",
       "work_type": "",
-      "employment_type": "인턴",
-      "salary_raw": "회사내규에 따름",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
       "status": "open",
-      "miss_count": 1,
-      "posted_at": "2026-12-29",
-      "deadline_raw": "2027-01-04T23:59",
-      "first_seen_at": "2026-12-30T04:43:41+00:00",
-      "last_seen_at": "2026-12-30T04:43:41+00:00",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-26",
+      "first_seen_at": "2026-12-30T05:02:30+00:00",
+      "last_seen_at": "2026-12-31T09:47:02+00:00",
       "closed_at": null,
       "open_days": 1,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
-      "total_score": 67,
+      "total_score": 70,
       "is_recommended": false,
       "location_tier": 1,
       "llm_analysis": {
-        "facility_tier": "IDC",
+        "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
         "entry_level_ok": true,
         "requires_engineer_license": false,
-        "shift_type": "기타",
-        "key_equipments": [],
-        "required_certs": [],
-        "preferred_certs": [],
-        "salary_summary": "회사내규에 따름",
-        "risk_flags": [
-          "근무 형태가 명시되지 않음",
-          "상세 설비 내역이 공고 본문에 구체적으로 기재되지 않음"
+        "shift_type": "4조2교대",
+        "key_equipments": [
+          "배관",
+          "스크러버"
         ],
-        "one_line_summary": "카카오뱅크 데이터센터 운영 관리자 채용연계형 인턴 공고로 데이터센터 IDC 티어 적용",
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계산업기사",
+          "전기기능사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "근무형태가 주간 및 교대(주/야간)로 명시되어 있으며 3조 2교대 주야비 위험성 존재 가능"
+        ],
+        "one_line_summary": "SK하이닉스 용인캠퍼스 유틸리티 운영 신입 채용 공고",
         "score_breakdown": {
-          "facility": 35,
-          "equipment": 5,
+          "facility": 25,
+          "equipment": 15,
           "entry_fit": 20,
           "shift": 0,
-          "location": 7,
+          "location": 10,
           "penalty": 0
         },
-        "total_score": 67
+        "total_score": 70
       },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50613628",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55424527",
       "series": {
-        "dedup_key": "ab5a75382fc6c8a3",
+        "dedup_key": "20730d3874a06be7",
         "repost_count": 0,
         "avg_open_days": 1.0,
         "history": [
           {
-            "id": "jobkorea_50613628",
-            "source": "jobkorea",
-            "title": "데이터센터 운영 관리자 (채용연계형 인턴)",
+            "id": "saramin_55424527",
+            "source": "saramin",
+            "title": "2026 삼구아이앤씨 SK하이닉스 용인캠퍼스 Utility 운영 신입 채용",
             "status": "open",
-            "posted_at": "2026-12-29",
-            "first_seen_at": "2026-12-30T04:43:41+00:00",
-            "last_seen_at": "2026-12-30T04:43:41+00:00",
+            "posted_at": null,
+            "first_seen_at": "2026-12-30T05:02:30+00:00",
+            "last_seen_at": "2026-12-31T09:47:02+00:00",
             "closed_at": null,
-            "deadline_raw": "2027-01-04T23:59",
+            "deadline_raw": "2027-01-26",
             "open_days": 1,
-            "total_score": 67,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50613628"
+            "total_score": 70,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55424527"
           }
         ]
       }
@@ -1071,7 +1404,7 @@
       "employment_type": "정규직",
       "salary_raw": "면접 후 결정",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": null,
       "deadline_raw": "2027-01-01",
       "first_seen_at": "2026-12-30T05:12:50+00:00",
@@ -1137,147 +1470,239 @@
       }
     },
     {
-      "id": "jobkorea_50545131",
-      "source": "jobkorea",
-      "source_job_id": "50545131",
-      "dedup_key": "cac100c7e009b861",
-      "company_name": "미성엠프로㈜",
-      "title": "협력직) 수원 삼성전자 내 건물 시설관리 교대기사 모집",
-      "work_address": "경기 수원시 영통구 삼성로 129 (매탄동, 삼성전자)",
-      "work_type": "주5일(월~금)",
-      "employment_type": "정규직",
-      "salary_raw": "회사 내규에 따름 (면접 후 결정)",
+      "id": "saramin_55604474",
+      "source": "saramin",
+      "source_job_id": "55604474",
+      "dedup_key": "5fae1cf7095b4abf",
+      "company_name": "(주) 에스앤아이코퍼레이션",
+      "title": "[S&I Corp.] 죽전IDC 기계 교대근무자 채용 (경기 용인)",
+      "work_address": "경기 용인시 수지구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
       "status": "open",
-      "miss_count": 1,
-      "posted_at": "2026-12-15",
-      "deadline_raw": "2027-01-14T23:59",
-      "first_seen_at": "2026-12-30T04:39:07+00:00",
-      "last_seen_at": "2026-12-30T04:39:07+00:00",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-17",
+      "first_seen_at": "2026-12-31T09:33:25+00:00",
+      "last_seen_at": "2026-12-31T09:33:25+00:00",
       "closed_at": null,
-      "open_days": 15,
-      "building_area_sqm": 309099.67,
-      "building_main_purpose": "교육연구시설",
-      "building_lookup_status": "success",
-      "total_score": 64,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 67,
       "is_recommended": false,
       "location_tier": 1,
       "llm_analysis": {
-        "facility_tier": "RND_UTILITY",
-        "role_focus": "OTHER",
-        "entry_level_ok": true,
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": false,
         "requires_engineer_license": false,
-        "shift_type": "주간",
-        "key_equipments": [],
-        "required_certs": [],
-        "preferred_certs": [],
-        "salary_summary": "회사 내규에 따름",
-        "risk_flags": [
-          "근무형태가 주5일(월~금) 주간 및 야간 교대 혼재 형태이나 상세 근무 스케줄(주야비휴 등)이 불명확함",
-          "공고 본문에 구체적인 기계·공조 설비 언급이 부족함"
+        "shift_type": "4조3교대",
+        "key_equipments": [
+          "냉동기",
+          "항온항습기",
+          "공조기"
         ],
-        "one_line_summary": "수원 삼성전자 내 대기업 R&D 시설관리 주간/야간 교대기사 공고로 신입 지원 가능",
+        "required_certs": [
+          "기능사 이상 필수"
+        ],
+        "preferred_certs": [
+          "전기",
+          "기계"
+        ],
+        "salary_summary": "면접 후 협의 (중식대 / 수당 별도, 경력 별 상이)",
+        "risk_flags": [
+          "관련 경력 2년 이상 요구로 순수 신입 지원 시 진입 장벽 존재",
+          "계약직 채용"
+        ],
+        "one_line_summary": "S&I Corp. 죽전IDC 기계 설비 교대근무 계약직 채용 공고",
         "score_breakdown": {
-          "facility": 25,
-          "equipment": 5,
-          "entry_fit": 20,
-          "shift": 4,
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": -10,
+          "shift": 7,
           "location": 10,
           "penalty": 0
         },
-        "total_score": 64
+        "total_score": 67
       },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50545131",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55604474",
       "series": {
-        "dedup_key": "cac100c7e009b861",
+        "dedup_key": "5fae1cf7095b4abf",
         "repost_count": 0,
-        "avg_open_days": 15.0,
+        "avg_open_days": 0.0,
         "history": [
           {
-            "id": "jobkorea_50545131",
-            "source": "jobkorea",
-            "title": "협력직) 수원 삼성전자 내 건물 시설관리 교대기사 모집",
+            "id": "saramin_55604474",
+            "source": "saramin",
+            "title": "[S&I Corp.] 죽전IDC 기계 교대근무자 채용 (경기 용인)",
             "status": "open",
-            "posted_at": "2026-12-15",
-            "first_seen_at": "2026-12-30T04:39:07+00:00",
-            "last_seen_at": "2026-12-30T04:39:07+00:00",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:33:25+00:00",
+            "last_seen_at": "2026-12-31T09:33:25+00:00",
             "closed_at": null,
-            "deadline_raw": "2027-01-14T23:59",
-            "open_days": 15,
-            "total_score": 64,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50545131"
+            "deadline_raw": "2027-01-17",
+            "open_days": 0,
+            "total_score": 67,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55604474"
           }
         ]
       }
     },
     {
-      "id": "jobkorea_50481642",
-      "source": "jobkorea",
-      "source_job_id": "50481642",
-      "dedup_key": "e31680aa482f477d",
-      "company_name": "㈜황금에스티",
-      "title": "[코스피 상장사] 황금에스티 시화공장 공무담당자 채용",
-      "work_address": "경기 안산시 단원구",
-      "work_type": "월·화·수·목·금",
+      "id": "saramin_55860405",
+      "source": "saramin",
+      "source_job_id": "55860405",
+      "dedup_key": "6846c0595d8752ab",
+      "company_name": "(주） 맥서브 （Maxerve Co．，Ltd．）",
+      "title": "가천대길병원.시설직(소방,기계,전기) 모집",
+      "work_address": "인천 남동구",
+      "work_type": "",
       "employment_type": "정규직",
-      "salary_raw": "회사내규에 따름",
+      "salary_raw": "",
       "status": "open",
-      "miss_count": 1,
-      "posted_at": "2026-12-03",
-      "deadline_raw": "2027-01-03T23:59",
-      "first_seen_at": "2026-12-30T04:42:49+00:00",
-      "last_seen_at": "2026-12-30T04:42:49+00:00",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "~ 01/10(일)",
+      "first_seen_at": "2026-12-31T09:38:20+00:00",
+      "last_seen_at": "2026-12-31T09:38:20+00:00",
       "closed_at": null,
-      "open_days": 27,
+      "open_days": 0,
       "building_area_sqm": null,
       "building_main_purpose": null,
       "building_lookup_status": "fallback",
-      "total_score": 64,
+      "total_score": 65,
       "is_recommended": false,
       "location_tier": 0,
       "llm_analysis": {
-        "facility_tier": "RND_UTILITY",
+        "facility_tier": "HOSPITAL",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [],
+        "required_certs": [
+          "1급 소방안전관리자",
+          "기능사 이상 자격증"
+        ],
+        "preferred_certs": [
+          "소방설비기사",
+          "소방설비산업기사"
+        ],
+        "salary_summary": "월급 300만원 이상",
+        "risk_flags": [
+          "근무지가 인천 남동구로 병점역 기준 1권역 외 지역임",
+          "건축물대장 연면적 정보 없음",
+          "기계·공조 설비에 대한 구체적 언급이 부족함"
+        ],
+        "one_line_summary": "가천대길병원 시설직 채용 공고로 4조 2교대(주주야야비휴) 및 1급 소방안전관리자 자격과 경력 1년 이상을 요구하는 정규직 포지션",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 65
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55860405",
+      "series": {
+        "dedup_key": "6846c0595d8752ab",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55860405",
+            "source": "saramin",
+            "title": "가천대길병원.시설직(소방,기계,전기) 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:38:20+00:00",
+            "last_seen_at": "2026-12-31T09:38:20+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/10(일)",
+            "open_days": 0,
+            "total_score": 65,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55860405"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55686538",
+      "source": "saramin",
+      "source_job_id": "55686538",
+      "dedup_key": "db8c39ca92ba8f0d",
+      "company_name": "오산한국병원",
+      "title": "[종합병원] 오산한국병원 관리부 의공파트 및 시설 구인",
+      "work_address": "경기 오산시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "채용시",
+      "first_seen_at": "2026-12-31T10:10:39+00:00",
+      "last_seen_at": "2026-12-31T10:10:39+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 65,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
         "entry_level_ok": true,
         "requires_engineer_license": false,
-        "shift_type": "주간",
+        "shift_type": "기타",
         "key_equipments": [],
         "required_certs": [],
-        "preferred_certs": [],
-        "salary_summary": "회사내규에 따름",
-        "risk_flags": [
-          "제조 공장 공무/설비보전 직무로 빌딩 시설관리 커리어 방향성과 상이할 수 있음",
-          "구체적인 기계·공조 설비 내역이 공고에 명시되지 않음"
+        "preferred_certs": [
+          "전기/전자공학",
+          "기계/자동차/조선공학"
         ],
-        "one_line_summary": "황금에스티 시화공장 공무담당자 신입/경력 채용 공고로 제조 유틸리티 성격의 주간 근무 포지션",
+        "salary_summary": "면접 후 결정 (당직비 별도)",
+        "risk_flags": [
+          "근무 형태가 명시되지 않음",
+          "의료장비(의공) 및 시설관리 복합 모집으로 구체적인 공조냉동 설비 언급이 없음"
+        ],
+        "one_line_summary": "오산한국병원 시설관리 및 의공파트 신입 정규직 채용 공고로 병원 시설 환경이나 근무 형태 확인 필요.",
         "score_breakdown": {
-          "facility": 25,
+          "facility": 30,
           "equipment": 5,
           "entry_fit": 20,
-          "shift": 4,
+          "shift": 0,
           "location": 10,
           "penalty": 0
         },
-        "total_score": 64
+        "total_score": 65
       },
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50481642",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55686538",
       "series": {
-        "dedup_key": "e31680aa482f477d",
+        "dedup_key": "db8c39ca92ba8f0d",
         "repost_count": 0,
-        "avg_open_days": 27.0,
+        "avg_open_days": 0.0,
         "history": [
           {
-            "id": "jobkorea_50481642",
-            "source": "jobkorea",
-            "title": "[코스피 상장사] 황금에스티 시화공장 공무담당자 채용",
+            "id": "saramin_55686538",
+            "source": "saramin",
+            "title": "[종합병원] 오산한국병원 관리부 의공파트 및 시설 구인",
             "status": "open",
-            "posted_at": "2026-12-03",
-            "first_seen_at": "2026-12-30T04:42:49+00:00",
-            "last_seen_at": "2026-12-30T04:42:49+00:00",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:10:39+00:00",
+            "last_seen_at": "2026-12-31T10:10:39+00:00",
             "closed_at": null,
-            "deadline_raw": "2027-01-03T23:59",
-            "open_days": 27,
-            "total_score": 64,
-            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50481642"
+            "deadline_raw": "채용시",
+            "open_days": 0,
+            "total_score": 65,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55686538"
           }
         ]
       }
@@ -1294,7 +1719,7 @@
       "employment_type": "계약직",
       "salary_raw": "연봉:3",
       "status": "open",
-      "miss_count": 0,
+      "miss_count": 1,
       "posted_at": null,
       "deadline_raw": "2026-12-30",
       "first_seen_at": "2026-12-29T16:28:38+00:00",
@@ -1358,6 +1783,2713 @@
       }
     },
     {
+      "id": "jobkorea_50472032",
+      "source": "jobkorea",
+      "source_job_id": "50472032",
+      "dedup_key": "daab7ba7b3bf39e0",
+      "company_name": "㈜삼구아이앤씨",
+      "title": "[㈜삼구아이앤씨] 제2판교 만도 Next M 시설(기계)기사 모집",
+      "work_address": "경기 성남시 수정구 금토로80번길 21 (금토동, 만도NEXTM교육연구시설) 만도 Next M",
+      "work_type": "주당비 3교대, 감단직",
+      "employment_type": "계약직",
+      "salary_raw": "월급 280만원 이상",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-02",
+      "deadline_raw": "2027-12-01T15:00",
+      "first_seen_at": "2026-12-31T09:32:28+00:00",
+      "last_seen_at": "2026-12-31T09:32:28+00:00",
+      "closed_at": null,
+      "open_days": 29,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 60,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "월급 280만원 이상",
+        "risk_flags": [
+          "건축물대장 연면적 및 주용도 정보 부재(미상)",
+          "3조 2교대 주당비 형태 근무"
+        ],
+        "one_line_summary": "제2판교 만도 Next M(교육연구시설) 시설 기계기사 채용 공고로 비전공 신입 지원이 가능하며 3조 2교대 근무 형태를 가집니다.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 60
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50472032",
+      "series": {
+        "dedup_key": "daab7ba7b3bf39e0",
+        "repost_count": 0,
+        "avg_open_days": 29.0,
+        "history": [
+          {
+            "id": "jobkorea_50472032",
+            "source": "jobkorea",
+            "title": "[㈜삼구아이앤씨] 제2판교 만도 Next M 시설(기계)기사 모집",
+            "status": "open",
+            "posted_at": "2026-12-02",
+            "first_seen_at": "2026-12-31T09:32:28+00:00",
+            "last_seen_at": "2026-12-31T09:32:28+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-12-01T15:00",
+            "open_days": 29,
+            "total_score": 60,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50472032"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55913914",
+      "source": "saramin",
+      "source_job_id": "55913914",
+      "dedup_key": "b7cbbf7094edaec8",
+      "company_name": "비에스에이치에스(주)",
+      "title": "광교 CJ 연구소 기계 기사 채용 (계약직)",
+      "work_address": "경기 수원시 영통구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "월급:323 만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-22",
+      "first_seen_at": "2026-12-31T10:09:12+00:00",
+      "last_seen_at": "2026-12-31T10:09:12+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 60,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "기계 시설물"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "가스기능사",
+          "기계 관련 자격증"
+        ],
+        "salary_summary": "월급 323만원 이상",
+        "risk_flags": [
+          "계약직 1년 포지션",
+          "근무 형태가 주주주야비(5교대)로 표준 4조 2교대/3조 2교대 패턴과 상이함"
+        ],
+        "one_line_summary": "경기 수원 광교 CJ 블로썸파크(연구소) 기계 시설관리 계약직 채용 공고로 신입 지원 가능",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 60
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55913914",
+      "series": {
+        "dedup_key": "b7cbbf7094edaec8",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55913914",
+            "source": "saramin",
+            "title": "광교 CJ 연구소 기계 기사 채용 (계약직)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:09:12+00:00",
+            "last_seen_at": "2026-12-31T10:09:12+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-22",
+            "open_days": 0,
+            "total_score": 60,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55913914"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55908566",
+      "source": "saramin",
+      "source_job_id": "55908566",
+      "dedup_key": "99ee579ed66bb8fe",
+      "company_name": "(주) 에스앤아이코퍼레이션",
+      "title": "[S&I Corp.] 전기설비 교대근무자 채용 (경기 안산)",
+      "work_address": "경기 안산시 상록구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-22",
+      "first_seen_at": "2026-12-31T09:33:57+00:00",
+      "last_seen_at": "2026-12-31T09:33:57+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 59,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "UNKNOWN",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "보일러",
+          "냉난방기",
+          "냉동기",
+          "공조기"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "전기",
+          "기계"
+        ],
+        "salary_summary": "면접 후 협의",
+        "risk_flags": [
+          "건축물대장 정보 조회 불가 및 규모 미상",
+          "3조 2교대(주주야비) 근무 형태 적용",
+          "영선작업 포함"
+        ],
+        "one_line_summary": "S&I Corp. 경기 안산 한양대 인근 전기설비 교대근무 계약직 채용 공고로 기계 및 공조 설비 점검을 포함하나 규모 미상 및 주주야비 근무 형태임.",
+        "score_breakdown": {
+          "facility": 0,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 59
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55908566",
+      "series": {
+        "dedup_key": "99ee579ed66bb8fe",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55908566",
+            "source": "saramin",
+            "title": "[S&I Corp.] 전기설비 교대근무자 채용 (경기 안산)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:33:57+00:00",
+            "last_seen_at": "2026-12-31T09:33:57+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-22",
+            "open_days": 0,
+            "total_score": 59,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55908566"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55940933",
+      "source": "saramin",
+      "source_job_id": "55940933",
+      "dedup_key": "eb37bda259b01579",
+      "company_name": "삼성본어스병원",
+      "title": "삼성본어스병원 총무팀에서 구매·시설관리 업무를 함께할 분을 찾고 있어요",
+      "work_address": "경기 시흥시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-27",
+      "first_seen_at": "2026-12-31T10:09:41+00:00",
+      "last_seen_at": "2026-12-31T10:09:41+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 59,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "병원 행정 및 구매 업무가 혼재된 총무팀 소속 시설관리 직무",
+          "근무 형태가 미기재되어 있으며 주간 전담으로 추정",
+          "화성 병점역 기준 경기 시흥시로 대중교통 출퇴근 접근성이 다소 떨어짐"
+        ],
+        "one_line_summary": "경기 시흥시 삼성본어스병원 총무팀 구매·시설관리 정규직 신입 공고",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 59
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55940933",
+      "series": {
+        "dedup_key": "eb37bda259b01579",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55940933",
+            "source": "saramin",
+            "title": "삼성본어스병원 총무팀에서 구매·시설관리 업무를 함께할 분을 찾고 있어요",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:09:41+00:00",
+            "last_seen_at": "2026-12-31T10:09:41+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-27",
+            "open_days": 0,
+            "total_score": 59,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55940933"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55953875",
+      "source": "saramin",
+      "source_job_id": "55953875",
+      "dedup_key": "77bda89bc05f9589",
+      "company_name": "참튼튼병원",
+      "title": "의정부 참튼튼병원 총무과(시설관리) 직원 채용",
+      "work_address": "경기 의정부시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "채용시",
+      "first_seen_at": "2026-12-31T10:09:56+00:00",
+      "last_seen_at": "2026-12-31T10:09:56+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 59,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "구급차 이송 등 보조업무 병행",
+          "병원 시설관리이나 주간 고정 및 토요일 근무 포함",
+          "설비 구체 언급 없는 일반 시설/총무과 소속"
+        ],
+        "one_line_summary": "의정부 참튼튼병원 시설관리 및 구급차 이송 업무 주간직 채용 공고",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 59
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953875",
+      "series": {
+        "dedup_key": "77bda89bc05f9589",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55953875",
+            "source": "saramin",
+            "title": "의정부 참튼튼병원 총무과(시설관리) 직원 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:09:56+00:00",
+            "last_seen_at": "2026-12-31T10:09:56+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시",
+            "open_days": 0,
+            "total_score": 59,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953875"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50611362",
+      "source": "jobkorea",
+      "source_job_id": "50611362",
+      "dedup_key": "ad4a2f6aba381c06",
+      "company_name": "㈜삼구아이앤씨",
+      "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+      "work_address": "경기 성남시 수정구",
+      "work_type": "08:30~08:30, 08:30~17:30",
+      "employment_type": "계약직",
+      "salary_raw": "월급 280만원 (280만이상)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-29",
+      "deadline_raw": "2027-12-28T15:00",
+      "first_seen_at": "2026-12-31T09:30:53+00:00",
+      "last_seen_at": "2026-12-31T09:30:53+00:00",
+      "closed_at": null,
+      "open_days": 2,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 57,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [
+          "관련 자격증"
+        ],
+        "salary_summary": "월급 280만원 이상",
+        "risk_flags": [
+          "3조 2교대(주당비) 형태 근무로 확인되어 주의 필요",
+          "건축물대장 연면적 및 상세 설비 정보 미기재로 구체적 규모 파악 제한"
+        ],
+        "one_line_summary": "제2판교 만도 Next M 연구시설 삼구아이앤씨 기계기사 채용 (3조2교대, 신입/계약직)",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 57
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50611362",
+      "series": {
+        "dedup_key": "ad4a2f6aba381c06",
+        "repost_count": 1,
+        "avg_open_days": 1.0,
+        "history": [
+          {
+            "id": "jobkorea_50611362",
+            "source": "jobkorea",
+            "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+            "status": "open",
+            "posted_at": "2026-12-29",
+            "first_seen_at": "2026-12-31T09:30:53+00:00",
+            "last_seen_at": "2026-12-31T09:30:53+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-12-28T15:00",
+            "open_days": 2,
+            "total_score": 57,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50611362"
+          },
+          {
+            "id": "saramin_55732574",
+            "source": "saramin",
+            "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:47:30+00:00",
+            "last_seen_at": "2026-12-31T09:47:30+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-01",
+            "open_days": 0,
+            "total_score": 52,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55732574"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55759544",
+      "source": "saramin",
+      "source_job_id": "55759544",
+      "dedup_key": "93a06b4a5e1082e1",
+      "company_name": "엔아이티서비스 주식회사",
+      "title": "[네이버계열사][NIT Service] NAVER IDC 서버 운영/관리",
+      "work_address": "경기 성남시 분당구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-03",
+      "first_seen_at": "2026-12-31T09:53:36+00:00",
+      "last_seen_at": "2026-12-31T09:53:36+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 57,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "서버"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "근무 형태 미기재",
+          "건축물대장 정보 미상"
+        ],
+        "one_line_summary": "네이버계열사 NIT Service NAVER IDC 서버 운영/관리 정규직 공고",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 10,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 57
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55759544",
+      "series": {
+        "dedup_key": "93a06b4a5e1082e1",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55759544",
+            "source": "saramin",
+            "title": "[네이버계열사][NIT Service] NAVER IDC 서버 운영/관리",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:53:36+00:00",
+            "last_seen_at": "2026-12-31T09:53:36+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-03",
+            "open_days": 0,
+            "total_score": 57,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55759544"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55894271",
+      "source": "saramin",
+      "source_job_id": "55894271",
+      "dedup_key": "5567851f4cbfcd7c",
+      "company_name": "한화호텔앤드리조트(주)",
+      "title": "[판교/한화시스템]사업장 시설관리(기전) 교대 모집",
+      "work_address": "경기 성남시 분당구",
+      "work_type": "",
+      "employment_type": "정규직·계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-20",
+      "first_seen_at": "2026-12-31T10:07:59+00:00",
+      "last_seen_at": "2026-12-31T10:07:59+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 57,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [
+          "시설관리부문 관련 자격증"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "3조 2교대(주야비) 근무 형태 적용됨",
+          "건축물대장 정보 조회 불가로 R&D센터 공고 본문 내용에 의존함"
+        ],
+        "one_line_summary": "한화시스템 판교 R&D센터 시설관리 교대(주야비) 계약직 채용 공고로 R&D 유틸리티 티어 적용",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 57
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55894271",
+      "series": {
+        "dedup_key": "5567851f4cbfcd7c",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55894271",
+            "source": "saramin",
+            "title": "[판교/한화시스템]사업장 시설관리(기전) 교대 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:07:59+00:00",
+            "last_seen_at": "2026-12-31T10:07:59+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-20",
+            "open_days": 0,
+            "total_score": 57,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55894271"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50619161",
+      "source": "jobkorea",
+      "source_job_id": "50619161",
+      "dedup_key": "8ec95f8cd234fb60",
+      "company_name": "㈜삼구아이앤씨",
+      "title": "[삼구아이앤씨] 영등포구 소재 오피스 빌딩 시설기사 모집",
+      "work_address": "서울 영등포구, 중구",
+      "work_type": "주주야야비비",
+      "employment_type": "계약직",
+      "salary_raw": "월급 250만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-30",
+      "deadline_raw": "2027-12-29T15:00",
+      "first_seen_at": "2026-12-31T09:32:16+00:00",
+      "last_seen_at": "2026-12-31T09:32:16+00:00",
+      "closed_at": null,
+      "open_days": 1,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 56,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "LARGE_OFFICE",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조3교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "월급 250만원",
+        "risk_flags": [
+          "경력 1년 이상 요구(지원자 프로필 기준 신입이나 1차 FM사 교대 기사 경력 조건 확인 필요)",
+          "급여 수준이 다소 낮음(월 250만 원)"
+        ],
+        "one_line_summary": "서울 영등포구/중구 오피스 빌딩 삼구아이앤씨 시설기사 채용 (계약직, 주주야야비비)",
+        "score_breakdown": {
+          "facility": 20,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 56
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50619161",
+      "series": {
+        "dedup_key": "8ec95f8cd234fb60",
+        "repost_count": 0,
+        "avg_open_days": 1.0,
+        "history": [
+          {
+            "id": "jobkorea_50619161",
+            "source": "jobkorea",
+            "title": "[삼구아이앤씨] 영등포구 소재 오피스 빌딩 시설기사 모집",
+            "status": "open",
+            "posted_at": "2026-12-30",
+            "first_seen_at": "2026-12-31T09:32:16+00:00",
+            "last_seen_at": "2026-12-31T09:32:16+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-12-29T15:00",
+            "open_days": 1,
+            "total_score": 56,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50619161"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50283074",
+      "source": "jobkorea",
+      "source_job_id": "50283074",
+      "dedup_key": "8a28e0b73a63ef97",
+      "company_name": "㈜에스텍시스템",
+      "title": "(주)에스텍시스템 국립교통재활병원 시설 교대기사 모집",
+      "work_address": "경기 양평군 양평읍 중앙로 260 (도곡리, 국립교통재활병원)",
+      "work_type": "09:00 ~ 18:00",
+      "employment_type": "계약직",
+      "salary_raw": "월급 295만원 이상 (면접 후 결정)",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-11-02",
+      "deadline_raw": "2027-01-01T23:59",
+      "first_seen_at": "2026-12-31T09:29:56+00:00",
+      "last_seen_at": "2026-12-31T09:29:56+00:00",
+      "closed_at": null,
+      "open_days": 59,
+      "building_area_sqm": 43011.62,
+      "building_main_purpose": "의료시설",
+      "building_lookup_status": "success",
+      "total_score": 55,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [
+          "에너지관리기능사"
+        ],
+        "salary_summary": "월급 295만원 이상",
+        "risk_flags": [
+          "근무형태가 일근(09:00~18:00) 또는 모호하게 기재되어 교대 형태 재확인 필요",
+          "경력 1년 이상 요구(신입 지원 시 협의 또는 예외 적용 여부 확인 필요)"
+        ],
+        "one_line_summary": "국립교통재활병원 시설 관리 계약직 공고로, 의료시설 현장이나 경력 1년 요건 및 근무 형태 확인이 필요합니다.",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 55
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50283074",
+      "series": {
+        "dedup_key": "8a28e0b73a63ef97",
+        "repost_count": 0,
+        "avg_open_days": 59.0,
+        "history": [
+          {
+            "id": "jobkorea_50283074",
+            "source": "jobkorea",
+            "title": "(주)에스텍시스템 국립교통재활병원 시설 교대기사 모집",
+            "status": "open",
+            "posted_at": "2026-11-02",
+            "first_seen_at": "2026-12-31T09:29:56+00:00",
+            "last_seen_at": "2026-12-31T09:29:56+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-01T23:59",
+            "open_days": 59,
+            "total_score": 55,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50283074"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55952049",
+      "source": "saramin",
+      "source_job_id": "55952049",
+      "dedup_key": "366d781f1279a464",
+      "company_name": "(의)남촌의료재단",
+      "title": "[시화병원] 시설관리자 채용 (가스기능사 이상)",
+      "work_address": "경기 시흥시",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-28",
+      "first_seen_at": "2026-12-31T10:10:34+00:00",
+      "last_seen_at": "2026-12-31T10:10:34+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 55,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [],
+        "required_certs": [
+          "가스기능사 이상"
+        ],
+        "preferred_certs": [],
+        "salary_summary": "회사 내규에 따름 (면접 후 결정)",
+        "risk_flags": [
+          "근무형태가 주간 및 당직(24시간 격일제 형태 포함 가능) 혼합으로 명시되어 있어 상세 확인 필요"
+        ],
+        "one_line_summary": "시화병원 시설관리자(계약직 후 정규직 전환 가능) 채용 공고로 가스기능사 이상 자격 요건 필요",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 10,
+          "shift": 0,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 55
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55952049",
+      "series": {
+        "dedup_key": "366d781f1279a464",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55952049",
+            "source": "saramin",
+            "title": "[시화병원] 시설관리자 채용 (가스기능사 이상)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:10:34+00:00",
+            "last_seen_at": "2026-12-31T10:10:34+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-28",
+            "open_days": 0,
+            "total_score": 55,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55952049"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55953151",
+      "source": "saramin",
+      "source_job_id": "55953151",
+      "dedup_key": "0428031fe2dffb20",
+      "company_name": "백상코퍼레이션(주)",
+      "title": "[인천 숭의역] 인하대병원 기계기사 모집",
+      "work_address": "인천전체 , 계양구 , 남동구 , 부평구 , 제물포구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "월급:297 만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "채용시",
+      "first_seen_at": "2026-12-31T10:10:46+00:00",
+      "last_seen_at": "2026-12-31T10:10:46+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 55,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "HOSPITAL",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "급수 및 배수 등 위생설비",
+          "펌프, 배관, 밸브"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기사",
+          "공조냉동기계산업기사",
+          "기계설비유지관리자"
+        ],
+        "salary_summary": "월 2,97,000원 (식사제공 및 상여금 별도)",
+        "risk_flags": [
+          "3조 2교대(주주야야비비 형태가 아닌 주/주/야 교대 형태인 주야비 근무)",
+          "계약직 포지션"
+        ],
+        "one_line_summary": "인하대병원 기계설비 유지관리 계약직 공고, 3조2교대(주야비) 형태 및 대학병원급 상급 현장 실무 경험 가능",
+        "score_breakdown": {
+          "facility": 30,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 55
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953151",
+      "series": {
+        "dedup_key": "0428031fe2dffb20",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55953151",
+            "source": "saramin",
+            "title": "[인천 숭의역] 인하대병원 기계기사 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:10:46+00:00",
+            "last_seen_at": "2026-12-31T10:10:46+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시",
+            "open_days": 0,
+            "total_score": 55,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953151"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55788695",
+      "source": "saramin",
+      "source_job_id": "55788695",
+      "dedup_key": "1640ad7dd3b4425f",
+      "company_name": "주식회사아스타아이비에스",
+      "title": "[SKMS연구소] 시설주임 모집",
+      "work_address": "경기 이천시",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "연봉:4",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "채용시",
+      "first_seen_at": "2026-12-31T09:44:25+00:00",
+      "last_seen_at": "2026-12-31T09:44:25+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 54,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [
+          "관련 자격증"
+        ],
+        "salary_summary": "월 3,350,000원 이상",
+        "risk_flags": [
+          "건축물대장 정보 미상으로 연구소 상세 규모 확인 불가",
+          "교대근무가 아닌 주 5일 일근직 포지션"
+        ],
+        "one_line_summary": "경기 이천 SKMS연구소 시설주임 주간 일근직 채용 공고로 신입 지원 가능하나 일근직 및 설비 상세 정보가 부족함.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 54
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55788695",
+      "series": {
+        "dedup_key": "1640ad7dd3b4425f",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55788695",
+            "source": "saramin",
+            "title": "[SKMS연구소] 시설주임 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:44:25+00:00",
+            "last_seen_at": "2026-12-31T09:44:25+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시",
+            "open_days": 0,
+            "total_score": 54,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55788695"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55969405",
+      "source": "saramin",
+      "source_job_id": "55969405",
+      "dedup_key": "bb49bc49ee5f1811",
+      "company_name": "(주)오픈링크시스템",
+      "title": "데이터센터 관제(OP)운영 인력채용(서울 상암동)",
+      "work_address": "서울 마포구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-29",
+      "first_seen_at": "2026-12-31T09:51:18+00:00",
+      "last_seen_at": "2026-12-31T09:51:18+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 54,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [
+          "온/습도",
+          "누수상태"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "데이터센터 관제(OP) 직무로 설비 직접 정비보다는 모니터링 및 초동 조치 위주임",
+          "계약직 12개월 포지션"
+        ],
+        "one_line_summary": "서울 상암동 데이터센터 관제(OP) 운영 계약직 공고, 신입 지원 가능 및 4조 2교대 근무",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 4,
+          "penalty": -20
+        },
+        "total_score": 54
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55969405",
+      "series": {
+        "dedup_key": "bb49bc49ee5f1811",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55969405",
+            "source": "saramin",
+            "title": "데이터센터 관제(OP)운영 인력채용(서울 상암동)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:51:18+00:00",
+            "last_seen_at": "2026-12-31T09:51:18+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-29",
+            "open_days": 0,
+            "total_score": 54,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55969405"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55939951",
+      "source": "saramin",
+      "source_job_id": "55939951",
+      "dedup_key": "8932f8b6a15c6041",
+      "company_name": "(주)씨앤씨인터내셔널",
+      "title": "[(주)씨앤씨인터내셔널/수원] 연구소 안전/시설 담당",
+      "work_address": "경기 수원시 영통구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "채용시",
+      "first_seen_at": "2026-12-31T10:07:12+00:00",
+      "last_seen_at": "2026-12-31T10:07:12+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 54,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "소방 설비",
+          "전기 설비"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "산업안전기사",
+          "위험물산업기사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "시설 관리 외에 연구실 안전 및 환경·보건 업무(EHS)가 혼재되어 있음",
+          "4년제 이공계열 학과 졸업(예정) 요건이 있어 비전공 신입 지원 시 장벽이 있을 수 있음",
+          "주간 전담 근무"
+        ],
+        "one_line_summary": "씨앤씨인터내셔널 수원 연구소 시설·안전 담당 주간직 공고로 R&D 시설 관리이나 EHS 업무 혼재 및 4년제 학력 요건이 있음.",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 10,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 54
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55939951",
+      "series": {
+        "dedup_key": "8932f8b6a15c6041",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55939951",
+            "source": "saramin",
+            "title": "[(주)씨앤씨인터내셔널/수원] 연구소 안전/시설 담당",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:07:12+00:00",
+            "last_seen_at": "2026-12-31T10:07:12+00:00",
+            "closed_at": null,
+            "deadline_raw": "채용시",
+            "open_days": 0,
+            "total_score": 54,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55939951"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55667881",
+      "source": "saramin",
+      "source_job_id": "55667881",
+      "dedup_key": "ca7d71f337370975",
+      "company_name": "매니코어소프트(주)",
+      "title": "각 부문별 공개 채용",
+      "work_address": "서울전체 , 강남구 , 관악구 , 구로구 , 금천구 , 마포구 , 양천구 , 영등포구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2026-12-31",
+      "first_seen_at": "2026-12-31T09:40:14+00:00",
+      "last_seen_at": "2026-12-31T09:40:14+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 53,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "액체냉각",
+          "CDU",
+          "BMS/DCIM",
+          "배관시공"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "마케팅 등 복수 직무가 함께 올라온 종합 공개 채용 공고 형태",
+          "시설관리 현장 운전·유지보수가 아닌 AIDC 엔지니어링/설계·공무 직무 성격 포함"
+        ],
+        "one_line_summary": "AI 데이터센터 액체냉각 솔루션 엔지니어링 및 기술 공무 포지션으로 설비 설계 및 공무 업무 수행.",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": 10,
+          "shift": 4,
+          "location": 4,
+          "penalty": -25
+        },
+        "total_score": 53
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55667881",
+      "series": {
+        "dedup_key": "ca7d71f337370975",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55667881",
+            "source": "saramin",
+            "title": "각 부문별 공개 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:40:14+00:00",
+            "last_seen_at": "2026-12-31T09:40:14+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-31",
+            "open_days": 0,
+            "total_score": 53,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55667881"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55768646",
+      "source": "saramin",
+      "source_job_id": "55768646",
+      "dedup_key": "95edf173e012e273",
+      "company_name": "진양티에스(주)",
+      "title": "항온항습 기, UPS 유지보수 및 A/S 신입,경력직 채용",
+      "work_address": "서울전체 , 송파구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-06",
+      "first_seen_at": "2026-12-31T09:57:04+00:00",
+      "last_seen_at": "2026-12-31T09:57:04+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 53,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "UNKNOWN",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "항온항습기",
+          "UPS"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계기능사",
+          "공조냉동기계기사",
+          "전기기사"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "근무지 서울 송파구로 화성 병점역 기준 3권역(4점)",
+          "시설 관리 직접 운영이 아닌 항온항습기 및 UPS 제조/유지보수 A/S 업체의 기술영업부 소속 현장 출장형 직무"
+        ],
+        "one_line_summary": "전산실 항온항습기 및 UPS 유지보수·AS를 담당하는 기술영업부 주간근무 신입/경력 채용 공고",
+        "score_breakdown": {
+          "facility": 0,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 53
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55768646",
+      "series": {
+        "dedup_key": "95edf173e012e273",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55768646",
+            "source": "saramin",
+            "title": "항온항습 기, UPS 유지보수 및 A/S 신입,경력직 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:57:04+00:00",
+            "last_seen_at": "2026-12-31T09:57:04+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-06",
+            "open_days": 0,
+            "total_score": 53,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55768646"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55914936",
+      "source": "saramin",
+      "source_job_id": "55914936",
+      "dedup_key": "d9bb77bce5194017",
+      "company_name": "후지전기코리아(주)",
+      "title": "후지전기코리아 무정전공급장치( UPS ) 현장 관리 대응인원 채용",
+      "work_address": "서울 영등포구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-22",
+      "first_seen_at": "2026-12-31T10:00:54+00:00",
+      "last_seen_at": "2026-12-31T10:00:54+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 53,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "UNKNOWN",
+        "role_focus": "ELECTRICAL_ONLY",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "UPS",
+          "비상발전기"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "건축물대장 정보 미상 및 규모 불명",
+          "전기/UPS 장비 중심의 업무로 기계·공조 실무 경험 확보 제한",
+          "주간 전담 근무로 희망 교대 형태와 상이"
+        ],
+        "one_line_summary": "후지전기코리아 UPS 현장 관리 대응인원 채용 공고로 신입 지원 가능하나 주간 전담 및 전기 설비 중심의 직무임.",
+        "score_breakdown": {
+          "facility": 0,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 53
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55914936",
+      "series": {
+        "dedup_key": "d9bb77bce5194017",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55914936",
+            "source": "saramin",
+            "title": "후지전기코리아 무정전공급장치( UPS ) 현장 관리 대응인원 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T10:00:54+00:00",
+            "last_seen_at": "2026-12-31T10:00:54+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-22",
+            "open_days": 0,
+            "total_score": 53,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55914936"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55715489",
+      "source": "saramin",
+      "source_job_id": "55715489",
+      "dedup_key": "2e06532ab23c7186",
+      "company_name": "(주) 에스앤아이코퍼레이션",
+      "title": "[S&I Corp.] U+ 수원우만 시설관리(전기/교대근무) 채용",
+      "work_address": "경기 수원시 팔달구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-30",
+      "first_seen_at": "2026-12-31T09:33:40+00:00",
+      "last_seen_at": "2026-12-31T09:33:40+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 52,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "ELECTRICAL_ONLY",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조3교대",
+        "key_equipments": [
+          "전기실",
+          "분전반",
+          "E/L",
+          "E/S"
+        ],
+        "required_certs": [
+          "전기기능사",
+          "전자기능사"
+        ],
+        "preferred_certs": [
+          "전기산업기사",
+          "소방"
+        ],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "3조 2교대 형태의 주주야비 근무 혼용 가능성",
+          "전기 설비 중심의 업무로 기계 공조 비중이 낮을 수 있음"
+        ],
+        "one_line_summary": "LG유플러스 수원우만사옥 전기/교대근무 시설관리 계약직 채용 공고",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": -20,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 52
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715489",
+      "series": {
+        "dedup_key": "2e06532ab23c7186",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55715489",
+            "source": "saramin",
+            "title": "[S&I Corp.] U+ 수원우만 시설관리(전기/교대근무) 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:33:40+00:00",
+            "last_seen_at": "2026-12-31T09:33:40+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-30",
+            "open_days": 0,
+            "total_score": 52,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715489"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55732574",
+      "source": "saramin",
+      "source_job_id": "55732574",
+      "dedup_key": "ad4a2f6aba381c06",
+      "company_name": "(주)삼구아이앤씨",
+      "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+      "work_address": "경기 성남시 수정구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-01",
+      "first_seen_at": "2026-12-31T09:47:30+00:00",
+      "last_seen_at": "2026-12-31T09:47:30+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 52,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "LARGE_OFFICE",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [
+          "설비/기계관련 자격증"
+        ],
+        "salary_summary": "280만원 이상",
+        "risk_flags": [
+          "3조2교대 주야비(주당비) 근무 형태 적용",
+          "감단직(감시·단속적 근로자) 승인 현장"
+        ],
+        "one_line_summary": "판교 만도 Next M 사옥 기계 시설기사 모집 공고로 초보자 지원 가능하나 주당비 3교대 및 감단직 근무 조건임.",
+        "score_breakdown": {
+          "facility": 20,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 52
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55732574",
+      "series": {
+        "dedup_key": "ad4a2f6aba381c06",
+        "repost_count": 1,
+        "avg_open_days": 1.0,
+        "history": [
+          {
+            "id": "jobkorea_50611362",
+            "source": "jobkorea",
+            "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+            "status": "open",
+            "posted_at": "2026-12-29",
+            "first_seen_at": "2026-12-31T09:30:53+00:00",
+            "last_seen_at": "2026-12-31T09:30:53+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-12-28T15:00",
+            "open_days": 2,
+            "total_score": 57,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50611362"
+          },
+          {
+            "id": "saramin_55732574",
+            "source": "saramin",
+            "title": "제2판교 만도 Next M 시설(기계)기사 모집-㈜삼구아이앤씨",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:47:30+00:00",
+            "last_seen_at": "2026-12-31T09:47:30+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-01",
+            "open_days": 0,
+            "total_score": 52,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55732574"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55719088",
+      "source": "saramin",
+      "source_job_id": "55719088",
+      "dedup_key": "d7d1f2c22ec32153",
+      "company_name": "(주)디아이티이엔지",
+      "title": "냉동기/ 항온항습 기 서비스 인원 모집",
+      "work_address": "경기 안양시 동안구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "연봉:4",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2026-12-31",
+      "first_seen_at": "2026-12-31T09:57:21+00:00",
+      "last_seen_at": "2026-12-31T09:57:21+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 52,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "UNKNOWN",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [
+          "항온항습기",
+          "냉동공조설비"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계산업기사"
+        ],
+        "salary_summary": "연봉 4,800만원",
+        "risk_flags": [
+          "건축물대장 정보 조회 불가 및 현장 규모 미상",
+          "근무 형태 미기재(현장 운영직이 아닌 서비스 엔지니어/시공·유지보수 업체 성격 가능성 있음)"
+        ],
+        "one_line_summary": "안양 금정역 인근 산업용 냉동공조 및 항온항습기 서비스 엔지니어 신입/경력 채용 공고",
+        "score_breakdown": {
+          "facility": 0,
+          "equipment": 25,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 52
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55719088",
+      "series": {
+        "dedup_key": "d7d1f2c22ec32153",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55719088",
+            "source": "saramin",
+            "title": "냉동기/ 항온항습 기 서비스 인원 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:57:21+00:00",
+            "last_seen_at": "2026-12-31T09:57:21+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-31",
+            "open_days": 0,
+            "total_score": 52,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55719088"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55964325",
+      "source": "saramin",
+      "source_job_id": "55964325",
+      "dedup_key": "a7df27f50179e674",
+      "company_name": "(주) 에스앤아이코퍼레이션",
+      "title": "S&I Corp.에퀵닉스IDC 시설관리(주주야비, 전기 교대근무)",
+      "work_address": "경기 고양시 덕양구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "~ 01/29(금)",
+      "first_seen_at": "2026-12-31T09:34:06+00:00",
+      "last_seen_at": "2026-12-31T09:34:06+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 50,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": false,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "ALTS",
+          "CTTS",
+          "UPS",
+          "발전기",
+          "냉방설비",
+          "자동제어"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "주주야비 근무 형태는 3조 2교대(주야비)에 해당함",
+          "경력 2년 이상 요구로 신입 지원 불가",
+          "근무지가 경기 고양시 덕양구로 화성 병점역 기준 출퇴근 거리가 멂"
+        ],
+        "one_line_summary": "에퀴닉스 IDC 데이터센터 시설관리 계약직 공고로 전기/기계 통합 교대근무(주주야비)를 수행하며 경력 2년 이상을 요구함.",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 25,
+          "entry_fit": -10,
+          "shift": 0,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 50
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55964325",
+      "series": {
+        "dedup_key": "a7df27f50179e674",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55964325",
+            "source": "saramin",
+            "title": "S&I Corp.에퀵닉스IDC 시설관리(주주야비, 전기 교대근무)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:34:06+00:00",
+            "last_seen_at": "2026-12-31T09:34:06+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/29(금)",
+            "open_days": 0,
+            "total_score": 50,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55964325"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50487378",
+      "source": "jobkorea",
+      "source_job_id": "50487378",
+      "dedup_key": "e29843a7605b2572",
+      "company_name": "㈜삼구아이앤씨",
+      "title": "[삼구아이앤씨] CCMM빌딩 시설기사 채용",
+      "work_address": "서울특별시 영등포구 여의공원로 101 (여의도동)",
+      "work_type": "3교대 근무 (주간-당직-비번)",
+      "employment_type": "계약직",
+      "salary_raw": "월급 290만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": "2026-12-04",
+      "deadline_raw": "2027-01-03T23:59",
+      "first_seen_at": "2026-12-31T09:32:14+00:00",
+      "last_seen_at": "2026-12-31T09:32:14+00:00",
+      "closed_at": null,
+      "open_days": 27,
+      "building_area_sqm": 89629.48,
+      "building_main_purpose": "업무시설",
+      "building_lookup_status": "success",
+      "total_score": 49,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "LARGE_OFFICE",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "월급 290만원",
+        "risk_flags": [
+          "3교대 근무 (주간-당직-비번) 형태이며 상세 내용 확인 필요",
+          "계약직 형태의 포지션"
+        ],
+        "one_line_summary": "서울 여의도 CCMM빌딩(대형 업무시설) 삼구아이앤씨 시설기사(계약직, 3교대) 채용 공고",
+        "score_breakdown": {
+          "facility": 20,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 49
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50487378",
+      "series": {
+        "dedup_key": "e29843a7605b2572",
+        "repost_count": 0,
+        "avg_open_days": 27.0,
+        "history": [
+          {
+            "id": "jobkorea_50487378",
+            "source": "jobkorea",
+            "title": "[삼구아이앤씨] CCMM빌딩 시설기사 채용",
+            "status": "open",
+            "posted_at": "2026-12-04",
+            "first_seen_at": "2026-12-31T09:32:14+00:00",
+            "last_seen_at": "2026-12-31T09:32:14+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-03T23:59",
+            "open_days": 27,
+            "total_score": 49,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50487378"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55924470",
+      "source": "saramin",
+      "source_job_id": "55924470",
+      "dedup_key": "8e4f20d546144490",
+      "company_name": "호스트웨이아이디씨(주)",
+      "title": "[정규직] IDC 운영 교대근무 직원 모집",
+      "work_address": "경기 성남시 분당구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-23",
+      "first_seen_at": "2026-12-31T09:54:42+00:00",
+      "last_seen_at": "2026-12-31T09:54:42+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 49,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조3교대",
+        "key_equipments": [
+          "네트워크 및 서버",
+          "전산실 랙"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "시설관리 설비 운영 직무가 아닌 전산실 네트워크 및 서버 운영/유지보수(IT 기술지원) 직무임",
+          "지원자 프로필의 기계·공조 중심 설비 커리어 방향성과 부합하지 않음"
+        ],
+        "one_line_summary": "호스트웨이아이디씨 IDC 운영 교대근무 신입 정규직 공고이나, 시설관리가 아닌 IT 서버 및 네트워크 기술지원 직무임.",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 7,
+          "location": 7,
+          "penalty": -25
+        },
+        "total_score": 49
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55924470",
+      "series": {
+        "dedup_key": "8e4f20d546144490",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55924470",
+            "source": "saramin",
+            "title": "[정규직] IDC 운영 교대근무 직원 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:54:42+00:00",
+            "last_seen_at": "2026-12-31T09:54:42+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-23",
+            "open_days": 0,
+            "total_score": 49,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55924470"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55931592",
+      "source": "saramin",
+      "source_job_id": "55931592",
+      "dedup_key": "1fec9c87fae72094",
+      "company_name": "(주)엠엠티",
+      "title": "엠엠티 평택/화성 캠퍼스 필드 서비스(C/S엔지니어) 인력 충원",
+      "work_address": "경기 평택시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "~ 01/24(일)",
+      "first_seen_at": "2026-12-31T09:58:25+00:00",
+      "last_seen_at": "2026-12-31T09:58:25+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 49,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "항온항습기",
+          "진공 Pump"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "설비 유지보수가 아닌 반도체 장비(Trap) CS/PM 직무로 일반 빌딩 시설관리 커리어와 궤가 다를 수 있음",
+          "건축물대장 정보 부재 및 클린룸 내 방진복 착용 근무 형태"
+        ],
+        "one_line_summary": "삼성전자 평택/화성 캠퍼스 반도체 장비(Trap) 필드 서비스 및 유지보수 엔지니어 신입/경력 채용 공고",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": -25
+        },
+        "total_score": 49
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55931592",
+      "series": {
+        "dedup_key": "1fec9c87fae72094",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55931592",
+            "source": "saramin",
+            "title": "엠엠티 평택/화성 캠퍼스 필드 서비스(C/S엔지니어) 인력 충원",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:58:25+00:00",
+            "last_seen_at": "2026-12-31T09:58:25+00:00",
+            "closed_at": null,
+            "deadline_raw": "~ 01/24(일)",
+            "open_days": 0,
+            "total_score": 49,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55931592"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55913947",
+      "source": "saramin",
+      "source_job_id": "55913947",
+      "dedup_key": "d136fbd17d138004",
+      "company_name": "하이온넷(주)",
+      "title": "하이온넷(주) IDC 기술지원 엔지니어 모집 [정규직]",
+      "work_address": "서울 구로구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-22",
+      "first_seen_at": "2026-12-31T09:52:55+00:00",
+      "last_seen_at": "2026-12-31T09:52:55+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 48,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "IDC"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "기계 공조 설비 운영이 아닌 서버 운영 및 IT 기술지원 직무임",
+          "근무지가 서울 구로구로 병점역 기준 3권역임"
+        ],
+        "one_line_summary": "IDC 자사 서버 구축 및 기술지원을 담당하는 주 5일 주간 근무 포지션",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 4,
+          "penalty": -20
+        },
+        "total_score": 48
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55913947",
+      "series": {
+        "dedup_key": "d136fbd17d138004",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55913947",
+            "source": "saramin",
+            "title": "하이온넷(주) IDC 기술지원 엔지니어 모집 [정규직]",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:52:55+00:00",
+            "last_seen_at": "2026-12-31T09:52:55+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-22",
+            "open_days": 0,
+            "total_score": 48,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55913947"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55944062",
+      "source": "saramin",
+      "source_job_id": "55944062",
+      "dedup_key": "a3a076039b7cd359",
+      "company_name": "디딤(주)",
+      "title": "IDC 인프라 관리 /  GPU 서버 운영 지원 엔지니어 채용",
+      "work_address": "서울 구로구",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-27",
+      "first_seen_at": "2026-12-31T09:54:15+00:00",
+      "last_seen_at": "2026-12-31T09:54:15+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 48,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "INTEGRATED",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "전력",
+          "냉각 환경",
+          "서버",
+          "스토리지",
+          "네트워크 장비",
+          "GPU 서버"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "주간 전담(월~금) 근무로 목표하는 24시간 교대 근무 경력 형성과 다름",
+          "건축물대장 연면적 및 주용도 미상",
+          "시설관리 설비 운영보다는 서버 하드웨어 및 IT 인프라 유지보수 중심 업무임"
+        ],
+        "one_line_summary": "서울 구로구 위치한 IDC 인프라 및 GPU 서버 운영 지원 신입/경력 채용 공고 (주간 근무)",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 4,
+          "penalty": -20
+        },
+        "total_score": 48
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55944062",
+      "series": {
+        "dedup_key": "a3a076039b7cd359",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55944062",
+            "source": "saramin",
+            "title": "IDC 인프라 관리 /  GPU 서버 운영 지원 엔지니어 채용",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:54:15+00:00",
+            "last_seen_at": "2026-12-31T09:54:15+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-27",
+            "open_days": 0,
+            "total_score": 48,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55944062"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55722525",
+      "source": "saramin",
+      "source_job_id": "55722525",
+      "dedup_key": "effac3a160f41990",
+      "company_name": "(주)링크온",
+      "title": "[천안] 반도체 월400이상 정규직 전환가능 기숙사제공",
+      "work_address": "경기전체 , 수원시 , 용인시 , 이천시 , 평택시 , 충남 충남전체 , 당진시 , 아산시 , 천안시 동남구 , 천안시 서북구",
+      "work_type": "",
+      "employment_type": "정규직·계약직",
+      "salary_raw": "월급:400 만원",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2026-12-31",
+      "first_seen_at": "2026-12-31T09:58:30+00:00",
+      "last_seen_at": "2026-12-31T09:58:30+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 47,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "3조2교대",
+        "key_equipments": [
+          "항온항습기"
+        ],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "계약직 3개월 시급 10,700원, 정규직 전환 시 월 400만원 이상",
+        "risk_flags": [
+          "반도체 장비 유지보수(CS/PT) 직무로 전통적 시설관리(FM) 설비 운영과는 직무 성격이 다를 수 있음",
+          "3개월 계약직 후 정규직 전환 조건"
+        ],
+        "one_line_summary": "천안 성거산단 반도체 클린룸 장비 유지보수(장비PT) 포지션으로 3조2교대 근무 및 기숙사 제공",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 10,
+          "shift": 7,
+          "location": 0,
+          "penalty": 0
+        },
+        "total_score": 47
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55722525",
+      "series": {
+        "dedup_key": "effac3a160f41990",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55722525",
+            "source": "saramin",
+            "title": "[천안] 반도체 월400이상 정규직 전환가능 기숙사제공",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:58:30+00:00",
+            "last_seen_at": "2026-12-31T09:58:30+00:00",
+            "closed_at": null,
+            "deadline_raw": "2026-12-31",
+            "open_days": 0,
+            "total_score": 47,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55722525"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55854092",
+      "source": "saramin",
+      "source_job_id": "55854092",
+      "dedup_key": "4ac13b01d004a755",
+      "company_name": "(주)삼구아이앤씨",
+      "title": "[삼구아이앤씨] 대림대학교 시설관리(기계) 주간근무자 모집",
+      "work_address": "경기 안양시 동안구",
+      "work_type": "",
+      "employment_type": "계약직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-15",
+      "first_seen_at": "2026-12-31T09:45:48+00:00",
+      "last_seen_at": "2026-12-31T09:45:48+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 46,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "UNKNOWN",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [
+          "EHP",
+          "공조",
+          "급배기",
+          "급탕설비",
+          "급·배수펌프",
+          "저수조",
+          "위생설비",
+          "승강설비",
+          "소방기계설비"
+        ],
+        "required_certs": [],
+        "preferred_certs": [
+          "공조냉동기계",
+          "에너지관리",
+          "배관"
+        ],
+        "salary_summary": "세전 월 285만원 이상",
+        "risk_flags": [
+          "대학교 시설관리 주간근무 포지션으로 교대근무 선호 기준에 부합하지 않음",
+          "건축물대장 조회 결과 연면적 및 주용도 정보 부재"
+        ],
+        "one_line_summary": "[삼구아이앤씨] 대림대학교 기계 설비 주간 근무자 채용, 주 5일 07:00~17:00 근무, 월 285만 원 이상",
+        "score_breakdown": {
+          "facility": 0,
+          "equipment": 15,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 46
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854092",
+      "series": {
+        "dedup_key": "4ac13b01d004a755",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55854092",
+            "source": "saramin",
+            "title": "[삼구아이앤씨] 대림대학교 시설관리(기계) 주간근무자 모집",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:45:48+00:00",
+            "last_seen_at": "2026-12-31T09:45:48+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-15",
+            "open_days": 0,
+            "total_score": 46,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854092"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saramin_55973790",
+      "source": "saramin",
+      "source_job_id": "55973790",
+      "dedup_key": "e64f674f067c3d72",
+      "company_name": "씨앤토트플러스(주)",
+      "title": "[이천] SK하이닉스 데이터센터 관제 운영 모집 (신입-2년차)",
+      "work_address": "경기 이천시",
+      "work_type": "",
+      "employment_type": "정규직",
+      "salary_raw": "면접 후 결정",
+      "status": "open",
+      "miss_count": 0,
+      "posted_at": null,
+      "deadline_raw": "2027-01-30",
+      "first_seen_at": "2026-12-31T09:51:12+00:00",
+      "last_seen_at": "2026-12-31T09:51:12+00:00",
+      "closed_at": null,
+      "open_days": 0,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 45,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "면접 후 결정",
+        "risk_flags": [
+          "시설 설비 유지보수가 아닌 IT 서버 모니터링 및 관제 업무임",
+          "기계 공조 및 전기 시설 실무 경력 형성에 도움되지 않는 직무 성격"
+        ],
+        "one_line_summary": "SK하이닉스 이천 데이터센터 IT 서버 관제 및 모니터링(4조2교대) 포지션으로, 기계·공조 설비 실무와는 거리가 있음",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 0,
+          "entry_fit": 10,
+          "shift": 10,
+          "location": 10,
+          "penalty": -20
+        },
+        "total_score": 45
+      },
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973790",
+      "series": {
+        "dedup_key": "e64f674f067c3d72",
+        "repost_count": 0,
+        "avg_open_days": 0.0,
+        "history": [
+          {
+            "id": "saramin_55973790",
+            "source": "saramin",
+            "title": "[이천] SK하이닉스 데이터센터 관제 운영 모집 (신입-2년차)",
+            "status": "open",
+            "posted_at": null,
+            "first_seen_at": "2026-12-31T09:51:12+00:00",
+            "last_seen_at": "2026-12-31T09:51:12+00:00",
+            "closed_at": null,
+            "deadline_raw": "2027-01-30",
+            "open_days": 0,
+            "total_score": 45,
+            "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973790"
+          }
+        ]
+      }
+    }
+  ],
+  "closed_jobs": [
+    {
+      "id": "jobkorea_50574398",
+      "source": "jobkorea",
+      "source_job_id": "50574398",
+      "dedup_key": "d5738a39bad6a414",
+      "company_name": "㈜아스타아이비에스",
+      "title": "[SK 판교데이터센터] 방재기사 모집(식사 제공, 4교대 근무)",
+      "work_address": "경기 성남시 분당구",
+      "work_type": "09:00~18:00, 09:00~18:00, 18:00~09:00",
+      "employment_type": "계약직",
+      "salary_raw": "월급 320만원",
+      "status": "closed",
+      "miss_count": 2,
+      "posted_at": "2026-12-21",
+      "deadline_raw": "2027-01-21T23:59",
+      "first_seen_at": "2026-12-30T04:54:14+00:00",
+      "last_seen_at": "2026-12-30T04:54:14+00:00",
+      "closed_at": "2026-12-30T04:54:14+00:00",
+      "open_days": 9,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 77,
+      "is_recommended": false,
+      "location_tier": 2,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [],
+        "required_certs": [
+          "소방안전관리자 1급"
+        ],
+        "preferred_certs": [
+          "소방설비기사",
+          "소방설비산업기사"
+        ],
+        "salary_summary": "월급 320만원",
+        "risk_flags": [
+          "방재 및 소방 전담 직무로 기계·공조 실무 경험 확보에 한계가 있을 수 있음"
+        ],
+        "one_line_summary": "SK 판교데이터센터 방재기사 모집 공고로 4조 2교대 근무 및 데이터센터 경험을 쌓을 수 있는 신입 가능 포지션",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 77
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574398",
+      "series": {
+        "dedup_key": "d5738a39bad6a414",
+        "repost_count": 0,
+        "avg_open_days": 9.0,
+        "history": [
+          {
+            "id": "jobkorea_50574398",
+            "source": "jobkorea",
+            "title": "[SK 판교데이터센터] 방재기사 모집(식사 제공, 4교대 근무)",
+            "status": "closed",
+            "posted_at": "2026-12-21",
+            "first_seen_at": "2026-12-30T04:54:14+00:00",
+            "last_seen_at": "2026-12-30T04:54:14+00:00",
+            "closed_at": "2026-12-30T04:54:14+00:00",
+            "deadline_raw": "2027-01-21T23:59",
+            "open_days": 9,
+            "total_score": 77,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50574398"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50609126",
+      "source": "jobkorea",
+      "source_job_id": "50609126",
+      "dedup_key": "d16e1a52d08a6f34",
+      "company_name": "㈜아스타아이비에스",
+      "title": "[양재 AI데이터센터KR1] 시설기사(소방) 구인",
+      "work_address": "서울 서초구",
+      "work_type": "09:00~18:00, 18:00~09:00",
+      "employment_type": "계약직",
+      "salary_raw": "월급 297만원(면접 후 결정)",
+      "status": "closed",
+      "miss_count": 2,
+      "posted_at": "2026-12-29",
+      "deadline_raw": "2027-01-29T23:59",
+      "first_seen_at": "2026-12-30T04:52:37+00:00",
+      "last_seen_at": "2026-12-30T04:52:37+00:00",
+      "closed_at": "2026-12-30T04:52:37+00:00",
+      "open_days": 1,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 69,
+      "is_recommended": false,
+      "location_tier": 3,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "4조2교대",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "월급 297만원",
+        "risk_flags": [
+          "소방 직무 전담 채용으로 기계·공조 실무 경험 확보 제한 가능성",
+          "계약직 채용"
+        ],
+        "one_line_summary": "양재 AI데이터센터 소방 시설기사(4조2교대, 계약직) 채용 공고",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 0,
+          "entry_fit": 20,
+          "shift": 10,
+          "location": 4,
+          "penalty": 0
+        },
+        "total_score": 69
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50609126",
+      "series": {
+        "dedup_key": "d16e1a52d08a6f34",
+        "repost_count": 0,
+        "avg_open_days": 1.0,
+        "history": [
+          {
+            "id": "jobkorea_50609126",
+            "source": "jobkorea",
+            "title": "[양재 AI데이터센터KR1] 시설기사(소방) 구인",
+            "status": "closed",
+            "posted_at": "2026-12-29",
+            "first_seen_at": "2026-12-30T04:52:37+00:00",
+            "last_seen_at": "2026-12-30T04:52:37+00:00",
+            "closed_at": "2026-12-30T04:52:37+00:00",
+            "deadline_raw": "2027-01-29T23:59",
+            "open_days": 1,
+            "total_score": 69,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50609126"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50613628",
+      "source": "jobkorea",
+      "source_job_id": "50613628",
+      "dedup_key": "ab5a75382fc6c8a3",
+      "company_name": "카카오뱅크",
+      "title": "데이터센터 운영 관리자 (채용연계형 인턴)",
+      "work_address": "서울 마포구, 경기 성남시 분당구, 용인시 수지구",
+      "work_type": "",
+      "employment_type": "인턴",
+      "salary_raw": "회사내규에 따름",
+      "status": "closed",
+      "miss_count": 2,
+      "posted_at": "2026-12-29",
+      "deadline_raw": "2027-01-04T23:59",
+      "first_seen_at": "2026-12-30T04:43:41+00:00",
+      "last_seen_at": "2026-12-30T04:43:41+00:00",
+      "closed_at": "2026-12-30T04:43:41+00:00",
+      "open_days": 1,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 67,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "IDC",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "기타",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "회사내규에 따름",
+        "risk_flags": [
+          "근무 형태가 명시되지 않음",
+          "상세 설비 내역이 공고 본문에 구체적으로 기재되지 않음"
+        ],
+        "one_line_summary": "카카오뱅크 데이터센터 운영 관리자 채용연계형 인턴 공고로 데이터센터 IDC 티어 적용",
+        "score_breakdown": {
+          "facility": 35,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 0,
+          "location": 7,
+          "penalty": 0
+        },
+        "total_score": 67
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50613628",
+      "series": {
+        "dedup_key": "ab5a75382fc6c8a3",
+        "repost_count": 0,
+        "avg_open_days": 1.0,
+        "history": [
+          {
+            "id": "jobkorea_50613628",
+            "source": "jobkorea",
+            "title": "데이터센터 운영 관리자 (채용연계형 인턴)",
+            "status": "closed",
+            "posted_at": "2026-12-29",
+            "first_seen_at": "2026-12-30T04:43:41+00:00",
+            "last_seen_at": "2026-12-30T04:43:41+00:00",
+            "closed_at": "2026-12-30T04:43:41+00:00",
+            "deadline_raw": "2027-01-04T23:59",
+            "open_days": 1,
+            "total_score": 67,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50613628"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50481642",
+      "source": "jobkorea",
+      "source_job_id": "50481642",
+      "dedup_key": "e31680aa482f477d",
+      "company_name": "㈜황금에스티",
+      "title": "[코스피 상장사] 황금에스티 시화공장 공무담당자 채용",
+      "work_address": "경기 안산시 단원구",
+      "work_type": "월·화·수·목·금",
+      "employment_type": "정규직",
+      "salary_raw": "회사내규에 따름",
+      "status": "closed",
+      "miss_count": 2,
+      "posted_at": "2026-12-03",
+      "deadline_raw": "2027-01-03T23:59",
+      "first_seen_at": "2026-12-30T04:42:49+00:00",
+      "last_seen_at": "2026-12-30T04:42:49+00:00",
+      "closed_at": "2026-12-30T04:42:49+00:00",
+      "open_days": 27,
+      "building_area_sqm": null,
+      "building_main_purpose": null,
+      "building_lookup_status": "fallback",
+      "total_score": 64,
+      "is_recommended": false,
+      "location_tier": 0,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "MECHANICAL_HVAC",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "회사내규에 따름",
+        "risk_flags": [
+          "제조 공장 공무/설비보전 직무로 빌딩 시설관리 커리어 방향성과 상이할 수 있음",
+          "구체적인 기계·공조 설비 내역이 공고에 명시되지 않음"
+        ],
+        "one_line_summary": "황금에스티 시화공장 공무담당자 신입/경력 채용 공고로 제조 유틸리티 성격의 주간 근무 포지션",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 64
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50481642",
+      "series": {
+        "dedup_key": "e31680aa482f477d",
+        "repost_count": 0,
+        "avg_open_days": 27.0,
+        "history": [
+          {
+            "id": "jobkorea_50481642",
+            "source": "jobkorea",
+            "title": "[코스피 상장사] 황금에스티 시화공장 공무담당자 채용",
+            "status": "closed",
+            "posted_at": "2026-12-03",
+            "first_seen_at": "2026-12-30T04:42:49+00:00",
+            "last_seen_at": "2026-12-30T04:42:49+00:00",
+            "closed_at": "2026-12-30T04:42:49+00:00",
+            "deadline_raw": "2027-01-03T23:59",
+            "open_days": 27,
+            "total_score": 64,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50481642"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jobkorea_50545131",
+      "source": "jobkorea",
+      "source_job_id": "50545131",
+      "dedup_key": "cac100c7e009b861",
+      "company_name": "미성엠프로㈜",
+      "title": "협력직) 수원 삼성전자 내 건물 시설관리 교대기사 모집",
+      "work_address": "경기 수원시 영통구 삼성로 129 (매탄동, 삼성전자)",
+      "work_type": "주5일(월~금)",
+      "employment_type": "정규직",
+      "salary_raw": "회사 내규에 따름 (면접 후 결정)",
+      "status": "closed",
+      "miss_count": 2,
+      "posted_at": "2026-12-15",
+      "deadline_raw": "2027-01-14T23:59",
+      "first_seen_at": "2026-12-30T04:39:07+00:00",
+      "last_seen_at": "2026-12-30T04:39:07+00:00",
+      "closed_at": "2026-12-30T04:39:07+00:00",
+      "open_days": 15,
+      "building_area_sqm": 309099.67,
+      "building_main_purpose": "교육연구시설",
+      "building_lookup_status": "success",
+      "total_score": 64,
+      "is_recommended": false,
+      "location_tier": 1,
+      "llm_analysis": {
+        "facility_tier": "RND_UTILITY",
+        "role_focus": "OTHER",
+        "entry_level_ok": true,
+        "requires_engineer_license": false,
+        "shift_type": "주간",
+        "key_equipments": [],
+        "required_certs": [],
+        "preferred_certs": [],
+        "salary_summary": "회사 내규에 따름",
+        "risk_flags": [
+          "근무형태가 주5일(월~금) 주간 및 야간 교대 혼재 형태이나 상세 근무 스케줄(주야비휴 등)이 불명확함",
+          "공고 본문에 구체적인 기계·공조 설비 언급이 부족함"
+        ],
+        "one_line_summary": "수원 삼성전자 내 대기업 R&D 시설관리 주간/야간 교대기사 공고로 신입 지원 가능",
+        "score_breakdown": {
+          "facility": 25,
+          "equipment": 5,
+          "entry_fit": 20,
+          "shift": 4,
+          "location": 10,
+          "penalty": 0
+        },
+        "total_score": 64
+      },
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50545131",
+      "series": {
+        "dedup_key": "cac100c7e009b861",
+        "repost_count": 0,
+        "avg_open_days": 15.0,
+        "history": [
+          {
+            "id": "jobkorea_50545131",
+            "source": "jobkorea",
+            "title": "협력직) 수원 삼성전자 내 건물 시설관리 교대기사 모집",
+            "status": "closed",
+            "posted_at": "2026-12-15",
+            "first_seen_at": "2026-12-30T04:39:07+00:00",
+            "last_seen_at": "2026-12-30T04:39:07+00:00",
+            "closed_at": "2026-12-30T04:39:07+00:00",
+            "deadline_raw": "2027-01-14T23:59",
+            "open_days": 15,
+            "total_score": 64,
+            "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50545131"
+          }
+        ]
+      }
+    },
+    {
       "id": "jobkorea_50511804",
       "source": "jobkorea",
       "source_job_id": "50511804",
@@ -1368,13 +4500,13 @@
       "work_type": "",
       "employment_type": "정규직",
       "salary_raw": "회사내규에 따름",
-      "status": "open",
-      "miss_count": 1,
+      "status": "closed",
+      "miss_count": 2,
       "posted_at": "2026-12-09",
       "deadline_raw": "2027-12-08T15:00",
       "first_seen_at": "2026-12-29T16:18:21+00:00",
       "last_seen_at": "2026-12-29T16:18:21+00:00",
-      "closed_at": null,
+      "closed_at": "2026-12-29T16:18:21+00:00",
       "open_days": 20,
       "building_area_sqm": null,
       "building_main_purpose": null,
@@ -1417,11 +4549,11 @@
             "id": "jobkorea_50511804",
             "source": "jobkorea",
             "title": "상시 인재pool 등록(생산기계설비)",
-            "status": "open",
+            "status": "closed",
             "posted_at": "2026-12-09",
             "first_seen_at": "2026-12-29T16:18:21+00:00",
             "last_seen_at": "2026-12-29T16:18:21+00:00",
-            "closed_at": null,
+            "closed_at": "2026-12-29T16:18:21+00:00",
             "deadline_raw": "2027-12-08T15:00",
             "open_days": 20,
             "total_score": 60,
@@ -1430,6 +4562,5 @@
         ]
       }
     }
-  ],
-  "closed_jobs": []
+  ]
 }
