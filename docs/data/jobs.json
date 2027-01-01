@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T05:28:56+00:00",
+  "generated_at": "2027-01-01T07:17:01+00:00",
   "last_crawled_at": "2026-12-31T21:32:56+00:00",
   "summary": {
     "open_count": 54,
@@ -9,7 +9,13 @@
     "bridge_count": 3,
     "pending_count": 0,
     "closed_count": 10,
-    "total_count": 64
+    "total_count": 64,
+    "track_counts": {
+      "MFG_UTILITY": 15,
+      "MEP_OM": 6,
+      "FM_BRIDGE": 19,
+      "IDC_CRITICAL": 14
+    }
   },
   "open_jobs": [
     {
@@ -49,6 +55,13 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "UPS",
+        "냉동기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "ELECTRICAL_ONLY",
@@ -141,6 +154,18 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "UPS",
+        "정류기",
+        "축전지",
+        "냉방기",
+        "소화설비",
+        "수배전반",
+        "발전기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "ELECTRICAL_ONLY",
@@ -235,6 +260,15 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "Chiller",
+        "York",
+        "AHU",
+        "HVAC"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -348,6 +382,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "chiller",
+        "HVAC",
+        "York"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -466,6 +508,15 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "공조기",
+        "냉동기",
+        "항온항습기",
+        "위생설비"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -551,6 +602,19 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "UPS",
+        "PDU",
+        "CRAC",
+        "CRAH",
+        "BMS",
+        "EMS",
+        "DCIM",
+        "전력"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -644,6 +708,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "냉동/공조 설비",
+        "공압 설비",
+        "클린룸 유틸리티"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -729,6 +801,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "공조냉동",
+        "가스점검",
+        "소방안전관리"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -819,6 +899,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "chiller",
+        "HVAC",
+        "York"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -917,6 +1005,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "서버",
+        "스토리지",
+        "네트워크"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -1001,6 +1097,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "진공 Pump",
+        "Trap",
+        "항온 항습실"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1085,6 +1189,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -1165,6 +1273,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "터보냉동기",
+        "냉각탑"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1265,6 +1380,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "터보냉동기",
+        "냉동기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1379,6 +1501,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "배관",
+        "스크러버"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1464,6 +1593,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "냉동기",
+        "항온항습기",
+        "공조기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -1557,6 +1694,14 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "PLC",
+        "자동제어",
+        "전기회로"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "MECHANICAL_HVAC",
@@ -1652,6 +1797,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "INTEGRATED",
@@ -1739,6 +1888,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -1822,6 +1975,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1902,6 +2059,12 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "기계 시설물"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -1987,6 +2150,15 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "보일러",
+        "냉난방기",
+        "냉동기",
+        "공조기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "INTEGRATED",
@@ -2076,6 +2248,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "INTEGRATED",
@@ -2157,6 +2333,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "OTHER",
@@ -2241,6 +2421,13 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "수처리",
+        "공무"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "MECHANICAL_HVAC",
@@ -2329,6 +2516,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -2425,6 +2616,12 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "서버"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -2507,6 +2704,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -2589,6 +2790,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "MECHANICAL_HVAC",
@@ -2669,6 +2874,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -2751,6 +2960,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -2832,6 +3045,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "급수 및 배수 등 위생설비",
+        "펌프, 배관, 밸브"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -2919,6 +3139,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "INTEGRATED",
@@ -3001,6 +3225,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "온/습도",
+        "누수상태"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -3084,6 +3315,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "소방 설비",
+        "전기 설비"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "INTEGRATED",
@@ -3171,6 +3409,15 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "액체냉각",
+        "CDU",
+        "BMS/DCIM",
+        "배관시공"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -3260,6 +3507,10 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "ELECTRICAL_ONLY",
@@ -3346,6 +3597,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "항온항습기",
+        "UPS"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "MECHANICAL_HVAC",
@@ -3433,6 +3691,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "UPS",
+        "비상발전기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "ELECTRICAL_ONLY",
@@ -3517,6 +3782,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "항온항습기",
+        "냉동공조설비"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "MECHANICAL_HVAC",
@@ -3602,6 +3874,15 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "전기실",
+        "분전반",
+        "E/L",
+        "E/S"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "ELECTRICAL_ONLY",
@@ -3693,6 +3974,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "MECHANICAL_HVAC",
@@ -3796,6 +4081,15 @@
         "major_req"
       ],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [
+        "전기설비",
+        "전기점검",
+        "시설점검",
+        "가스점검"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "ELECTRICAL_ONLY",
@@ -3898,6 +4192,12 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "수처리"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "ELECTRICAL_ONLY",
@@ -3990,6 +4290,10 @@
       ],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "INTEGRATED",
@@ -4075,6 +4379,17 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "ALTS",
+        "CTTS",
+        "UPS",
+        "발전기",
+        "냉방설비",
+        "자동제어"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "INTEGRATED",
@@ -4163,6 +4478,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "LARGE_OFFICE",
         "role_focus": "MECHANICAL_HVAC",
@@ -4243,6 +4562,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "항온항습기",
+        "진공 Pump"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -4326,6 +4652,13 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "네트워크 및 서버",
+        "전산실 랙"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -4409,6 +4742,12 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "IDC"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -4491,6 +4830,17 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [
+        "전력",
+        "냉각 환경",
+        "서버",
+        "스토리지",
+        "네트워크 장비",
+        "GPU 서버"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "INTEGRATED",
@@ -4579,6 +4929,12 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "항온항습기"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -4661,6 +5017,20 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "EHP",
+        "공조",
+        "급배기",
+        "급탕설비",
+        "급·배수펌프",
+        "저수조",
+        "위생설비",
+        "승강설비",
+        "소방기계설비"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "UNKNOWN",
         "role_focus": "MECHANICAL_HVAC",
@@ -4755,6 +5125,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -4837,6 +5211,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -4921,6 +5299,12 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "반도체 CMP 설비"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -5003,6 +5387,14 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [
+        "반도체 설비",
+        "Ozone Generator",
+        "클린룸"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -5087,6 +5479,17 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MEP_OM",
+      "hands_on_systems": [
+        "냉난방",
+        "자동제어",
+        "가스",
+        "위생",
+        "급배기",
+        "보일러"
+      ],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "HOSPITAL",
         "role_focus": "MECHANICAL_HVAC",
@@ -5176,6 +5579,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -5260,6 +5667,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "OTHER",
@@ -5340,6 +5751,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "IDC_CRITICAL",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "IDC",
         "role_focus": "MECHANICAL_HVAC",
@@ -5420,6 +5835,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",
@@ -5500,6 +5919,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "FM_BRIDGE",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "OTHER",
@@ -5580,6 +6003,10 @@
       "career_proof_keywords": [],
       "barrier_flags": [],
       "dorm_or_relocation_ok": false,
+      "track": "MFG_UTILITY",
+      "hands_on_systems": [],
+      "red_flags": [],
+      "interview_check": "",
       "llm_analysis": {
         "facility_tier": "RND_UTILITY",
         "role_focus": "MECHANICAL_HVAC",

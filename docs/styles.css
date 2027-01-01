@@ -25,6 +25,33 @@
   color: #ffffff;
 }
 
+.track-tab {
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  transition: all 0.12s ease;
+}
+
+.track-tab:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.track-tab-active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.track-tab-active:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
 .job-card {
   transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }

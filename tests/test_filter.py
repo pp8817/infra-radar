@@ -103,6 +103,25 @@ class TestHardBlacklistFilter(unittest.TestCase):
         for expected in ("압축기", "수처리", "냉각탑", "공무"):
             self.assertIn(expected, wtags)
 
+    def test_classify_track_and_drop_elevator(self) -> None:
+        self.assertEqual(
+            self.flt.classify_track(self._make_job("KT클라우드 데이터센터 운영", "ALTS CTTS UPS 점검")),
+            "IDC_CRITICAL",
+        )
+        self.assertEqual(
+            self.flt.classify_track(self._make_job("트레인 칠러 냉동기 서비스", "기계설비 성능점검 TAB")),
+            "MEP_OM",
+        )
+        self.assertEqual(
+            self.flt.classify_track(self._make_job("화성 공장 유틸리티 설비보전", "압축공기 냉각수")),
+            "MFG_UTILITY",
+        )
+        self.assertEqual(
+            self.flt.classify_track(self._make_job("에스앤아이코퍼레이션 사옥 시설기사", "일반 기전 운영")),
+            "FM_BRIDGE",
+        )
+        self.assertFalse(self.flt.evaluate_card(title="승강기 유지보수 기사 모집", company_name="테스트").passed)
+
     def test_evaluate_card_ignore_keywords_prevents_welfare_false_positive(self) -> None:
         res = self.flt.evaluate_card(
             title="판교 IDC 설비엔지니어 / 무료 주차 지원 / 보안구역 출입",

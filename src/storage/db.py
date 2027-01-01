@@ -104,6 +104,10 @@ class Database:
                 ("career_proof_keywords_json", "ALTER TABLE jobs ADD COLUMN career_proof_keywords_json TEXT DEFAULT '[]'"),
                 ("barrier_flags_json", "ALTER TABLE jobs ADD COLUMN barrier_flags_json TEXT DEFAULT '[]'"),
                 ("dorm_or_relocation_ok", "ALTER TABLE jobs ADD COLUMN dorm_or_relocation_ok INTEGER DEFAULT 0"),
+                ("track", "ALTER TABLE jobs ADD COLUMN track TEXT DEFAULT 'FM_BRIDGE'"),
+                ("hands_on_systems_json", "ALTER TABLE jobs ADD COLUMN hands_on_systems_json TEXT DEFAULT '[]'"),
+                ("red_flags_json", "ALTER TABLE jobs ADD COLUMN red_flags_json TEXT DEFAULT '[]'"),
+                ("interview_check", "ALTER TABLE jobs ADD COLUMN interview_check TEXT DEFAULT ''"),
             ]
             for col_name, ddl in migrations:
                 if col_name not in existing_cols:
@@ -112,6 +116,7 @@ class Database:
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_entry_bucket ON jobs(entry_bucket, status)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_shift_tier ON jobs(shift_tier, status)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_site_type ON jobs(site_type)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_track ON jobs(track, status)")
 
             # 이미 채점 완료되어 탈락한 공고 캐시 (30일 TTL, 본문 미저장)
             conn.execute(
@@ -255,6 +260,18 @@ class Database:
         elif not barrier_flags:
             barrier_flags = "[]"
 
+        hands_on = job_data.get("hands_on_systems_json")
+        if isinstance(hands_on, list):
+            hands_on = json.dumps(hands_on, ensure_ascii=False)
+        elif not hands_on:
+            hands_on = "[]"
+
+        red_flags = job_data.get("red_flags_json")
+        if isinstance(red_flags, list):
+            red_flags = json.dumps(red_flags, ensure_ascii=False)
+        elif not red_flags:
+            red_flags = "[]"
+
         with self.connect() as conn:
             conn.execute(
                 """
@@ -266,7 +283,8 @@ class Database:
                     building_area_sqm, building_main_purpose, building_lookup_status,
                     total_score, llm_analysis_json, url,
                     site_type, entry_bucket, shift_tier, employment_risk,
-                    career_proof_keywords_json, barrier_flags_json, dorm_or_relocation_ok
+                    career_proof_keywords_json, barrier_flags_json, dorm_or_relocation_ok,
+                    track, hands_on_systems_json, red_flags_json, interview_check
                 ) VALUES (
                     ?, ?, ?, ?, ?, ?,
                     ?, ?, ?, ?,
@@ -275,7 +293,8 @@ class Database:
                     ?, ?, ?,
                     ?, ?, ?,
                     ?, ?, ?, ?,
-                    ?, ?, ?
+                    ?, ?, ?,
+                    ?, ?, ?, ?
                 )
                 ON CONFLICT(id) DO UPDATE SET
                     dedup_key = excluded.dedup_key,
@@ -303,7 +322,11 @@ class Database:
                     employment_risk = excluded.employment_risk,
                     career_proof_keywords_json = excluded.career_proof_keywords_json,
                     barrier_flags_json = excluded.barrier_flags_json,
-                    dorm_or_relocation_ok = excluded.dorm_or_relocation_ok
+                    dorm_or_relocation_ok = excluded.dorm_or_relocation_ok,
+                    track = excluded.track,
+                    hands_on_systems_json = excluded.hands_on_systems_json,
+                    red_flags_json = excluded.red_flags_json,
+                    interview_check = excluded.interview_check
                 """,
                 (
                     job_data["id"],
@@ -336,6 +359,10 @@ class Database:
                     proof_kws,
                     barrier_flags,
                     int(bool(job_data.get("dorm_or_relocation_ok", False))),
+                    job_data.get("track", "FM_BRIDGE"),
+                    hands_on,
+                    red_flags,
+                    str(job_data.get("interview_check") or ""),
                 ),
             )
 

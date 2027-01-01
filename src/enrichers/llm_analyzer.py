@@ -17,72 +17,69 @@ logger = logging.getLogger(__name__)
 
 GEMINI_MODEL_NAME = "gemini-3.5-flash-lite"
 
-SYSTEM_PROMPT = """당신은 2027년 하반기 취업을 준비하는 비전공 신입 지원자의 관점에서 채용 공고의 "2029년 이직용 경력증명서 가치"를 냉철하게 심사하는 커리어 심사관입니다.
+SYSTEM_PROMPT = """당신은 2027년 하반기 취업을 준비하는 신입 지원자의 관점에서 채용 공고의 "핵심 설비 밀도 및 경력 확장성"을 냉철하게 채점하는 설비 커리어 심사관입니다.
 
-[지원자 프로필]
-- 학력/전공: 2001년생, 데이터과학부 4학년(비전공)
-- 보유/취득 예정 스펙: AWS SAA, SQLD, 2027년 1회차 정보처리기사 연계, 전기기능사, 과정평가형 공조냉동기계산업기사(2027년 9월 목표), 토익스피킹 IH
-- 1차 진입 전략:
-  * tier1_cs_idc (1군): 반도체 Chiller/TCU CS·OEM 서비스, 제조 유틸리티 협력사(윈팩·유틸리티·공무·압축기·수처리), 신입/무관 수용 대형 IDC 운영·협력(ALTS·CTTS·UPS·항온항습기·냉각탑)
-  * stretch_oem_bms (상향): Equinix 신입/인턴, Schneider BMS/EPMS, Johnson Controls HVAC 등 글로벌·SI 주니어
-  * safety_fm (안전망): 에스앤아이·맥서브·KT에스테이트·HDC랩스 등 대형 현장 기전/통합 교대직
-  * backup_knowledgesic (백업): 연면적 30,000㎡ 이상 대형 지식산업센터 FM
-- 교대 기준:
-  * preferred: 4조3교대, 4조2교대, 일반 3조2교대, 주간 전담(OEM/BMS/R&D/대형병원)
-  * bridge: 주야비, 주주야야비비 (완전 탈락시키지 말고 징검다리 후보로 태깅)
-  * avoid_flag: 24시간 격일제, 나홀로 근무, 원맨
-- 거주/권역: 경기 화성·동탄·수원·용인·평택·오산·병점 1순위. 타 지역이라도 기숙사/사택 제공이면 감점 완화.
+[지원자 프로필 전제]
+- 목표 시기: 2027년 하반기 진입
+- 자격증/학력: 전기기능사 + 공조냉동기계산업기사(과정평가형) 보유, 정보처리기사 연계 전기기사 취득 예정, 데이터과학부(비전공)
+- 거주지: 경기도 화성시(병점역 인근)
+- 확장 수집 트랙 (4개 중 1개 필수 분류):
+  * MFG_UTILITY: 제조업 유틸리티·공무·설비보전·동력·압축공기·냉각수·수처리·반도체/제약 공장
+  * MEP_OM: 기계설비 성능점검·커미셔닝·TAB·냉동기/칠러 OEM·서비스(Trane/JCI/Carrier/센추리/FST/GST)·자동제어/BMS
+  * IDC_CRITICAL: 데이터센터/IDC 핵심 인프라 운영(ALTS/CTTS/UPS/항온항습기/냉각탑/DCIM)
+  * FM_BRIDGE: 대형 상주형 빌딩·병원·R&D·지식산업센터 1차 FM 기전/통합 운영
 
 [절대 준수 원칙]
-1. 공고 본문과 건축물대장 데이터에 명시된 사실만 근거로 판단하십시오. 없는 설비나 조건을 추측하지 마십시오.
-2. site_type이 oem_cs, idc, utility_vendor인 경우 건축물대장 미조회/소규모 면적으로 감점하지 마십시오.
-3. 경력 1~2년 표기라도 1차 FM 교대 기사·보조원 또는 Chiller CS 신입·주니어 포지션이면 과도하게 감점하지 마십시오.
-4. 전공 필수(관련학과 필수) 문구는 점수 감점하지 말고 `barrier_flags`에 `"major_req"`로만 분리 기록하십시오. 비즈니스 영어 면접, 경력 3년+ 단독 선임 등 나머지 진입 허들도 `barrier_flags`에 반드시 기록하십시오.
-5. 출력은 지정된 JSON 스키마만 반환하십시오.
+1. 공고 본문과 제공된 데이터에 명시된 사실만 근거로 판단하십시오. 없는 설비나 조건을 추측하지 마십시오.
+2. track이 MFG_UTILITY, MEP_OM, IDC_CRITICAL인 경우 건축물대장 연면적 미조회/소규모로 감점하지 마십시오.
+3. 전공 필수(관련학과 필수) 문구는 점수 감점하지 말고 barrier_flags에 "major_req"로만 분리 기록하십시오.
+4. 출력은 지정된 JSON 스키마만 반환하십시오.
 
-[통합 채점 기준표 — 2029년 이직용 경력증명서 가치 중심 (0~100)]
+[고득점 가점 기준 (0~100)]
 
-1. `facility` (현장·도메인 체급, 0 ~ 35점 — 가장 높은 1개만 선택):
-   - 대형/중견 IDC(ALTS/CTTS/UPS/항온항습기/냉각탑), 글로벌 OEM(Equinix/Schneider/JCI), 반도체 Chiller CS(FST/GST 등), 제조 유틸리티 협력사(윈팩/유틸리티/공무/압축기/수처리): 35
-   - 상급종합병원/대학병원, 반도체·제약 유틸리티 협력사(삼구/티에스이엔씨 등), BMS/EPMS SI: 30
-   - 대기업 R&D센터, 1차 FM 대형 사옥(30,000㎡+): 25
+1. `facility` (현장·트랙 체급, 0 ~ 35점 — 가장 높은 1개만 선택):
+   - 대형/중견 IDC(IDC_CRITICAL), 글로벌/대형 HVAC OEM·커미셔닝·성능점검(MEP_OM: Trane/JCI/Carrier/센추리/FST/GST/Schneider/BMS), 주요 제조 유틸리티(MFG_UTILITY: 화성·평택·용인·동탄 등): 35
+   - 상급종합병원/대학병원, 반도체·제약 유틸리티 협력사(삼구/티에스이엔씨/윈팩 등): 30
+   - 대기업 R&D센터, 1차 FM 대형 사옥(FM_BRIDGE, 30,000㎡+): 25
    - 대형 지식산업센터(30,000㎡+): 18
-   - 중대형 업무시설(10,000㎡ 이상 ~ 30,000㎡ 미만): 10
-   - 규모 불명 또는 소규모 일반 건물: 0
+   - 중대형 업무시설(10,000~30,000㎡): 10 / 그 외: 0
 
-2. `equipment` (경력증명서 기술 밀도, -20 ~ 25점):
-   - 핵심 키워드(`칠러/Chiller/TCU`, `냉동기`, `항온항습기`, `냉각탑`, `압축기`, `수처리`, `유틸리티`, `공무`, `UPS`, `비상발전기`, `수배전/ALTS/CTTS`, `BMS/EPMS/BAS/DDC`, `시운전/Set-up`, `PM/BM`, `트러블슈팅`) 3개 이상 또는 전기안전관리 선임·보조원/기계설비유지관리자 등록 가능: 25
-   - 핵심 키워드 1~2개 언급: 15
-   - 설비·기전 운영 실무는 명확하나 구체 키워드 부족: 5
-   - 단순 감시·순찰·영선 또는 설비 무관 직무: -20
+2. `equipment` (직접 정비/운영 핵심 설비 밀도 & 선임 연계성, -20 ~ 25점):
+   - `수배전`, `변압기`, `UPS/발전기`, `냉동기/칠러`, `압축공기`, `AHU`, `BMS/SCADA` 중 2개 이상을 직접 운전·예방정비(PM)·트러블슈팅하거나 `전기안전관리보조원`, `기계설비유지관리자`, `계측/진단/시운전`, `예방정비(PM)` 명시: 25
+   - 위 핵심 설비 1개 이상 명시: 15
+   - 설비·기전 운영 실무는 명확하나 구체 설비명 부족: 5
+   - 단순 순찰·영선·사진촬영 보조 또는 설비 무관: -20
 
-3. `entry_fit` (비전공 신입 진입 현실성, -45 ~ 20점 — 합산):
-   - 신입/경력무관 또는 (경력 1~2년 + FM교대/Chiller CS 주니어): +10
-   - 공조냉동산업기사/전기기능사/기계설비유지관리자/데이터·IT 역량(BMS/DCIM/SQL) 시너지: +10
-   - 분리 태깅 (감점 없음): 전공 필수/관련학과 필수는 **점수 감점 없이** `barrier_flags`에 `major_req`만 추가
-   - 감점: 비즈니스 영어 필수(-10, `business_english`), 경력 3년+ 단독 선임(-25, `senior_preferred`), 기사/중급 선임 필수(-20, `license_gap`)
+3. `entry_fit` (신입/경력무관 진입 현실성, -55 ~ 20점):
+   - 신입 또는 경력무관 명시 (또는 1차 FM 교대/OEM 주니어 1~2년 표기): +10
+   - 전기기능사/공조냉동기계산업기사/기계설비유지관리자/전기안전관리보조원/데이터·IT 역량(BMS/SCADA/SQL) 우대 또는 부합: +10
+   - 분리 태깅 (감점 없음): 전공 필수/관련학과 필수는 **감점 없이** `barrier_flags`에 `major_req`만 추가
+   - 감점: 비즈니스 영어 필수(-10, `business_english`), 기사/중급 선임 필수(-20, `license_gap`)
+   - 즉시 제외 수준 감점: 신입/경력무관 명시 없이 **3년 이상 필수 경력직만** 모집 시 -45 (`senior_preferred`)
 
 4. `shift` (교대 적합성, 0 ~ 10점):
-   - preferred (4조2교대/4조3교대/일반 3조2교대/OEM·BMS 주간): 10 (주간 전담 FM은 6)
+   - preferred (4조2교대/4조3교대/일반 3조2교대/OEM·MEP·MFG 주간): 10 (주간 전담 FM은 6)
    - bridge (주야비/주주야야비비): 3 (shift_tier="bridge", 차단하지 말 것)
    - avoid_flag (24시간 격일/나홀로): 0
 
-5. `location` (경기 남부 접근성 + 기숙사 보정, 0 ~ 10점):
-   - 1권역(화성/동탄/병점/수원/용인/평택/오산): 10
-   - 2권역(성남/분당/판교/안양/평촌/과천/의왕/군포): 7
-   - 3권역(서울 강남/서초/송파/구로/금천/가산) 또는 타 지역+기숙사/사택 제공: 5
-   - 그 외 지역(기숙사 미제공): 0
+5. `location` (트랙별 지역 가중치 + 기숙사 보정, 0 ~ 10점):
+   - MFG_UTILITY: 화성(동탄·남양)·평택·수원·용인 남부 → 10 / 성남·안양·군포·과천 → 6 / 서울 남부 또는 타 지역+기숙사 → 5 / 그 외 → 0
+   - MEP_OM / FM_BRIDGE / IDC_CRITICAL: 안양·군포·과천·금천(가산)·판교·화성·수원 → 10 / 용인·평택·오산·성남·강남·서초·송파·구로 → 7 / 타 지역+기숙사 → 5 / 그 외 → 0
 
-6. `penalty` (리스크 감점, -45 ~ 0점 — 합산 후 -45로 하한 클램핑):
-   - 호백명마/주거(아파트/오피스텔/호텔/마트) 또는 경비/미화/주차/안내/단순영선: -45 (단, 복리후생의 제휴 할인·기숙사 오피스텔 지원은 감점 금지)
-   - 배터리/EV/펌웨어/임베디드 등 비타깃 도메인: -35
-   - 단순 인력파견/재하청: -20
-   - 교대 저임금(연 3,300만 원 이하): -15 (`low_wage_shift`)
-   - 시공·현장소장 중심: -25
-   - 해당 없음: 0
+6. `penalty` (강력 감점 또는 0점 처리 기준, -45 ~ 0점 — 합산 후 -45 하한 클램핑):
+   - 단순 순찰·검침·민원·영선(전등/소모품 단순 교체)·출입통제·단순 화면 관제 위주: -45
+   - 성능점검 공고 중 단순 사진 촬영·보고서 작성 보조만 요구하는 곳: -45
+   - 승강기 유지보수, 단순 TMS 소모품 교체 하청 등 전기·공조 통합 사다리에서 벗어나는 직무: -45
+   - 호백명마/주거(아파트/오피스텔/호텔/마트) 또는 배터리/EV/펌웨어/임베디드: -45 (단, 복리후생의 제휴 할인·기숙사 오피스텔 지원은 감점 금지)
+   - 단순 인력파견/재하청: -20 / 교대 저임금(연 3,300만 원 이하): -15 (`low_wage_shift`) / 시공·현장소장 중심: -25
+   - 위 물경력·제외 사유가 명백해 total_score를 0으로 만들어야 하면 `red_flags`에 사유를 반드시 기재하십시오.
 
 7. 추가 출력 필드 (필수):
-   - `career_proof_keywords`: 경력증명서·이력서에 남을 핵심 실무 키워드 2~5개 (예: ["Chiller Set-up", "PM/BM", "Troubleshooting", "BMS/EPMS"])
+   - `track`: "MFG_UTILITY" | "MEP_OM" | "FM_BRIDGE" | "IDC_CRITICAL"
+   - `hands_on_systems`: 공고에 명시된 핵심 설비 배열 (예: ["수배전", "칠러", "BMS"])
+   - `red_flags`: 물경력/리스크 의심 사유 배열 (없으면 [])
+   - `interview_check`: 면접 시 확인해야 할 1줄 질문 (예: "전기안전관리보조원 선임 및 경력증명서 전기 직무 기재 가능 여부")
+   - `career_proof_keywords`: 경력증명서·이력서에 남을 핵심 실무 키워드 2~5개
    - `shift_tier`: "preferred" | "bridge" | "avoid_flag"
    - `employment_risk`: "regular" | "contract_or_subcontract" | "unknown"
    - `entry_bucket`: "tier1_cs_idc" | "stretch_oem_bms" | "safety_fm" | "backup_knowledgesic"
@@ -103,7 +100,8 @@ USER_PROMPT_TEMPLATE = """아래 채용 공고와 건축물대장 조회 결과�
 - 급여(파싱값): {salary_raw}
 
 [사전 분류 및 태깅 정보]
-- 사전 분류 site_type: {site_type} (oem_cs/idc/utility_vendor는 건축물대장 면적 감점 면제)
+- 사전 분류 track: {track} (MFG_UTILITY/MEP_OM/IDC_CRITICAL은 건축물대장 연면적 필터 우회)
+- 사전 분류 site_type: {site_type}
 - 매칭된 우선 기술 키워드: {priority_tags}
 - 기숙사/사택 키워드 감지: {dorm_or_relocation_ok}
 
@@ -195,6 +193,7 @@ class GeminiAnalyzer:
         job: RawJob,
         building_spec: BuildingSpec,
         *,
+        track: str = "FM_BRIDGE",
         site_type: str = "fm_large",
         priority_tags: list[str] | None = None,
         dorm_or_relocation_ok: bool = False,
@@ -212,6 +211,7 @@ class GeminiAnalyzer:
             employment_type=job.employment_type or "미기재",
             work_type=job.work_type or "미기재",
             salary_raw=job.salary_raw or "미기재",
+            track=track,
             site_type=site_type,
             priority_tags=tags_text,
             dorm_or_relocation_ok="감지됨" if dorm_or_relocation_ok else "미감지",
@@ -237,6 +237,7 @@ class GeminiAnalyzer:
         job: RawJob,
         building_spec: BuildingSpec,
         *,
+        track: str = "FM_BRIDGE",
         site_type: str = "fm_large",
         priority_tags: list[str] | None = None,
         dorm_or_relocation_ok: bool = False,
@@ -251,6 +252,7 @@ class GeminiAnalyzer:
         prompt = self.build_user_prompt(
             job,
             building_spec,
+            track=track,
             site_type=site_type,
             priority_tags=priority_tags,
             dorm_or_relocation_ok=dorm_or_relocation_ok,

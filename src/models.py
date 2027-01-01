@@ -15,6 +15,7 @@ BuildingLookupStatus = Literal["success", "fallback", "not_found", "skipped"]
 CrawlStatus = Literal["success", "failed"]
 
 SiteType = Literal["oem_cs", "idc", "utility_vendor", "fm_large", "fm_knowledgesic", "fm_small"]
+TrackType = Literal["MFG_UTILITY", "MEP_OM", "FM_BRIDGE", "IDC_CRITICAL"]
 ShiftTier = Literal["preferred", "bridge", "avoid_flag"]
 EmploymentRisk = Literal["regular", "contract_or_subcontract", "unknown"]
 EntryBucket = Literal["tier1_cs_idc", "stretch_oem_bms", "safety_fm", "backup_knowledgesic"]
@@ -82,6 +83,10 @@ class LLMAnalysisResult(BaseModel):
     employment_risk: EmploymentRisk = "unknown"
     entry_bucket: EntryBucket = "safety_fm"
     barrier_flags: list[BarrierFlag] = Field(default_factory=list)
+    track: TrackType = "FM_BRIDGE"
+    hands_on_systems: list[str] = Field(default_factory=list)
+    red_flags: list[str] = Field(default_factory=list)
+    interview_check: str = ""
     score_breakdown: ScoreBreakdown = Field(default_factory=ScoreBreakdown)
     total_score: int = 0
 

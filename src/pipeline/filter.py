@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from src.config_loader import load_keywords_config
-from src.models import RawJob, SiteType
+from src.models import RawJob, SiteType, TrackType
 
 
 @dataclass
@@ -132,6 +132,41 @@ class HardBlacklistFilter:
         if any(k in haystack for k in ("대학병원", "종합병원", "상급종합병원", "국립암센터", "r&d", "연구소", "사옥", "에스앤아이", "맥서브", "kt에스테이트", "hdc랩스", "한화63시티", "자이에스앤디", "cbre", "jll", "에스텍시스템", "아스타아이비에스", "ibs인더스트리")):
             return "fm_large"
         return "fm_small"
+
+    def classify_track(self, job: RawJob) -> TrackType:
+        """공고의 운영 성격에 따라 4개 핵심 트랙(IDC_CRITICAL/MEP_OM/MFG_UTILITY/FM_BRIDGE)을 분류한다."""
+        haystack = f"{job.company_name} {job.title} {(job.content_text or '')[:500]}".lower()
+
+        if any(
+            k in haystack
+            for k in (
+                "idc", "데이터센터", "전산센터", "equinix", "kt클라우드", "lg cns 데이터센터",
+                "alts", "ctts", "dcim",
+            )
+        ):
+            return "IDC_CRITICAL"
+
+        if any(
+            k in haystack
+            for k in (
+                "기계설비 성능점검", "성능점검", "커미셔닝", "tab", "냉동기 서비스",
+                "트레인", "trane", "캐리어", "carrier", "센추리", "존슨콘트롤즈", "johnson controls",
+                "슈나이더", "schneider", "지멘스", "하니웰", "현대공조",
+                "fst", "gst", "칠러", "chiller", "tcu", "hvac", "자동제어", "bms", "epms", "bems", "bas", "ddc",
+            )
+        ):
+            return "MEP_OM"
+
+        if any(
+            k in haystack
+            for k in (
+                "유틸리티", "utility", "설비보전", "압축공기", "냉각수", "수처리", "공무", "동력",
+                "삼구아이앤씨", "티에스이엔씨", "스템코", "윈팩", "클린룸", "반도체", "제약", "공장",
+            )
+        ):
+            return "MFG_UTILITY"
+
+        return "FM_BRIDGE"
 
     def evaluate(self, job: RawJob) -> FilterResult:
         # 본문 복리후생("제휴 호텔/리조트 할인", "기숙사 오피스텔") 오탐을 막기 위해 제목·회사명·고용형태·근무형태만 즉시 Drop 검사한다.

@@ -21,7 +21,7 @@ from src.crawlers.base import is_target_region
 from src.crawlers.jobkorea import JobkoreaCrawler
 from src.crawlers.saramin import SaraminCrawler
 from src.crawlers.work24 import Work24Crawler
-from src.enrichers.building_api import EXEMPT_SITE_TYPES, BuildingEnricher
+from src.enrichers.building_api import BYPASS_TRACKS, EXEMPT_SITE_TYPES, BuildingEnricher
 from src.enrichers.llm_analyzer import DailyQuotaExhaustedError, GeminiAnalyzer
 from src.models import BuildingSpec, CrawlResult, LLMAnalysisResult, RawJob, ScoreBreakdown
 from src.pipeline.filter import HardBlacklistFilter
@@ -402,13 +402,14 @@ def run_pipeline(
                 db.delete_pending_job(job_pk)
             return
 
+        track = hard_filter.classify_track(job)
         site_type = hard_filter.classify_site_type(job)
         priority_tags = hard_filter.extract_priority_tags(job)
         dorm_ok = hard_filter.has_relocation_support(job)
 
         # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 기숙사/핵심 예외 트랙이 아닌 한 스킵한다.
         if not mock and not is_target_region(job.work_address):
-            if not (dorm_ok and site_type in EXEMPT_SITE_TYPES):
+            if not (dorm_ok and (track in BYPASS_TRACKS or site_type in EXEMPT_SITE_TYPES)):
                 stats["dropped_non_target_region"] += 1
                 if from_pending and db is not None:
                     db.delete_pending_job(job_pk)
@@ -440,13 +441,15 @@ def run_pipeline(
                 stats["queued_pending"] += 1
             return
 
-        # 2단계: 건축물대장 조회 + 예외 트랙(oem_cs/idc/utility_vendor) 면제 + 소규모 빌딩 컷오프
+        # 2단계: 건축물대장 조회 — FM_BRIDGE만 연면적 필터 적용, MFG_UTILITY/MEP_OM/IDC_CRITICAL 우회
         if mock and job.source_job_id in mock_buildings:
             b_spec = mock_buildings[job.source_job_id]
         else:
-            b_spec = building_enricher.lookup(job, site_type=site_type)
+            b_spec = building_enricher.lookup(job, site_type=site_type, track=track)
 
-        should_drop, drop_reason = building_enricher.should_drop_small_building(b_spec, site_type=site_type)
+        should_drop, drop_reason = building_enricher.should_drop_small_building(
+            b_spec, site_type=site_type, track=track
+        )
         if should_drop:
             stats["dropped_small_building"] += 1
             if db is not None and not mock:
@@ -464,6 +467,7 @@ def run_pipeline(
                 raw_analysis = analyzer.analyze(
                     job,
                     b_spec,
+                    track=track,
                     site_type=site_type,
                     priority_tags=priority_tags,
                     dorm_or_relocation_ok=dorm_ok,
@@ -531,6 +535,10 @@ def run_pipeline(
                 career_proof_keywords=analysis.career_proof_keywords,
                 barrier_flags=list(analysis.barrier_flags),
                 dorm_or_relocation_ok=dorm_ok,
+                track=analysis.track or track,
+                hands_on_systems=analysis.hands_on_systems,
+                red_flags=analysis.red_flags,
+                interview_check=analysis.interview_check,
             )
         if db is not None and from_pending:
             db.delete_pending_job(job_pk)
@@ -578,6 +586,10 @@ def run_pipeline(
                         career_proof_keywords=json.loads(existing.get("career_proof_keywords_json") or "[]"),
                         barrier_flags=json.loads(existing.get("barrier_flags_json") or "[]"),
                         dorm_or_relocation_ok=bool(existing.get("dorm_or_relocation_ok", False)),
+                        track=str(existing.get("track") or "FM_BRIDGE"),
+                        hands_on_systems=json.loads(existing.get("hands_on_systems_json") or "[]"),
+                        red_flags=json.loads(existing.get("red_flags_json") or "[]"),
+                        interview_check=str(existing.get("interview_check") or ""),
                     )
                     stats["reused_cached"] += 1
                     continue

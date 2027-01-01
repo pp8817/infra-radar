@@ -108,6 +108,10 @@ class LifecycleManager:
         career_proof_keywords: list[str] | None = None,
         barrier_flags: list[str] | None = None,
         dorm_or_relocation_ok: bool = False,
+        track: str = "FM_BRIDGE",
+        hands_on_systems: list[str] | None = None,
+        red_flags: list[str] | None = None,
+        interview_check: str = "",
     ) -> str:
         now_ts = seen_at or utc_now_iso()
         job_id = f"{source}_{source_job_id}"
@@ -161,6 +165,10 @@ class LifecycleManager:
                 "career_proof_keywords_json": career_proof_keywords or [],
                 "barrier_flags_json": barrier_flags or [],
                 "dorm_or_relocation_ok": int(bool(dorm_or_relocation_ok)),
+                "track": track,
+                "hands_on_systems_json": hands_on_systems or [],
+                "red_flags_json": red_flags or [],
+                "interview_check": interview_check,
             }
         )
         self.refresh_series_stats(dedup_key, updated_at=now_ts)

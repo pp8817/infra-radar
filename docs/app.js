@@ -53,9 +53,17 @@ const BREAKDOWN_META = [
   { key: "penalty", label: "리스크 감점", max: 0, min: -45 },
 ];
 
+const TRACK_META = {
+  MFG_UTILITY: { label: "제조 유틸리티", cls: "bg-teal-50 text-teal-800 border-teal-200" },
+  MEP_OM: { label: "MEP O&M", cls: "bg-indigo-50 text-indigo-800 border-indigo-200" },
+  FM_BRIDGE: { label: "대형 FM", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  IDC_CRITICAL: { label: "IDC", cls: "bg-sky-50 text-sky-800 border-sky-200" },
+};
+
 const state = {
   data: null,
   activeTab: "open",
+  activeTrack: "",
   selectedJob: null,
   notes: loadNotes(),
 };
@@ -143,12 +151,14 @@ function getFilteredJobs() {
     const note = getJobNote(job.id);
     const jobBucket = job.entry_bucket || a.entry_bucket || "safety_fm";
     const jobShiftTier = job.shift_tier || a.shift_tier || "preferred";
+    const jobTrack = job.track || a.track || "FM_BRIDGE";
     const barriers = job.barrier_flags || a.barrier_flags || [];
     const isStretch =
       jobBucket === "stretch_oem_bms" ||
       barriers.includes("major_req") ||
       barriers.includes("business_english");
 
+    if (state.activeTrack && jobTrack !== state.activeTrack) return false;
     if (tier && a.facility_tier !== tier) return false;
     if (shift && (a.shift_type || job.work_type) !== shift) return false;
     if (location && String(job.location_tier) !== location) return false;
@@ -204,7 +214,25 @@ function statusBadgeColor(status) {
   }
 }
 
+function renderTrackCounts() {
+  const baseList = state.data
+    ? state.activeTab === "open"
+      ? state.data.open_jobs
+      : state.data.closed_jobs
+    : [];
+  const counts = { "": baseList.length, MFG_UTILITY: 0, MEP_OM: 0, FM_BRIDGE: 0, IDC_CRITICAL: 0 };
+  baseList.forEach((j) => {
+    const t = j.track || j.llm_analysis?.track || "FM_BRIDGE";
+    if (t in counts) counts[t] += 1;
+  });
+  document.querySelectorAll("[data-track-count]").forEach((el) => {
+    const key = el.getAttribute("data-track-count") || "";
+    el.textContent = String(counts[key] ?? 0);
+  });
+}
+
 function renderJobs() {
+  renderTrackCounts();
   const container = document.getElementById("jobs-container");
   const empty = document.getElementById("empty-state");
   const filtered = getFilteredJobs();
@@ -227,6 +255,16 @@ function renderJobs() {
       const locLabel = LOCATION_LABELS[job.location_tier] || "기타 권역";
       const scoreClass = job.total_score >= 80 ? "bg-blue-600 text-white" : "bg-slate-800 text-white";
       const equipments = (a.key_equipments || []).slice(0, 4);
+      const handsOn = (job.hands_on_systems && job.hands_on_systems.length > 0)
+        ? job.hands_on_systems.slice(0, 5)
+        : (a.hands_on_systems && a.hands_on_systems.length > 0)
+          ? a.hands_on_systems.slice(0, 5)
+          : equipments;
+      const jobTrack = job.track || a.track || "FM_BRIDGE";
+      const trackMeta = TRACK_META[jobTrack] || TRACK_META.FM_BRIDGE;
+      const redFlags = (job.red_flags && job.red_flags.length > 0)
+        ? job.red_flags.slice(0, 2)
+        : (a.red_flags || []).slice(0, 2);
       const jobBucket = job.entry_bucket || a.entry_bucket || "safety_fm";
       const bucketMeta = BUCKET_META[jobBucket] || BUCKET_META.safety_fm;
       const jobShiftTier = job.shift_tier || a.shift_tier || "preferred";
@@ -251,18 +289,19 @@ function renderJobs() {
         proofKeywords.length > 0
           ? `<p class="text-[11px] text-slate-500 truncate"><span class="font-semibold text-slate-600">경력증명서:</span> ${escapeHtml(proofKeywords.join(" · "))}</p>`
           : "";
-      const barrierLine =
-        barrierFlags.length > 0
-          ? `<div class="flex flex-wrap gap-1">${barrierFlags.map((bf) => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">⚠ ${escapeHtml(BARRIER_LABELS[bf] || bf)}</span>`).join("")}</div>`
-          : "";
+      const warningChips = [
+        ...redFlags.map((rf) => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">🚨 ${escapeHtml(rf)}</span>`),
+        ...barrierFlags.map((bf) => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">⚠ ${escapeHtml(BARRIER_LABELS[bf] || bf)}</span>`),
+      ];
+      const barrierLine = warningChips.length > 0 ? `<div class="flex flex-wrap gap-1">${warningChips.join("")}</div>` : "";
 
       return `
         <article class="job-card bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 cursor-pointer" data-job-id="${escapeHtml(job.id)}">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${bucketMeta.cls}">${escapeHtml(bucketMeta.label)}</span>
-                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(tierLabel)}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${trackMeta.cls}">${escapeHtml(trackMeta.label)}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full border ${bucketMeta.cls}">${escapeHtml(bucketMeta.label)}</span>
                 ${recommendMeta}
                 ${repostMeta}
                 ${closedMeta}
@@ -280,7 +319,7 @@ function renderJobs() {
             ${barrierLine}
 
             <div class="flex flex-wrap gap-1.5">
-              ${equipments.map((eq) => `<span class="text-[11px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(eq)}</span>`).join("")}
+              ${handsOn.map((eq) => `<span class="text-[11px] px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100">${escapeHtml(eq)}</span>`).join("")}
             </div>
           </div>
 
@@ -333,7 +372,10 @@ function openModal(job) {
   document.getElementById("modal-origin-link").href = job.url || "#";
   document.getElementById("modal-total-score").textContent = `총점 ${job.total_score} / 100`;
 
+  const jobTrack = job.track || a.track || "FM_BRIDGE";
+  const trackMeta = TRACK_META[jobTrack] || TRACK_META.FM_BRIDGE;
   const badges = [
+    `<span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${trackMeta.cls}">${escapeHtml(trackMeta.label)}</span>`,
     `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(TIER_LABELS[a.facility_tier] || "미분류")}</span>`,
     job.is_recommended ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">추천</span>` : "",
     job.status === "closed"
@@ -376,16 +418,34 @@ function openModal(job) {
   document.getElementById("modal-work-info").textContent = `${a.shift_type || job.work_type || "-"} · ${job.employment_type || empRisk}${dormText} · ${a.salary_summary || job.salary_raw || "급여 미기재"}`;
   document.getElementById("modal-deadline-info").textContent = `게시 ${formatDate(job.posted_at)} · 마감 ${job.status === "closed" ? formatDate(job.closed_at) : job.deadline_raw || "채용시 마감"}`;
 
-  renderTagList("modal-equipments", a.key_equipments, "bg-sky-50 text-sky-700 border-sky-200");
+  const modalEquipments = (job.hands_on_systems && job.hands_on_systems.length > 0)
+    ? job.hands_on_systems
+    : (a.hands_on_systems && a.hands_on_systems.length > 0)
+      ? a.hands_on_systems
+      : a.key_equipments;
+  renderTagList("modal-equipments", modalEquipments, "bg-sky-50 text-sky-700 border-sky-200");
   renderTagList("modal-required-certs", a.required_certs, "bg-slate-50 text-slate-700 border-slate-200");
   renderTagList("modal-preferred-certs", a.preferred_certs, "bg-emerald-50 text-emerald-700 border-emerald-200");
 
+  const combinedRisks = [
+    ...((job.red_flags && job.red_flags.length > 0) ? job.red_flags : (a.red_flags || [])),
+    ...(a.risk_flags || []),
+  ];
   const riskWrap = document.getElementById("modal-risk-wrap");
-  if (a.risk_flags && a.risk_flags.length > 0) {
+  if (combinedRisks.length > 0) {
     riskWrap.classList.remove("hidden");
-    renderTagList("modal-risk-flags", a.risk_flags, "bg-amber-50 text-amber-800 border-amber-200");
+    renderTagList("modal-risk-flags", combinedRisks, "bg-amber-50 text-amber-800 border-amber-200");
   } else {
     riskWrap.classList.add("hidden");
+  }
+
+  const interviewCheck = job.interview_check || a.interview_check || "";
+  const interviewWrap = document.getElementById("modal-interview-wrap");
+  if (interviewCheck) {
+    interviewWrap.classList.remove("hidden");
+    document.getElementById("modal-interview-check").textContent = interviewCheck;
+  } else {
+    interviewWrap.classList.add("hidden");
   }
 
   const series = job.series || {};
@@ -496,6 +556,15 @@ function switchTab(tab) {
 function bindEvents() {
   document.getElementById("tab-open").addEventListener("click", () => switchTab("open"));
   document.getElementById("tab-closed").addEventListener("click", () => switchTab("closed"));
+
+  document.querySelectorAll(".track-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeTrack = btn.getAttribute("data-track") || "";
+      document.querySelectorAll(".track-tab").forEach((el) => el.classList.remove("track-tab-active"));
+      btn.classList.add("track-tab-active");
+      renderJobs();
+    });
+  });
 
   ["filter-search", "filter-tier", "filter-shift", "filter-location", "filter-my-status", "filter-entry-only", "filter-include-bridge", "filter-bucket", "filter-stretch-mode", "filter-min-score"].forEach((id) => {
     const el = document.getElementById(id);

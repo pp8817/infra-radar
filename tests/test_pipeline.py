@@ -61,6 +61,20 @@ class TestStage2Pipeline(unittest.TestCase):
             drop, _ = enricher.should_drop_small_building(small_office, site_type=exempt_type)
             self.assertFalse(drop)
 
+        # 트랙 기반 우회: MEP_OM/MFG_UTILITY/IDC_CRITICAL는 우회, FM_BRIDGE만 연면적 컷오프 적용
+        for bypass_track in ("MEP_OM", "MFG_UTILITY", "IDC_CRITICAL"):
+            spec = enricher.lookup(
+                RawJob(source="saramin", source_job_id="tr1", company_name="트레인", title="성능점검"),
+                site_type="fm_small",
+                track=bypass_track,
+            )
+            self.assertEqual(spec.building_lookup_status, "skipped")
+            drop, _ = enricher.should_drop_small_building(small_office, site_type="fm_small", track=bypass_track)
+            self.assertFalse(drop)
+
+        drop_fm, _ = enricher.should_drop_small_building(small_office, site_type="fm_small", track="FM_BRIDGE")
+        self.assertTrue(drop_fm)
+
     def test_selective_vision_rule(self) -> None:
         analyzer = GeminiAnalyzer(api_key="")
 

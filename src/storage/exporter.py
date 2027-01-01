@@ -95,6 +95,14 @@ def build_export_payload(
         shift_tier = str(analysis.get("shift_tier") or job.get("shift_tier") or "preferred")
         employment_risk = str(analysis.get("employment_risk") or job.get("employment_risk") or "unknown")
         dorm_or_relocation_ok = bool(job.get("dorm_or_relocation_ok", False))
+        track = str(analysis.get("track") or job.get("track") or "FM_BRIDGE")
+        hands_on_systems = _parse_json_list(job.get("hands_on_systems_json")) or _parse_json_list(
+            analysis.get("hands_on_systems")
+        )
+        red_flags = _parse_json_list(job.get("red_flags_json")) or _parse_json_list(
+            analysis.get("red_flags")
+        )
+        interview_check = str(analysis.get("interview_check") or job.get("interview_check") or "")
 
         record = {
             "id": job["id"],
@@ -128,6 +136,10 @@ def build_export_payload(
             "career_proof_keywords": career_proof_keywords,
             "barrier_flags": barrier_flags,
             "dorm_or_relocation_ok": dorm_or_relocation_ok,
+            "track": track,
+            "hands_on_systems": hands_on_systems,
+            "red_flags": red_flags,
+            "interview_check": interview_check,
             "llm_analysis": analysis,
             "url": job["url"],
             "series": {
@@ -157,6 +169,12 @@ def build_export_payload(
             "pending_count": db.count_pending_jobs(),
             "closed_count": len(closed_jobs),
             "total_count": len(all_jobs),
+            "track_counts": {
+                "MFG_UTILITY": sum(1 for j in open_jobs if j.get("track") == "MFG_UTILITY"),
+                "MEP_OM": sum(1 for j in open_jobs if j.get("track") == "MEP_OM"),
+                "FM_BRIDGE": sum(1 for j in open_jobs if j.get("track") == "FM_BRIDGE"),
+                "IDC_CRITICAL": sum(1 for j in open_jobs if j.get("track") == "IDC_CRITICAL"),
+            },
         },
         "open_jobs": open_jobs,
         "closed_jobs": closed_jobs,
