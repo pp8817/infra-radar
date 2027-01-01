@@ -325,6 +325,11 @@ def run_pipeline(
         db,
         miss_count_to_close=int(scoring_cfg.get("thresholds", {}).get("miss_count_to_close", 2)),
     )
+    purged_rejected = 0
+    if db is not None and not mock:
+        purged_rejected = db.purge_expired_rejected_jobs(ttl_days=30)
+        if purged_rejected:
+            logger.info("만료된 rejected_jobs %d건 정리 완료 (30일 TTL)", purged_rejected)
 
     mock_buildings: dict[str, BuildingSpec] = {}
     mock_analyses: dict[str, LLMAnalysisResult] = {}
@@ -358,9 +363,11 @@ def run_pipeline(
     else:
         search_queries = build_search_queries(companies_cfg, keywords_cfg)
         logger.info("3대 축 하이브리드 검색 쿼리 %d개 실행", len(search_queries))
+        jk_skip = db.get_rejected_source_job_ids("jobkorea") if (db is not None and not reanalyze) else set()
+        sr_skip = db.get_rejected_source_job_ids("saramin") if (db is not None and not reanalyze) else set()
         crawl_results = [
-            JobkoreaCrawler(pre_filter=hard_filter).crawl(search_queries),
-            SaraminCrawler(pre_filter=hard_filter).crawl(search_queries),
+            JobkoreaCrawler(pre_filter=hard_filter, skip_job_ids=jk_skip).crawl(search_queries),
+            SaraminCrawler(pre_filter=hard_filter, skip_job_ids=sr_skip).crawl(search_queries),
             Work24Crawler(pre_filter=hard_filter).crawl(
                 [str(k) for k in keywords_cfg.get("high_purity_keywords", [])]
             ),
@@ -374,12 +381,159 @@ def run_pipeline(
         "dropped_small_building": 0,
         "dropped_low_score": 0,
         "reused_cached": 0,
+        "reused_rejected": 0,
+        "purged_rejected": purged_rejected,
+        "queued_pending": 0,
+        "drained_pending": 0,
         "saved": 0,
         "llm_errors": 0,
         "quota_exhausted": False,
         "sources": {},
     }
     quota_exhausted = False
+
+    def _evaluate_and_store_job(job: RawJob, *, from_pending: bool = False) -> None:
+        nonlocal quota_exhausted
+        job_pk = f"{job.source}_{job.source_job_id}"
+
+        if not reanalyze and not mock and db is not None and db.is_rejected_job(job_pk):
+            stats["reused_rejected"] += 1
+            if from_pending:
+                db.delete_pending_job(job_pk)
+            return
+
+        site_type = hard_filter.classify_site_type(job)
+        priority_tags = hard_filter.extract_priority_tags(job)
+        dorm_ok = hard_filter.has_relocation_support(job)
+
+        # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 기숙사/핵심 예외 트랙이 아닌 한 스킵한다.
+        if not mock and not is_target_region(job.work_address):
+            if not (dorm_ok and site_type in EXEMPT_SITE_TYPES):
+                stats["dropped_non_target_region"] += 1
+                if from_pending and db is not None:
+                    db.delete_pending_job(job_pk)
+                logger.info("[DROP-지역] %s (%s): 비대상 지역 (%s)", job.title, job_pk, job.work_address)
+                return
+
+        # 1단계: 하드 블랙리스트 필터
+        flt = hard_filter.evaluate(job)
+        if not flt.passed:
+            stats["dropped_blacklist"] += 1
+            if from_pending and db is not None:
+                db.delete_pending_job(job_pk)
+            logger.info("[DROP-1단계] %s (%s): %s", job.title, job_pk, flt.reason)
+            return
+
+        # 1.5단계: Gemini 호출 전 설비/시설 화이트리스트 게이트 (비설비 공고 토큰 낭비 차단)
+        if not mock and not hard_filter.passes_llm_whitelist(job):
+            stats["dropped_non_facility_whitelist"] += 1
+            if db is not None and not mock:
+                db.record_rejected_job(job_pk, 0, "비설비 화이트리스트 미통과")
+                if from_pending:
+                    db.delete_pending_job(job_pk)
+            logger.info("[DROP-화이트리스트] %s (%s): 핵심 설비/시설 키워드 없음", job.title, job_pk)
+            return
+
+        if quota_exhausted:
+            if db is not None and not mock and not from_pending:
+                db.enqueue_pending_job(job_pk, job.model_dump())
+                stats["queued_pending"] += 1
+            return
+
+        # 2단계: 건축물대장 조회 + 예외 트랙(oem_cs/idc/utility_vendor) 면제 + 소규모 빌딩 컷오프
+        if mock and job.source_job_id in mock_buildings:
+            b_spec = mock_buildings[job.source_job_id]
+        else:
+            b_spec = building_enricher.lookup(job, site_type=site_type)
+
+        should_drop, drop_reason = building_enricher.should_drop_small_building(b_spec, site_type=site_type)
+        if should_drop:
+            stats["dropped_small_building"] += 1
+            if db is not None and not mock:
+                db.record_rejected_job(job_pk, 0, drop_reason)
+                if from_pending:
+                    db.delete_pending_job(job_pk)
+            logger.info("[DROP-2단계] %s (%s): %s", job.title, job_pk, drop_reason)
+            return
+
+        # 3단계: Gemini Flash 맥락 분석 + 파이썬 점수 재합산 및 버킷/교대 보정
+        try:
+            if mock and job.source_job_id in mock_analyses:
+                raw_analysis = mock_analyses[job.source_job_id]
+            else:
+                raw_analysis = analyzer.analyze(
+                    job,
+                    b_spec,
+                    site_type=site_type,
+                    priority_tags=priority_tags,
+                    dorm_or_relocation_ok=dorm_ok,
+                )
+            analysis = scorer.recalculate(raw_analysis, job=job, site_type=site_type)
+        except DailyQuotaExhaustedError as exc:
+            quota_exhausted = True
+            stats["quota_exhausted"] = True
+            stats["llm_errors"] += 1
+            if db is not None and not mock and not from_pending:
+                db.enqueue_pending_job(job_pk, job.model_dump())
+                stats["queued_pending"] += 1
+            logger.warning(
+                "[HALT-LLM] Gemini 일일 한도 소진 — 대기열(pending_jobs)에 보존합니다 (%s): %s",
+                job_pk,
+                exc,
+            )
+            return
+        except Exception as exc:
+            stats["llm_errors"] += 1
+            logger.warning("[SKIP-3단계] LLM 분석 실패 (%s): %s", job_pk, exc)
+            return
+
+        if not scorer.should_save(analysis):
+            stats["dropped_low_score"] += 1
+            if db is not None and not mock:
+                db.record_rejected_job(job_pk, analysis.total_score, f"점수 미달 ({analysis.total_score})")
+                if from_pending:
+                    db.delete_pending_job(job_pk)
+            logger.info(
+                "[DROP-3단계] %s (%s): 최종 점수 미달 (%d < %d)",
+                job.title,
+                job_pk,
+                analysis.total_score,
+                scorer.min_save_score,
+            )
+            return
+
+        stats["saved"] += 1
+        if from_pending:
+            stats["drained_pending"] += 1
+        if lifecycle is not None:
+            lifecycle.record_seen_job(
+                source=job.source,
+                source_job_id=job.source_job_id,
+                company_name=job.company_name,
+                title=job.title,
+                work_address=job.work_address,
+                work_type=job.work_type,
+                employment_type=job.employment_type,
+                salary_raw=job.salary_raw,
+                posted_at=job.posted_at,
+                deadline_raw=job.deadline_raw,
+                building_area_sqm=b_spec.building_area_sqm,
+                building_main_purpose=b_spec.building_main_purpose,
+                building_lookup_status=b_spec.building_lookup_status,
+                total_score=analysis.total_score,
+                llm_analysis=analysis.model_dump(),
+                url=job.url,
+                role_focus=analysis.role_focus,
+                site_type=site_type,
+                entry_bucket=analysis.entry_bucket,
+                shift_tier=analysis.shift_tier,
+                employment_risk=analysis.employment_risk,
+                career_proof_keywords=analysis.career_proof_keywords,
+                barrier_flags=list(analysis.barrier_flags),
+                dorm_or_relocation_ok=dorm_ok,
+            )
+        if db is not None and from_pending:
+            db.delete_pending_job(job_pk)
 
     for result in crawl_results:
         run_id = db.start_crawl_run(result.source) if db is not None else None
@@ -417,112 +571,18 @@ def run_pipeline(
                         llm_analysis=cached_analysis,
                         url=job.url or existing["url"],
                         role_focus=str(cached_analysis.get("role_focus") or "OTHER"),
+                        site_type=str(existing.get("site_type") or "fm_large"),
+                        entry_bucket=str(existing.get("entry_bucket") or "safety_fm"),
+                        shift_tier=str(existing.get("shift_tier") or "preferred"),
+                        employment_risk=str(existing.get("employment_risk") or "unknown"),
+                        career_proof_keywords=json.loads(existing.get("career_proof_keywords_json") or "[]"),
+                        barrier_flags=json.loads(existing.get("barrier_flags_json") or "[]"),
+                        dorm_or_relocation_ok=bool(existing.get("dorm_or_relocation_ok", False)),
                     )
                     stats["reused_cached"] += 1
                     continue
 
-            site_type = hard_filter.classify_site_type(job)
-            priority_tags = hard_filter.extract_priority_tags(job)
-            dorm_ok = hard_filter.has_relocation_support(job)
-
-            # 상세 파싱으로 확인된 실제 근무지가 비수도권이면 기숙사/핵심 예외 트랙이 아닌 한 스킵한다.
-            if not mock and not is_target_region(job.work_address):
-                if not (dorm_ok and site_type in EXEMPT_SITE_TYPES):
-                    stats["dropped_non_target_region"] += 1
-                    logger.info("[DROP-지역] %s (%s): 비대상 지역 (%s)", job.title, job_pk, job.work_address)
-                    continue
-
-            # 1단계: 하드 블랙리스트 필터
-            flt = hard_filter.evaluate(job)
-            if not flt.passed:
-                stats["dropped_blacklist"] += 1
-                logger.info("[DROP-1단계] %s (%s): %s", job.title, job_pk, flt.reason)
-                continue
-
-            # 1.5단계: Gemini 호출 전 설비/시설 화이트리스트 게이트 (비설비 공고 토큰 낭비 차단)
-            if not mock and not hard_filter.passes_llm_whitelist(job):
-                stats["dropped_non_facility_whitelist"] += 1
-                logger.info("[DROP-화이트리스트] %s (%s): 핵심 설비/시설 키워드 없음", job.title, job_pk)
-                continue
-
-            if quota_exhausted:
-                continue
-
-            # 2단계: 건축물대장 조회 + 예외 트랙(oem_cs/idc/utility_vendor) 면제 + 소규모 빌딩 컷오프
-            if mock and job.source_job_id in mock_buildings:
-                b_spec = mock_buildings[job.source_job_id]
-            else:
-                b_spec = building_enricher.lookup(job, site_type=site_type)
-
-            should_drop, drop_reason = building_enricher.should_drop_small_building(b_spec, site_type=site_type)
-            if should_drop:
-                stats["dropped_small_building"] += 1
-                logger.info("[DROP-2단계] %s (%s): %s", job.title, job_pk, drop_reason)
-                continue
-
-            # 3단계: Gemini Flash 맥락 분석 + 파이썬 점수 재합산 및 버킷/교대 보정
-            try:
-                if mock and job.source_job_id in mock_analyses:
-                    raw_analysis = mock_analyses[job.source_job_id]
-                else:
-                    raw_analysis = analyzer.analyze(
-                        job,
-                        b_spec,
-                        site_type=site_type,
-                        priority_tags=priority_tags,
-                        dorm_or_relocation_ok=dorm_ok,
-                    )
-                analysis = scorer.recalculate(raw_analysis, job=job, site_type=site_type)
-            except DailyQuotaExhaustedError as exc:
-                quota_exhausted = True
-                stats["quota_exhausted"] = True
-                stats["llm_errors"] += 1
-                logger.warning("[HALT-LLM] Gemini 일일 한도 소진으로 신규 LLM 분석을 중단합니다 (%s): %s", job_pk, exc)
-                continue
-            except Exception as exc:
-                stats["llm_errors"] += 1
-                logger.warning("[SKIP-3단계] LLM 분석 실패 (%s): %s", job_pk, exc)
-                continue
-
-            if not scorer.should_save(analysis):
-                stats["dropped_low_score"] += 1
-                logger.info(
-                    "[DROP-3단계] %s (%s): 최종 점수 미달 (%d < %d)",
-                    job.title,
-                    job_pk,
-                    analysis.total_score,
-                    scorer.min_save_score,
-                )
-                continue
-
-            stats["saved"] += 1
-            if lifecycle is not None:
-                lifecycle.record_seen_job(
-                    source=job.source,
-                    source_job_id=job.source_job_id,
-                    company_name=job.company_name,
-                    title=job.title,
-                    work_address=job.work_address,
-                    work_type=job.work_type,
-                    employment_type=job.employment_type,
-                    salary_raw=job.salary_raw,
-                    posted_at=job.posted_at,
-                    deadline_raw=job.deadline_raw,
-                    building_area_sqm=b_spec.building_area_sqm,
-                    building_main_purpose=b_spec.building_main_purpose,
-                    building_lookup_status=b_spec.building_lookup_status,
-                    total_score=analysis.total_score,
-                    llm_analysis=analysis.model_dump(),
-                    url=job.url,
-                    role_focus=analysis.role_focus,
-                    site_type=site_type,
-                    entry_bucket=analysis.entry_bucket,
-                    shift_tier=analysis.shift_tier,
-                    employment_risk=analysis.employment_risk,
-                    career_proof_keywords=analysis.career_proof_keywords,
-                    barrier_flags=list(analysis.barrier_flags),
-                    dorm_or_relocation_ok=dorm_ok,
-                )
+            _evaluate_and_store_job(job, from_pending=False)
 
         if db is not None and lifecycle is not None and run_id is not None:
             miss_summary = lifecycle.process_missing_jobs(
@@ -544,6 +604,22 @@ def run_pipeline(
             }
         else:
             stats["sources"][result.source] = {"status": result.status, "fetched": fetched_count}
+
+    # 이전 회차에 한도 소진으로 대기열에 적재된 미채점 공고를 최신순(LIFO)으로 우선 소화한다.
+    if db is not None and not mock and not quota_exhausted:
+        pending_rows = db.get_pending_jobs_latest_first()
+        if pending_rows:
+            logger.info("pending_jobs 대기열 %d건 최신순 채점 재개", len(pending_rows))
+        for row in pending_rows:
+            if quota_exhausted:
+                break
+            try:
+                pending_job = RawJob.model_validate_json(row["raw_job_json"])
+            except Exception as exc:
+                logger.warning("[PENDING-SKIP] 역직렬화 실패 (%s): %s", row["id"], exc)
+                db.delete_pending_job(str(row["id"]))
+                continue
+            _evaluate_and_store_job(pending_job, from_pending=True)
 
     if db is not None:
         payload = export_jobs_json(db, export_path, scoring_config=scoring_cfg)

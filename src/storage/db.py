@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -112,6 +112,34 @@ class Database:
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_entry_bucket ON jobs(entry_bucket, status)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_shift_tier ON jobs(shift_tier, status)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_site_type ON jobs(site_type)")
+
+            # 이미 채점 완료되어 탈락한 공고 캐시 (30일 TTL, 본문 미저장)
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS rejected_jobs (
+                    id TEXT PRIMARY KEY,
+                    total_score INTEGER NOT NULL DEFAULT 0,
+                    reason TEXT DEFAULT '',
+                    evaluated_at TEXT NOT NULL
+                )
+                """
+            )
+            # LLM 한도 소진 등으로 아직 채점 못 받은 공고의 무손실 대기열 (최신 공고 우선 소비)
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS pending_jobs (
+                    id TEXT PRIMARY KEY,
+                    source TEXT NOT NULL,
+                    source_job_id TEXT NOT NULL,
+                    posted_at TEXT,
+                    queued_at TEXT NOT NULL,
+                    raw_job_json TEXT NOT NULL
+                )
+                """
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_pending_jobs_priority ON pending_jobs(COALESCE(posted_at, queued_at) DESC)"
+            )
 
     def start_crawl_run(self, source: str, started_at: str | None = None) -> int:
         ts = started_at or utc_now_iso()
@@ -362,3 +390,90 @@ class Database:
                 """,
                 (miss_count, status, closed_at, job_id),
             )
+
+    def purge_expired_rejected_jobs(self, ttl_days: int = 30) -> int:
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=ttl_days)).replace(microsecond=0).isoformat()
+        with self.connect() as conn:
+            cur = conn.execute("DELETE FROM rejected_jobs WHERE evaluated_at < ?", (cutoff,))
+            return cur.rowcount
+
+    def record_rejected_job(
+        self,
+        job_id: str,
+        total_score: int,
+        reason: str = "",
+        evaluated_at: str | None = None,
+    ) -> None:
+        ts = evaluated_at or utc_now_iso()
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO rejected_jobs (id, total_score, reason, evaluated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    total_score = excluded.total_score,
+                    reason = excluded.reason,
+                    evaluated_at = excluded.evaluated_at
+                """,
+                (job_id, int(total_score), reason, ts),
+            )
+
+    def is_rejected_job(self, job_id: str) -> bool:
+        with self.connect() as conn:
+            row = conn.execute("SELECT 1 FROM rejected_jobs WHERE id = ?", (job_id,)).fetchone()
+            return row is not None
+
+    def get_rejected_source_job_ids(self, source: str) -> set[str]:
+        prefix = f"{source}_"
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT id FROM rejected_jobs WHERE id LIKE ?",
+                (f"{prefix}%",),
+            ).fetchall()
+            return {str(r["id"])[len(prefix):] for r in rows}
+
+    def enqueue_pending_job(
+        self,
+        job_id: str,
+        raw_job: dict[str, Any],
+        queued_at: str | None = None,
+    ) -> None:
+        ts = queued_at or utc_now_iso()
+        with self.connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO pending_jobs (id, source, source_job_id, posted_at, queued_at, raw_job_json)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    posted_at = COALESCE(excluded.posted_at, pending_jobs.posted_at),
+                    queued_at = excluded.queued_at,
+                    raw_job_json = excluded.raw_job_json
+                """,
+                (
+                    job_id,
+                    str(raw_job.get("source") or ""),
+                    str(raw_job.get("source_job_id") or ""),
+                    raw_job.get("posted_at"),
+                    ts,
+                    json.dumps(raw_job, ensure_ascii=False),
+                ),
+            )
+
+    def get_pending_jobs_latest_first(self, limit: int | None = None) -> list[dict[str, Any]]:
+        sql = "SELECT * FROM pending_jobs ORDER BY COALESCE(posted_at, queued_at) DESC, queued_at DESC"
+        params: tuple[Any, ...] = ()
+        if limit is not None:
+            sql += " LIMIT ?"
+            params = (int(limit),)
+        with self.connect() as conn:
+            rows = conn.execute(sql, params).fetchall()
+            return [dict(r) for r in rows]
+
+    def delete_pending_job(self, job_id: str) -> None:
+        with self.connect() as conn:
+            conn.execute("DELETE FROM pending_jobs WHERE id = ?", (job_id,))
+
+    def count_pending_jobs(self) -> int:
+        with self.connect() as conn:
+            row = conn.execute("SELECT COUNT(*) AS cnt FROM pending_jobs").fetchone()
+            return int(row["cnt"]) if row else 0

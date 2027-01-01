@@ -123,6 +123,7 @@ class BaseCrawler(ABC):
         max_jobs_per_keyword: int = 20,
         timeout_ms: int = 20000,
         pre_filter: Any = None,
+        skip_job_ids: set[str] | None = None,
     ) -> None:
         self.min_delay = min_delay
         self.max_delay = max_delay
@@ -130,6 +131,7 @@ class BaseCrawler(ABC):
         self.max_jobs_per_keyword = max_jobs_per_keyword
         self.timeout_ms = timeout_ms
         self.pre_filter = pre_filter
+        self.skip_job_ids: set[str] = set(skip_job_ids or ())
 
     def pick_user_agent(self) -> str:
         return random.choice(USER_AGENTS)
@@ -187,7 +189,7 @@ class BaseCrawler(ABC):
                                 continue
 
                             for job_id, detail_url in job_refs[: self.max_jobs_per_keyword]:
-                                if job_id in collected:
+                                if job_id in collected or job_id in self.skip_job_ids:
                                     continue
                                 self.polite_delay()
                                 try:

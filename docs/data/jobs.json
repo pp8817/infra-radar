@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:32:56+00:00",
+  "generated_at": "2027-01-01T05:28:56+00:00",
   "last_crawled_at": "2026-12-31T21:32:56+00:00",
   "summary": {
     "open_count": 54,
@@ -7,6 +7,7 @@
     "tier1_count": 1,
     "stretch_count": 0,
     "bridge_count": 3,
+    "pending_count": 0,
     "closed_count": 10,
     "total_count": 64
   },

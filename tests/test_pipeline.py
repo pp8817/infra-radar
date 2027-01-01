@@ -404,6 +404,92 @@ class TestStage2Pipeline(unittest.TestCase):
         self.assertEqual(res.status, "failed")
         self.assertEqual(res.jobs, [])
 
+    def test_pending_jobs_lifo_drain_and_rejected_cache_ttl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = Path(tmpdir) / "queue.db"
+            out_path = Path(tmpdir) / "jobs.json"
+            db = Database(db_path)
+
+            # 1) 30일 지난 rejected_jobs는 TTL 정리 대상, 최근 건은 유지
+            db.record_rejected_job("saramin_OLD", 10, "old", evaluated_at="2026-10-01T00:00:00+00:00")
+            db.record_rejected_job("saramin_FRESH", 20, "fresh")
+            purged = db.purge_expired_rejected_jobs(ttl_days=30)
+            self.assertEqual(purged, 1)
+            self.assertFalse(db.is_rejected_job("saramin_OLD"))
+            self.assertTrue(db.is_rejected_job("saramin_FRESH"))
+            self.assertEqual(db.get_rejected_source_job_ids("saramin"), {"FRESH"})
+
+            # 2) 1회차: quota_exhausted 발생 시 공고가 버려지지 않고 pending_jobs에 적재
+            j_old = RawJob(
+                source="saramin",
+                source_job_id="P-OLD",
+                company_name="에스앤아이코퍼레이션",
+                title="판교 IDC 시설관리",
+                work_address="경기 성남시 분당구",
+                posted_at="2026-12-20T00:00:00+00:00",
+                content_text="담당업무: 항온항습기 UPS",
+            )
+            j_new = RawJob(
+                source="saramin",
+                source_job_id="P-NEW",
+                company_name="FST",
+                title="화성 Chiller CS엔지니어",
+                work_address="경기 화성시 동탄",
+                posted_at="2026-12-30T00:00:00+00:00",
+                content_text="담당업무: 칠러 Set-up 트러블슈팅",
+            )
+            with (
+                patch("src.main.JobkoreaCrawler.crawl", return_value=CrawlResult(source="jobkorea", status="success", jobs=[])),
+                patch("src.main.SaraminCrawler.crawl", return_value=CrawlResult(source="saramin", status="success", jobs=[j_old, j_new])),
+                patch("src.main.Work24Crawler.crawl", return_value=CrawlResult(source="work24", status="success", jobs=[])),
+                patch("src.main.GeminiAnalyzer.analyze", side_effect=DailyQuotaExhaustedError("429 RPD")),
+            ):
+                s1 = run_pipeline(mock=False, db_path=db_path, export_path=out_path)
+
+            self.assertTrue(s1["quota_exhausted"])
+            self.assertEqual(s1["queued_pending"], 2)
+            self.assertEqual(db.count_pending_jobs(), 2)
+
+            # 3) 2회차: 크롤링이 0건이어도 pending_jobs를 최신순(P-NEW -> P-OLD)으로 꺼내 채점
+            #    P-NEW는 통과(85점), P-OLD는 탈락(20점 -> rejected_jobs 기록)
+            call_order: list[str] = []
+
+            def fake_analyze(job, _spec, **_kwargs):
+                call_order.append(job.source_job_id)
+                if job.source_job_id == "P-NEW":
+                    return LLMAnalysisResult(
+                        score_breakdown=ScoreBreakdown(facility=35, equipment=25, entry_fit=10, shift=10, location=5, penalty=0),
+                        entry_bucket="tier1_cs_idc",
+                    )
+                return LLMAnalysisResult(
+                    score_breakdown=ScoreBreakdown(facility=10, equipment=10, entry_fit=0, shift=0, location=0, penalty=0),
+                )
+
+            with (
+                patch("src.main.JobkoreaCrawler.crawl", return_value=CrawlResult(source="jobkorea", status="success", jobs=[])),
+                patch("src.main.SaraminCrawler.crawl", return_value=CrawlResult(source="saramin", status="success", jobs=[])),
+                patch("src.main.Work24Crawler.crawl", return_value=CrawlResult(source="work24", status="success", jobs=[])),
+                patch("src.main.GeminiAnalyzer.analyze", side_effect=fake_analyze),
+            ):
+                s2 = run_pipeline(mock=False, db_path=db_path, export_path=out_path)
+
+            self.assertEqual(call_order, ["P-NEW", "P-OLD"])
+            self.assertEqual(s2["drained_pending"], 1)
+            self.assertEqual(db.count_pending_jobs(), 0)
+            self.assertIsNotNone(db.get_job("saramin_P-NEW"))
+            self.assertTrue(db.is_rejected_job("saramin_P-OLD"))
+
+            # 4) 3회차: 이미 탈락 기록된 P-OLD가 다시 올라와도 LLM을 재호출하지 않음
+            with (
+                patch("src.main.JobkoreaCrawler.crawl", return_value=CrawlResult(source="jobkorea", status="success", jobs=[])),
+                patch("src.main.SaraminCrawler.crawl", return_value=CrawlResult(source="saramin", status="success", jobs=[j_old])),
+                patch("src.main.Work24Crawler.crawl", return_value=CrawlResult(source="work24", status="success", jobs=[])),
+                patch("src.main.GeminiAnalyzer.analyze", side_effect=AssertionError("Must not re-evaluate rejected job")),
+            ):
+                s3 = run_pipeline(mock=False, db_path=db_path, export_path=out_path)
+
+            self.assertEqual(s3["reused_rejected"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

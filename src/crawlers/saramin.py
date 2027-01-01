@@ -268,7 +268,7 @@ class SaraminCrawler(BaseCrawler):
 
                         for summary in kept_summaries[: self.max_jobs_per_keyword]:
                             job_id = summary["source_job_id"]
-                            if job_id in collected:
+                            if job_id in collected or job_id in self.skip_job_ids:
                                 continue
                             self.polite_delay()
                             try:

@@ -154,6 +154,7 @@ def build_export_payload(
             "tier1_count": sum(1 for j in open_jobs if j.get("entry_bucket") == "tier1_cs_idc"),
             "stretch_count": sum(1 for j in open_jobs if j.get("entry_bucket") == "stretch_oem_bms"),
             "bridge_count": sum(1 for j in open_jobs if j.get("shift_tier") == "bridge"),
+            "pending_count": db.count_pending_jobs(),
             "closed_count": len(closed_jobs),
             "total_count": len(all_jobs),
         },
